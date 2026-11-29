@@ -11,7 +11,7 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:60px}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.75 "Segoe UI",system-ui,Arial,sans-serif;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px}
-header{padding:56px 20px 36px;max-width:900px;margin:auto}
+header{padding:56px 20px 36px;max-width:1060px;margin:auto;position:relative;z-index:1}
 h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.25;margin:0 0 12px}
 h1{font-size:clamp(30px,5vw,48px)}
 h2{font-size:clamp(24px,3.6vw,32px);border-bottom:3px solid var(--blue);padding-bottom:6px;margin-top:8px}
@@ -20,7 +20,7 @@ h3{font-size:21px;margin-top:20px}
 nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:8px 12px;font-size:15px;padding-top:max(8px,env(safe-area-inset-top,0px))}
 nav a{white-space:nowrap;color:var(--ink);text-decoration:none;padding:4px 12px;border-radius:99px}
 nav a:hover,nav a:focus-visible{background:var(--box);outline:none}
-main{max-width:900px;margin:auto;padding:0 16px 80px}
+main{max-width:1060px;margin:auto;padding:0 16px 80px;position:relative;z-index:1}
 section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px 26px;margin:22px 0}
 .def{background:var(--box);border-left:5px solid var(--blue);padding:12px 16px;border-radius:4px;margin:14px 0}
 .ex{background:transparent;border:1.5px dashed var(--or);padding:12px 16px;border-radius:6px;margin:14px 0}
@@ -28,7 +28,7 @@ section{background:var(--card);border:1px solid var(--line);border-radius:10px;p
 .f{font:600 22px/1.6 Georgia,serif;text-align:center;margin:10px 0;overflow-x:auto}
 .v{position:relative;display:inline-block;font-style:normal}
 .v::before{content:"→";position:absolute;top:-.7em;left:0;right:0;text-align:center;font-size:.72em;line-height:1}
-p,li{max-width:70ch}
+
 ul,ol{padding-left:22px}
 table{border-collapse:collapse;margin:10px 0;font-size:16px}
 td,th{border:1px solid var(--line);padding:6px 12px;text-align:center}
@@ -57,10 +57,17 @@ nav.snav{position:static;display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px;pad
 .snav a:hover,.snav a:focus-visible{background:var(--blue);border-color:var(--blue);color:#fff;outline:none}
 @media (max-width:420px){.snav a{padding:6px 9px}}
 @media print{nav.snav{display:none}}
+.bg{position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none}
+.bg span{position:absolute;bottom:-80px;font-family:"Cambria Math",Georgia,serif;font-style:italic;color:var(--blue);opacity:.13;white-space:nowrap;animation:fl linear infinite}
+@keyframes fl{from{transform:translateY(0) rotate(var(--r0))}to{transform:translateY(-115vh) rotate(var(--r1))}}
+@media (prefers-reduced-motion:reduce){.bg span{animation:none;bottom:auto}}
+@media print{.bg{display:none}}
+.site-footer{position:relative;z-index:1}
 </style>
 <link rel="stylesheet" href="../footer.css?v=20261126m">
 </head>
 <body>
+<div class="bg" id="bg" aria-hidden="true"></div>
 <header>
 <nav class="snav" aria-label="Главно меню">
   <a href="../index.html">Начало</a>
@@ -451,6 +458,23 @@ d.innerHTML='<span class="v">AB</span> = ('+e.bx+' \u2212 ('+e.ax+'); '+e.by+' \
 d.classList.add('on');
 }
 exNew();
+</script>
+<script>
+(function(){
+  var sy=['→AB','→a(x; y)','|→a|','→i, →j','(x₂−x₁; y₂−y₁)','→a + →b','k·→a','√(x²+y²)','M((x₁+x₂)/2; (y₁+y₂)/2)','O(0; 0)','A(2; 3)','→','|AB|','→a = x·→i + y·→j','→0','B(−1; 4)','→a − →b','(3; −2)'],bg=document.getElementById('bg');
+  for(var i=0;i<22;i++){
+    var e=document.createElement('span');
+    e.textContent=sy[i%sy.length];
+    e.style.left=(Math.random()*90)+'%';
+    e.style.fontSize=(20+Math.random()*34)+'px';
+    e.style.animationDuration=(40+Math.random()*50)+'s';
+    e.style.animationDelay=(-Math.random()*80)+'s';
+    e.style.setProperty('--r0',(Math.random()*40-20)+'deg');
+    e.style.setProperty('--r1',(Math.random()*80-40)+'deg');
+    e.style.bottom=(i%2?'-80px':(Math.random()*90)+'%');
+    bg.appendChild(e);
+  }
+})();
 </script>
 <script src="../totop.js?v=20261126m" defer></script>
 </body>
