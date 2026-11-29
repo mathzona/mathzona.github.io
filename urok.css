@@ -1,0 +1,43 @@
+/* Общо оформление на уроците (Мат Зона)
+   Включва се във всеки урок СЛЕД собствения <style> на урока:
+     <link rel="stylesheet" href="../urok.css?v=20261129">
+   Съдържа: широка основна част (.urok), бутоните „Начало“ / „N. клас“ (.snav),
+   винаги видимата лента с точките на урока (.tnav), плаващите формули във фона (.bg)
+   и поправка за бутона „нагоре“ (totop.js). Плаващите формули и височината на лентата
+   се задават от urok.js. Цветовете на лентите могат да се сменят в урока с --u-*. */
+
+:root{--u-acc:#1f5fbf;--u-card:#fff;--u-ink:#1d2433;--u-line:#d6dce8;--u-soft:#eaf1fb}
+@media (prefers-color-scheme:dark){:root{--u-acc:#7aaeff;--u-card:#1c2330;--u-ink:#e6eaf2;--u-line:#34405a;--u-soft:#22304a}}
+
+/* плавно превъртане; заглавията не се скриват под лентата с точките */
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--navh,52px) + 10px)}
+
+/* основна част */
+.urok{box-sizing:border-box;max-width:1060px;margin:0 auto;position:relative;z-index:1}
+:where(.urok){padding:16px 16px 40px}
+
+/* бутони „Начало“ и „N. клас“ */
+.snav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:4px 0 12px}
+.snav .sep{display:none}
+.snav a{display:inline-block;padding:6px 11px;border-radius:999px;border:1px solid var(--u-line);background:var(--u-soft);color:var(--u-acc);font:600 14px/1.4 system-ui,"Segoe UI",sans-serif;text-decoration:none}
+.snav a:hover,.snav a:focus-visible{background:var(--u-acc);border-color:var(--u-acc);color:var(--u-card);outline:none}
+@media (max-width:420px){.snav a{padding:6px 9px}}
+
+/* лента с точките на урока – винаги видима най-горе */
+.tnav{position:sticky;top:0;z-index:6;display:flex;gap:4px;overflow-x:auto;background:var(--u-card);border:1px solid var(--u-line);border-radius:12px;padding:6px 10px;padding-top:max(6px,env(safe-area-inset-top,0px));margin:12px 0;font:15px/1.4 system-ui,"Segoe UI",sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.tnav a{white-space:nowrap;color:var(--u-ink);text-decoration:none;padding:5px 12px;border-radius:99px}
+.tnav a:first-child{margin-left:auto}
+.tnav a:last-child{margin-right:auto}
+.tnav a:hover,.tnav a:focus-visible{background:var(--u-soft);color:var(--u-acc);outline:none}
+
+/* плаващи формули във фона */
+.bg{position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none}
+.bg span{position:absolute;bottom:-80px;font-family:"Cambria Math",Georgia,serif;font-style:italic;color:var(--u-acc);opacity:.13;white-space:nowrap;animation:u-fl linear infinite}
+@keyframes u-fl{from{transform:translateY(0) rotate(var(--r0))}to{transform:translateY(-115vh) rotate(var(--r1))}}
+@media (prefers-reduced-motion:reduce){.bg span{animation:none;bottom:auto}}
+
+/* футърът и бутонът „нагоре“ над фона */
+.site-footer{position:relative;z-index:1}
+#toTop svg{width:24px;height:24px;max-width:none;margin:0;background:none;border:0;border-radius:0}
+
+@media print{.tnav,.snav,.bg{display:none}}
