@@ -9,6 +9,7 @@
 :root{--bg:#f6f8fb;--card:#fff;--ink:#1d2433;--mut:#5b6578;--acc:#1f5fbf;--acc2:#e8f0fc;--ok:#1b7f4b;--okb:#e3f5ea;--bad:#b3261e;--badb:#fbe7e5;--line:#d5dbe6;--ex:#fff8e6;--exl:#e8c872}
 @media (prefers-color-scheme:dark){:root{--bg:#141922;--card:#1c2330;--ink:#e6eaf2;--mut:#9aa5ba;--acc:#7aaeff;--acc2:#22304a;--ok:#6fd49b;--okb:#17352a;--bad:#ff8a80;--badb:#3d1f1d;--line:#34405a;--ex:#2b2716;--exl:#7a6a2c}}
 *{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--navh,52px) + 10px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Georgia,"Times New Roman",serif}
 main{max-width:1060px;margin:0 auto;padding:20px 16px 40px;position:relative;z-index:1}
 header{padding:28px 0 12px;border-bottom:3px solid var(--acc);text-align:center}
@@ -55,6 +56,12 @@ td,th{border:1px solid var(--line);padding:5px 12px;text-align:center}
 .snav a{display:inline-block;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--acc2);color:var(--acc);font:600 14px/1.4 system-ui,"Segoe UI",sans-serif;text-decoration:none}
 .snav a:hover,.snav a:focus-visible{background:var(--acc);border-color:var(--acc);color:var(--card);outline:none}
 @media (max-width:420px){.snav a{padding:6px 9px}}
+.tnav{position:sticky;top:0;z-index:6;display:flex;gap:4px;overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 10px;padding-top:max(6px,env(safe-area-inset-top,0px));margin:14px 0 0;font:15px/1.4 system-ui,"Segoe UI",sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.tnav a{white-space:nowrap;color:var(--ink);text-decoration:none;padding:5px 12px;border-radius:99px}
+.tnav a:first-child{margin-left:auto}.tnav a:last-child{margin-right:auto}
+.tnav a:hover,.tnav a:focus-visible{background:var(--acc2);color:var(--acc);outline:none}
+@media print{.tnav{display:none}}
+#toTop svg{width:24px;height:24px;margin:0;background:none;border:0;border-radius:0}
 </style>
 <link rel="stylesheet" href="../footer.css?v=20261126m">
 </head>
@@ -68,9 +75,12 @@ td,th{border:1px solid var(--line);padding:5px 12px;text-align:center}
 </nav>
 <h1>Нули на полиноми</h1>
 </header>
+<nav class="tnav" aria-label="Съдържание на урока">
+<a href="#s1">Нула на полином</a><a href="#s2">Теорема на Безу</a><a href="#s3">Рационални нули</a><a href="#s4">Кратност</a><a href="#s5">Тест</a><a href="#s6">Вярно или грешно</a><a href="#s7">Задачи</a><a href="#p2">Упражнение</a>
+</nav>
 <div id="p1">
 
-<section>
+<section id="s1">
 <h2>1. Какво е нула на полином?</h2>
 <p><b>Полином</b> е израз от вида <span class="m">P(x) = aₙxⁿ + … + a₁x + a₀</span>. Например <span class="m">P(x) = x³ − 6x² + 11x − 6</span>.</p>
 <div class="def"><b>Нула (корен)</b> на полинома <span class="m">P(x)</span> е число <span class="m">a</span>, за което <span class="m">P(a) = 0</span>.</div>
@@ -83,7 +93,7 @@ td,th{border:1px solid var(--line);padding:5px 12px;text-align:center}
 </figure>
 </section>
 
-<section>
+<section id="s2">
 <h2>2. Теорема на Безу</h2>
 <div class="def">Остатъкът при деление на <span class="m">P(x)</span> на <span class="m">(x − a)</span> е равен на <span class="m">P(a)</span>.</div>
 <p><b>Следствие:</b> <span class="m">a</span> е нула на <span class="m">P(x)</span> ⇔ <span class="m">P(x)</span> се дели на <span class="m">(x − a)</span> без остатък, т.е. <span class="m">P(x) = (x − a)·Q(x)</span>.</p>
@@ -93,7 +103,7 @@ td,th{border:1px solid var(--line);padding:5px 12px;text-align:center}
 Внимание: при <span class="m">x + 3</span> = <span class="m">x − (−3)</span> смятаме <span class="m">P(−3)</span>.</div>
 </section>
 
-<section>
+<section id="s3">
 <h2>3. Как намираме нулите? Рационални нули</h2>
 <div class="def">Нека <span class="m">P(x)</span> има <b>цели коефициенти</b>. Ако несъкратимата дроб <span class="m">p/q</span> е нула, то <b>p дели свободния член</b> <span class="m">a₀</span>, а <b>q дели старшия коефициент</b> <span class="m">aₙ</span>.</div>
 <p>Така получаваме краен списък от „кандидати“, които проверяваме един по един.</p>
@@ -111,7 +121,7 @@ td,th{border:1px solid var(--line);padding:5px 12px;text-align:center}
 </figure>
 </section>
 
-<section>
+<section id="s4">
 <h2>4. Кратност на нула</h2>
 <p>Ако <span class="m">P(x) = (x − a)ᵏ · Q(x)</span> и <span class="m">Q(a) ≠ 0</span>, то <span class="m">a</span> е нула с <b>кратност k</b>.</p>
 <ul>
@@ -127,20 +137,20 @@ td,th{border:1px solid var(--line);padding:5px 12px;text-align:center}
 <div class="def"><b>Запомни:</b> полином от степен <span class="m">n</span> има най-много <span class="m">n</span> реални нули (броени с кратностите им). Полином като <span class="m">x² + 1</span> няма реални нули.</div>
 </section>
 
-<section>
+<section id="s5">
 <h2>5. Кратък тест</h2>
 <p>Избери отговор. Веднага ще видиш дали е верен.</p>
 <div id="test"></div>
 <p class="score" id="tscore"></p>
 </section>
 
-<section>
+<section id="s6">
 <h2>6. Въпроси за проверка – вярно или грешно?</h2>
 <p>Натисни <b>Вярно</b> или <b>Грешно</b> за всяко твърдение.</p>
 <div id="tf"></div>
 </section>
 
-<section>
+<section id="s7">
 <h2>7. Задачи за самостоятелна работа</h2>
 <p>Опитай първо сам. Можеш да видиш само отговора, за да се провериш, или подробното решение.</p>
 <div id="tasks"></div>
@@ -419,6 +429,9 @@ tasks.forEach(function(z,i){
   kh+='<div class="q"><p>Задача '+(i+1)+'. '+z.t+'</p>'+btns('t',i,z.s,G1[i])+'</div>';
 });
 document.getElementById('tasks').innerHTML=kh;
+</script>
+<script>
+(function(){var n=document.querySelector('.tnav');function f(){document.documentElement.style.setProperty('--navh',n.offsetHeight+'px')}f();addEventListener('resize',f)})();
 </script>
 <script src="../totop.js?v=20261126m" defer></script>
 </body>
