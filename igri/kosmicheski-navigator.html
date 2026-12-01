@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Космически навигатор – игра с вектори – Мат Зона</title>
+<style>
+:root{--sp:#0d1230;--sp2:#161d45;--ink:#eef1ff;--mute:#a7b0d8;--gold:#ffd84d;--ok:#5fe3a1;--bad:#ff7a8a;--line:#34407a;--acc:#8fb8ff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;background:var(--sp);
+background-image:radial-gradient(1px 1px at 12% 18%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 72% 9%,#fff9 50%,transparent 51%),radial-gradient(1.5px 1.5px at 40% 60%,#fff6 50%,transparent 51%),radial-gradient(1px 1px at 88% 44%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 22% 82%,#fff7 50%,transparent 51%),radial-gradient(ellipse at 50% -10%,#2b2f7a 0,transparent 60%);background-size:260px 260px,310px 310px,370px 370px,290px 290px,330px 330px,100% 100%}
+main{max-width:720px;margin:0 auto;padding:12px}
+h1{font-size:clamp(26px,7vw,40px);margin:6px 0 8px}
+p{line-height:1.55;color:var(--mute);margin:8px 0}
+.panel{background:var(--sp2);border:2px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.hidden{display:none!important}
+button{font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.btn{background:var(--gold);color:#1b1640;border:0;border-radius:12px;padding:13px 22px;font-weight:800;font-size:17px}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.btn:focus-visible,.st button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.mid{text-align:center}
+.fnav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:6px 0 12px}
+.fnav a{display:inline-block;padding:7px 13px;border-radius:999px;border:2px solid var(--line);background:var(--sp2);color:var(--ink);font-weight:700;font-size:15px;text-decoration:none}
+.fnav a:hover,.fnav a:focus-visible{border-color:var(--gold);color:var(--gold);outline:none}
+.rules{padding-left:20px}.rules li{margin:6px 0;color:var(--mute)}
+.hud{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 10px;font-weight:800}
+.hud .lv{color:var(--acc)}.hud .sc{color:var(--gold)}.hud .hp{letter-spacing:2px;font-size:20px}
+.bar{height:8px;border-radius:6px;background:#0b0f28;overflow:hidden;margin:-2px 0 12px;border:1px solid var(--line)}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--gold));transition:width .4s}
+.mt{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--gold);margin:0 0 4px}
+.task{color:var(--ink);margin:0 0 10px;line-height:1.85;font-size:17px}
+.m{font-family:Georgia,"Times New Roman",serif;white-space:nowrap}
+.v{display:inline-block;position:relative;font-style:italic;font-family:Georgia,"Times New Roman",serif}
+.v::before{content:"→";position:absolute;left:0;right:0;top:-.6em;text-align:center;font-size:.72em;font-style:normal;line-height:1}
+#board{display:block;width:100%;max-width:440px;margin:0 auto 12px;background:#0a0e26;border-radius:12px;border:1px solid var(--line);touch-action:manipulation;user-select:none}
+#board.tap{cursor:crosshair}
+.ctrl{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px}
+.vin{display:flex;align-items:center;gap:6px;font-family:Georgia,"Times New Roman",serif;font-size:26px;font-weight:700}
+.st{display:flex;align-items:center;gap:4px}
+.st button{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:#0b0f28;color:var(--ink);font-size:24px;font-weight:800;line-height:1}
+.st output{min-width:44px;text-align:center}
+.hint{font-size:14px;color:var(--mute);text-align:center;width:100%;margin:0}
+.fb{margin-top:12px;padding:10px 12px;border-left:6px solid var(--mute);background:#0b0f28;border-radius:8px;line-height:1.85}
+.fb.good{border-color:var(--ok)}.fb.wrong{border-color:var(--bad)}
+.stars{font-size:46px;letter-spacing:6px;color:var(--gold);margin:4px 0}
+.stars .off{color:#3a4373}
+.log{list-style:none;padding:0;margin:12px 0;text-align:left}
+.log li{padding:6px 10px;border-bottom:1px solid var(--line);color:var(--mute);line-height:1.6}
+.log b.ok{color:var(--ok)}.log b.bad{color:var(--bad)}
+.ebtns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:10px}
+@media (max-width:420px){main{padding:8px}.panel{padding:12px}.task{font-size:16px}.vin{font-size:22px}.st button{width:40px;height:40px}}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+<link rel="stylesheet" href="../footer.css?v=20261126m">
+</head>
+<body>
+<main>
+<nav class="fnav" aria-label="Главно меню">
+  <a href="../index.html">Начало</a>
+  <a href="index.html">Игри</a>
+  <a href="../11-klas/koordinati-na-vektor.html">Урокът „Координати на вектор“</a>
+</nav>
+
+<section class="panel" id="intro">
+ <h1>🚀 Космически навигатор</h1>
+ <p>Ти си навигатор на ракета, която лети по координатната мрежа. Всеки скок е вектор – пресметни го правилно и ракетата ще стигне целта. Игра по урока „Координати на вектор“.</p>
+ <ul class="rules">
+  <li>Има 15 мисии, които стават по-трудни.</li>
+  <li>В някои мисии въвеждаш координатите на вектора с бутоните − и +, а в други докосваш точка от мрежата.</li>
+  <li>Ракетата лети по твоя отговор, така че веднага виждаш къде е кацнала.</li>
+  <li>Верен отговор носи 100 точки, а всеки следващ верен поред – по 20 точки бонус.</li>
+  <li>Имаш 3 живота ❤️. Грешен отговор отнема един живот.</li>
+ </ul>
+ <p id="best"></p>
+ <div class="mid"><button class="btn" id="start">Старт</button></div>
+</section>
+
+<section class="panel hidden" id="game">
+ <div class="hud"><span class="lv" id="lv"></span><span class="hp" id="hp" aria-label="Животи"></span><span class="sc" id="sc"></span></div>
+ <div class="bar" aria-hidden="true"><i id="prog"></i></div>
+ <p class="mt" id="mt"></p>
+ <p class="task" id="task"></p>
+ <svg id="board" viewBox="0 0 336 336" role="img" aria-label="Координатна мрежа"></svg>
+ <div class="ctrl" id="ctrl"></div>
+ <div class="fb hidden" id="fb" role="status"></div>
+ <div class="mid hidden" id="nx" style="margin-top:12px"><button class="btn" id="next">Следваща мисия</button></div>
+</section>
+
+<section class="panel mid hidden" id="end">
+ <h1 id="etitle"></h1>
+ <div class="stars" id="stars"></div>
+ <p id="esum"></p>
+ <ul class="log" id="log"></ul>
+ <div class="ebtns">
+  <button class="btn" id="again">Играй пак</button>
+  <a class="btn alt" href="../11-klas/koordinati-na-vektor.html" style="text-decoration:none">Към урока</a>
+ </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <div class="sf-logo" aria-hidden="true">∑</div>
+        <div class="sf-brand-text">
+          <div class="sf-name">Мат Зона</div>
+          <div class="sf-tagline">Образователен портал по математика</div>
+        </div>
+      </div>
+      <ul class="sf-links" aria-label="Навигация във футъра">
+        <li><a href="../index.html">Начало</a></li>
+        <li><a href="../8-klas/index.html">8. клас</a></li>
+        <li><a href="../9-klas/index.html">9. клас</a></li>
+        <li><a href="../11-klas/index.html">11. клас</a></li>
+      </ul>
+    </div>
+    <div class="sf-copy">© 2026 Даниела Петрова · Учебни материали с образователна цел</div>
+  </div>
+</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const pick=a=>a[rnd(0,a.length-1)];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const M=n=>String(n).replace('-','−');
+const B=n=>n<0?'('+M(n)+')':String(n);
+const P=(x,y)=>`<span class="m">(${M(x)}; ${M(y)})</span>`;
+const V=t=>`<span class="v">${t}</span>`;
+const add=(a,b)=>[a[0]+b[0],a[1]+b[1]],sub=(a,b)=>[a[0]-b[0],a[1]-b[1]],mul=(k,a)=>[k*a[0],k*a[1]];
+const eq=(a,b)=>a[0]===b[0]&&a[1]===b[1];
+const L=6,ok=p=>Math.abs(p[0])<=L&&Math.abs(p[1])<=L;
+const rp=(m=5)=>[rnd(-m,m),rnd(-m,m)];
+const nz=(a,b)=>{let v=0;while(v===0)v=rnd(a,b);return v};
+const d2=(a,b)=>(a[0]-b[0])**2+(a[1]-b[1])**2;
+const TR=[[3,4,5],[4,3,5],[6,8,10],[8,6,10],[0,5,5],[4,0,4],[0,3,3],[5,0,5]];
+const PL=['🪐','🌍','🌕','🌎','🔴'];
+
+/* ---------- мисии ---------- */
+function mJump(fromO){
+  let A,v,Bp;do{A=fromO?[0,0]:rp(5);v=[nz(-6,6),rnd(-6,6)];if(Math.random()<.5)v=[v[1],v[0]];Bp=add(A,v)}while(!ok(Bp)||d2(A,Bp)<5||(v[0]===0&&v[1]===0));
+  return{name:'Скок до планетата',kind:'vec',start:A,ans:v,scene:{planets:[[...Bp,pick(PL),'B']]},
+    text:`Ракетата е в ${fromO?'началото O'+P(0,0):'A'+P(...A)}, а планетата – в B${P(...Bp)}. Въведи вектора ${V(fromO?'OB':'AB')} на скока.`,
+    why:fromO?`Началото е O, затова координатите на ${V('OB')} са координатите на B: ${P(...v)}.`:`Край минус начало: ${V('AB')} = (${M(Bp[0])} − ${B(A[0])}; ${M(Bp[1])} − ${B(A[1])}) = ${P(...v)}.`};
+}
+function mLand(){
+  let A,v,Bp;do{A=rp(5);v=[nz(-6,6),nz(-6,6)];Bp=add(A,v)}while(!ok(Bp));
+  return{name:'Къде ще кацне?',kind:'tap',start:A,ans:Bp,scene:{},
+    text:`Ракетата е в A${P(...A)} и прави скок по вектора ${V('v')}${P(...v)}. Докосни точката, в която ще кацне.`,
+    why:`B = A + ${V('v')} = (${M(A[0])} + ${B(v[0])}; ${M(A[1])} + ${B(v[1])}) = ${P(...Bp)}.`};
+}
+function mTwo(){
+  let A,a,Bp,b;do{A=rp(5);a=[nz(-4,4),nz(-4,4)];Bp=rp(6);b=sub(sub(Bp,A),a)}while(!ok(add(A,a))||eq(b,[0,0])||Math.abs(b[0])>7||Math.abs(b[1])>7||d2(A,Bp)<4);
+  const AB=sub(Bp,A);
+  return{name:'Два скока',kind:'vec',start:A,first:a,ans:b,scene:{planets:[[...Bp,pick(PL),'B']],vecs:[[A,add(A,a),'a']]},
+    text:`Ракетата е в A${P(...A)}. Първият скок е по вектора ${V('a')}${P(...a)} (пунктирът). Какъв трябва да е вторият скок ${V('b')}, за да стигне до планетата B${P(...Bp)}?`,
+    why:`${V('a')} + ${V('b')} = ${V('AB')} = ${P(...AB)}, затова ${V('b')} = ${V('AB')} − ${V('a')} = (${M(AB[0])} − ${B(a[0])}; ${M(AB[1])} − ${B(a[1])}) = ${P(...b)}.`};
+}
+function mFuel(){
+  let A,t,v,Bp;do{A=rp(5);t=pick(TR.filter(x=>x[0]&&x[1]));v=[t[0]*pick([1,-1]),t[1]*pick([1,-1])];Bp=add(A,v)}while(!ok(Bp));
+  return{name:'Колко гориво?',kind:'num',start:A,ans:t[2],fly:Bp,scene:{planets:[[...Bp,pick(PL),'B']]},
+    text:`За всяка единица дължина ракетата харчи 1 ⛽. Колко гориво трябва за прелитането от A${P(...A)} до B${P(...Bp)} по права линия?`,
+    why:`${V('AB')} = ${P(...v)}, затова |${V('AB')}| = √(${B(v[0])}² + ${B(v[1])}²) = √${t[2]*t[2]} = ${t[2]}.`};
+}
+function mMid(){
+  let A,Bp;do{A=rp(6);Bp=rp(6)}while((A[0]+Bp[0])%2||(A[1]+Bp[1])%2||d2(A,Bp)<16);
+  const Mp=[(A[0]+Bp[0])/2,(A[1]+Bp[1])/2];
+  return{name:'Станция по средата',kind:'tap',start:null,ans:Mp,station:true,scene:{planets:[[...A,'🌍','A'],[...Bp,'🪐','B']]},
+    text:`Построй космическа станция 🛰️ точно по средата между планетите A${P(...A)} и B${P(...Bp)}. Докосни мястото.`,
+    why:`Средата е M = ((${M(A[0])} + ${B(Bp[0])}) : 2; (${M(A[1])} + ${B(Bp[1])}) : 2) = ${P(...Mp)}.`};
+}
+function mCombo(){
+  let A,a,b,k,m,Bp;do{A=rp(5);a=[rnd(-3,3),rnd(-3,3)];b=[rnd(-3,3),rnd(-3,3)];k=pick([2,3,-2,-1]);m=pick([1,-1,2,-2]);Bp=add(A,add(mul(k,a),mul(m,b)))}while(!ok(Bp)||eq(Bp,A)||eq(a,[0,0])||eq(b,[0,0]));
+  const term=(c,t)=>(c===1?'':c===-1?'−':M(c))+V(t),ex=`${term(k,'a')} ${m<0?'−':'+'} ${term(Math.abs(m),'b')}`,s=add(mul(k,a),mul(m,b));
+  return{name:'Комбиниран двигател',kind:'tap',start:A,ans:Bp,scene:{},
+    text:`Ракетата е в A${P(...A)}. Двигателят ѝ дава скок ${ex}, където ${V('a')}${P(...a)} и ${V('b')}${P(...b)}. Докосни точката, в която ще кацне.`,
+    why:`${ex} = ${P(...mul(k,a))} + ${P(...mul(m,b))} = ${P(...s)}. Кацането е в A + ${P(...s)} = ${P(...Bp)}.`};
+}
+function mPar(){
+  let A,Bq,C,D;do{A=rp(5);Bq=rp(5);C=rp(5);D=sub(add(A,C),Bq)}while(!ok(D)||Math.abs((Bq[0]-A[0])*(C[1]-A[1])-(Bq[1]-A[1])*(C[0]-A[0]))<8||d2(A,Bq)<5||d2(Bq,C)<5);
+  return{name:'Сателитен успоредник',kind:'tap',start:null,ans:D,station:true,close:[A,Bq,C,D,A],scene:{sats:[[...A,'A'],[...Bq,'B'],[...C,'C']],poly:[A,Bq,C]},
+    text:`Три сателита са в A${P(...A)}, B${P(...Bq)} и C${P(...C)}. Постави четвъртия сателит D така, че ABCD да е успоредник.`,
+    why:`В успоредника ${V('AB')} = ${V('DC')}. ${V('AB')} = ${P(...sub(Bq,A))}, затова D = C − ${V('AB')} = ${P(...D)}.`};
+}
+function mEnd(){
+  let A,Mp,Bp;do{A=rp(5);Mp=rp(4);Bp=sub(mul(2,Mp),A)}while(!ok(Bp)||d2(A,Mp)<4);
+  return{name:'Изгубената планета',kind:'tap',start:null,ans:Bp,scene:{planets:[[...A,'🌍','A']],sats:[[...Mp,'M']]},
+    text:`Станцията M${P(...Mp)} е точно по средата между планетата A${P(...A)} и изгубената планета B. Докосни къде е B.`,
+    why:`x<sub>B</sub> = 2x<sub>M</sub> − x<sub>A</sub> и y<sub>B</sub> = 2y<sub>M</sub> − y<sub>A</sub>, тоест B = (${2*Mp[0]} − ${B(A[0])}; ${2*Mp[1]} − ${B(A[1])}) = ${P(...Bp)}.`};
+}
+function mReach(){
+  let A,t,v,T;do{A=rp(3);t=pick(TR);v=[t[0]*pick([1,-1]),t[1]*pick([1,-1])];T=add(A,v)}while(!ok(T));
+  const c=t[2],ps=[T];let g=0;
+  while(ps.length<3&&g++<500){const q=rp(6);if(d2(q,A)!==c*c&&d2(q,A)>=4&&ps.every(p=>d2(p,q)>=8))ps.push(q)}
+  if(ps.length<3)return mReach();
+  const em=shuffle([...PL]),lab=['P','Q','R'],pl=shuffle(ps).map((p,i)=>[...p,em[i],lab[i]]);
+  const dist=p=>{const s=d2(p,A),r=Math.sqrt(s);return Number.isInteger(r)?`√${s} = ${r}`:`√${s}`};
+  return{name:'Точно гориво',kind:'tap',start:A,ans:T,planetsOnly:true,scene:{planets:pl},
+    text:`Ракетата е в A${P(...A)} и има точно ${c} ⛽ (1 ⛽ за единица дължина). До коя планета ще стигне по права линия, като изразходва цялото гориво? Докосни планетата.`,
+    why:'Сравняваме разстоянията: '+pl.map(p=>`${p[3]}${P(p[0],p[1])}: √(${B(p[0]-A[0])}² + ${B(p[1]-A[1])}²) = ${dist([p[0],p[1]])}`).join('; ')+`. Точно ${c} е до ${pl.find(p=>eq([p[0],p[1]],T))[3]}.`};
+}
+function plan(){
+  return [()=>mJump(true),mLand,mJump,mLand,mJump,
+    ...shuffle([mTwo,mFuel,mMid,mJump,mLand]),
+    ...shuffle([mCombo,mPar,mEnd,mReach,mTwo])];
+}
+
+/* ---------- чертеж ---------- */
+const R=7,C=24,X=x=>(x+R)*C,Y=y=>(R-y)*C,NS='http://www.w3.org/2000/svg';
+function draw(q){
+  const s=q.scene;let h=`<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8fb8ff"/></marker>
+  <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5fe3a1"/></marker></defs>`;
+  for(let i=-L;i<=L;i++)h+=`<line x1="${X(i)}" y1="${Y(L)}" x2="${X(i)}" y2="${Y(-L)}" stroke="#1d2650"/><line x1="${X(-L)}" y1="${Y(i)}" x2="${X(L)}" y2="${Y(i)}" stroke="#1d2650"/>`;
+  h+=`<line x1="${X(-R)+6}" y1="${Y(0)}" x2="${X(R)-6}" y2="${Y(0)}" stroke="#56609a" stroke-width="2"/><line x1="${X(0)}" y1="${Y(-R)+6}" x2="${X(0)}" y2="${Y(R)-6}" stroke="#56609a" stroke-width="2"/>`;
+  h+=`<text x="${X(R)-8}" y="${Y(0)-6}" fill="#7d88c4" font-size="13" font-style="italic" text-anchor="end">x</text><text x="${X(0)+7}" y="${Y(R)+16}" fill="#7d88c4" font-size="13" font-style="italic">y</text>`;
+  [[-5,'−5'],[1,'1'],[5,'5']].forEach(([v,t])=>{h+=`<text x="${X(v)}" y="${Y(0)+15}" fill="#7d88c4" font-size="11" text-anchor="middle">${t}</text><text x="${X(0)-5}" y="${Y(v)+4}" fill="#7d88c4" font-size="11" text-anchor="end">${t}</text>`});
+  h+=`<text x="${X(0)-5}" y="${Y(0)+15}" fill="#7d88c4" font-size="11" text-anchor="end">0</text>`;
+  if(s.poly)h+=`<polyline points="${s.poly.map(p=>X(p[0])+','+Y(p[1])).join(' ')}" fill="none" stroke="#8fb8ff" stroke-width="1.5" stroke-dasharray="4 4" opacity=".7"/>`;
+  (s.vecs||[]).forEach(([a,b,l])=>{h+=`<line x1="${X(a[0])}" y1="${Y(a[1])}" x2="${X(b[0])}" y2="${Y(b[1])}" stroke="#8fb8ff" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#ah)"/><text x="${(X(a[0])+X(b[0]))/2+7}" y="${(Y(a[1])+Y(b[1]))/2-7}" fill="#8fb8ff" font-size="16" font-weight="700" font-style="italic">${l}</text>`});
+  (s.planets||[]).forEach(([x,y,e,l])=>{h+=`<text x="${X(x)}" y="${Y(y)+7}" font-size="21" text-anchor="middle">${e}</text><text x="${X(x)+12}" y="${Y(y)-10}" fill="#eef1ff" font-size="14" font-weight="700">${l}</text>`});
+  (s.sats||[]).forEach(([x,y,l])=>{h+=`<text x="${X(x)}" y="${Y(y)+7}" font-size="19" text-anchor="middle">🛰️</text><text x="${X(x)+12}" y="${Y(y)-10}" fill="#eef1ff" font-size="14" font-weight="700">${l}</text>`});
+  h+=`<polyline id="trail" points="" fill="none" stroke="#ffd84d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/><g id="fx"></g><g id="mark"></g>`;
+  if(q.start)h+=`<g id="rocket" transform="translate(${X(q.start[0])},${Y(q.start[1])})"><g id="rrot"><text y="8" font-size="23" text-anchor="middle">🚀</text></g></g>`;
+  $('board').innerHTML=h;
+}
+const svgEl=(tag,attrs)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);return e};
+function ring(p,col){return svgEl('circle',{cx:X(p[0]),cy:Y(p[1]),r:10,fill:'none',stroke:col,'stroke-width':3})}
+function cross(p){const g=svgEl('g',{stroke:'#ff7a8a','stroke-width':3.5,'stroke-linecap':'round'});
+  g.appendChild(svgEl('line',{x1:X(p[0])-7,y1:Y(p[1])-7,x2:X(p[0])+7,y2:Y(p[1])+7}));g.appendChild(svgEl('line',{x1:X(p[0])+7,y1:Y(p[1])-7,x2:X(p[0])-7,y2:Y(p[1])+7}));return g}
+function ghostArrow(a,b){$('fx').appendChild(svgEl('line',{x1:X(a[0]),y1:Y(a[1]),x2:X(b[0]),y2:Y(b[1]),stroke:'#5fe3a1','stroke-width':2.5,'stroke-dasharray':'5 4','marker-end':'url(#ag)'}))}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function fly(path){
+  return new Promise(done=>{
+    const r=$('rocket');if(!r||path.length<2)return done();
+    const tr=$('trail'),pts=[path[0]];let i=0;
+    const seg=()=>{
+      if(i>=path.length-1)return done();
+      const a=path[i],b=path[i+1],dx=b[0]-a[0],dy=b[1]-a[1],ang=Math.atan2(-dy,dx)*180/Math.PI+45;
+      $('rrot').setAttribute('transform',`rotate(${ang})`);
+      const T=reduce?1:Math.max(450,Math.hypot(dx,dy)*90);let t0=null;
+      const step=ts=>{if(t0===null)t0=ts;let k=Math.min(1,(ts-t0)/T);const e=k<.5?2*k*k:1-(-2*k+2)**2/2;
+        const x=a[0]+dx*e,y=a[1]+dy*e;r.setAttribute('transform',`translate(${X(x)},${Y(y)})`);
+        tr.setAttribute('points',[...pts,[x,y]].map(p=>X(p[0])+','+Y(p[1])).join(' '));
+        if(k<1)requestAnimationFrame(step);else{pts.push(b);i++;seg()}};
+      requestAnimationFrame(step);
+    };
+    seg();
+  });
+}
+
+/* ---------- игра ---------- */
+const N=15,G={list:[],i:0,hp:3,score:0,streak:0,log:[],q:null,busy:false,val:null,tapP:null};
+const BEST='mz-kosmos-best';
+const show=id=>['intro','game','end'].forEach(s=>$(s).classList.toggle('hidden',s!==id));
+function bestUI(){const b=+localStorage.getItem(BEST)||0;$('best').textContent=b?`Твоят най-добър резултат: ${b} точки.`:''}
+function hud(){
+  $('lv').textContent=`Мисия ${Math.min(G.i+1,N)} / ${N}`;$('sc').textContent=`${G.score} т.`;
+  $('hp').textContent='❤️'.repeat(G.hp)+'🖤'.repeat(3-G.hp);$('prog').style.width=(G.i/N*100)+'%';
+}
+function start(){G.list=plan();G.i=0;G.hp=3;G.score=0;G.streak=0;G.log=[];show('game');mission()}
+function stepper(id,val,min,max){
+  return `<span class="st"><button type="button" data-s="${id}" data-d="-1" aria-label="намали">−</button><output id="${id}">${val}</output><button type="button" data-s="${id}" data-d="1" aria-label="увеличи">+</button></span>`;
+}
+function mission(){
+  const q=G.q=G.list[G.i]();G.busy=false;G.tapP=null;
+  hud();$('mt').textContent=q.name;$('task').innerHTML=q.text;draw(q);
+  $('fb').classList.add('hidden');$('nx').classList.add('hidden');
+  const c=$('ctrl');$('board').classList.toggle('tap',q.kind==='tap');
+  if(q.kind==='vec'){
+    G.val=[0,0];
+    c.innerHTML=`<div class="vin"><span class="v">${q.first?'b':q.text.includes('OB')?'OB':'AB'}</span>&nbsp;(${stepper('vx',0)};${stepper('vy',0)})</div><button class="btn" id="go">Полет! 🚀</button>`;
+  }else if(q.kind==='num'){
+    G.val=0;
+    c.innerHTML=`<div class="vin">⛽ ${stepper('vn',0)}</div><button class="btn" id="go">Зареди и лети 🚀</button>`;
+  }else{
+    c.innerHTML=`<p class="hint">${q.planetsOnly?'Докосни една от планетите.':'Докосни точка от мрежата.'}</p><button class="btn" id="go" disabled>Потвърди</button>`;
+  }
+  c.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{
+    if(G.busy)return;const id=b.dataset.s,d=+b.dataset.d;
+    if(id==='vn'){G.val=Math.max(0,Math.min(30,G.val+d));$('vn').textContent=G.val}
+    else{const k=id==='vx'?0:1;G.val[k]=Math.max(-14,Math.min(14,G.val[k]+d));$(id).textContent=M(G.val[k])}
+  });
+  $('go').onclick=submit;
+}
+function boardTap(ev){
+  const q=G.q;if(!q||q.kind!=='tap'||G.busy)return;
+  const sv=$('board'),pt=sv.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;
+  const p=pt.matrixTransform(sv.getScreenCTM().inverse());
+  let x=Math.round(p.x/C-R),y=Math.round(R-p.y/C);
+  if(Math.abs(x)>L||Math.abs(y)>L)return;
+  if(q.planetsOnly){const pl=q.scene.planets.map(a=>[a[0],a[1]]).sort((a,b)=>d2(a,[x,y])-d2(b,[x,y]))[0];if(d2(pl,[x,y])>2)return;[x,y]=pl}
+  G.tapP=[x,y];const m=$('mark');m.innerHTML='';m.appendChild(ring(G.tapP,'#ffd84d'));
+  m.appendChild(svgEl('text',{x:X(x),y:Y(y)+28,fill:'#ffd84d','font-size':12,'font-weight':700,'text-anchor':'middle'})).textContent=`(${M(x)}; ${M(y)})`;
+  $('go').disabled=false;
+}
+async function submit(){
+  const q=G.q;if(G.busy)return;G.busy=true;$('go').disabled=true;
+  let good,given;
+  if(q.kind==='vec'){given=[...G.val];good=eq(given,q.ans);
+    const path=q.first?[q.start,add(q.start,q.first),add(add(q.start,q.first),given)]:[q.start,add(q.start,given)];
+    await fly(path);
+    if(!good){const end=path[path.length-1];$('fx').appendChild(cross(end));const from=q.first?add(q.start,q.first):q.start;ghostArrow(from,add(from,q.ans))}
+  }else if(q.kind==='num'){given=G.val;good=given===q.ans;
+    if(good)await fly([q.start,q.fly]);
+    else{const d=sub(q.fly,q.start),len=Math.hypot(...d),k=Math.min(given/len,1.6),end=[q.start[0]+d[0]*k,q.start[1]+d[1]*k];
+      await fly([q.start,end]);ghostArrow(q.start,q.fly)}
+  }else{given=G.tapP;good=eq(given,q.ans);
+    const m=$('mark');m.innerHTML='';
+    if(q.start)await fly([q.start,good?q.ans:given]);
+    if(!good){$('fx').appendChild(cross(given));}
+    $('fx').appendChild(ring(q.ans,'#5fe3a1'));
+    if(q.close)$('fx').appendChild(svgEl('polyline',{points:q.close.map(p=>X(p[0])+','+Y(p[1])).join(' '),fill:'rgba(95,227,161,.08)',stroke:'#5fe3a1','stroke-width':2}));
+    if(q.station)$('fx').appendChild(svgEl('text',{x:X(q.ans[0]),y:Y(q.ans[1])+7,'font-size':19,'text-anchor':'middle'})).textContent='🛰️';
+  }
+  let gain=0;
+  if(good){G.streak++;gain=100+20*(G.streak-1);G.score+=gain}else{G.streak=0;G.hp--}
+  const fmt=v=>Array.isArray(v)?`(${M(v[0])}; ${M(v[1])})`:String(v);
+  G.log.push({n:G.i+1,name:q.name,good,given:fmt(given),ans:fmt(q.ans)});
+  const fb=$('fb');fb.className='fb '+(good?'good':'wrong');
+  fb.innerHTML=(good?`<b>Точно попадение! +${gain} т.</b>${G.streak>1?' Серия: '+G.streak+' 🔥':''}`:`<b>Мимо!</b> Твоят отговор: ${fmt(given)}. Верният е ${fmt(q.ans)}.`)+'<br>'+q.why;
+  G.i++;hud();
+  const over=G.hp<=0||G.i>=N;
+  $('next').textContent=over?'Виж резултата':'Следваща мисия';$('nx').classList.remove('hidden');$('next').focus({preventScroll:true});
+}
+function next(){if(G.hp<=0||G.i>=N)finish();else mission()}
+function finish(){
+  show('end');
+  const right=G.log.filter(r=>r.good).length,st=G.hp<=0?0:right>=14?3:right>=11?2:1;
+  $('etitle').textContent=G.hp<=0?'Ракетата остана без живот 💥':st===3?'Звезден навигатор! 🌟':'Мисията е изпълнена! 🚀';
+  $('stars').innerHTML=[0,1,2].map(i=>`<span class="${i<st?'':'off'}">★</span>`).join('');
+  const best=+localStorage.getItem(BEST)||0,nb=G.score>best;if(nb)localStorage.setItem(BEST,G.score);
+  $('esum').textContent=`Верни мисии: ${right} от ${G.log.length}. Точки: ${G.score}.`+(nb?' Нов личен рекорд!':best?` Най-добър резултат: ${best} т.`:'');
+  $('log').innerHTML=G.log.map(r=>`<li>${r.n}. ${r.name} – <b class="${r.good?'ok':'bad'}">${r.good?'✓':'✗'}</b> ${r.good?r.ans:'твоят отговор '+r.given+', верен '+r.ans}</li>`).join('');
+}
+$('board').addEventListener('click',boardTap);
+$('start').onclick=start;$('next').onclick=next;$('again').onclick=start;
+bestUI();
+</script>
+<script src="../totop.js?v=20261126m" defer></script>
+</body>
+</html>
