@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Графично решаване на системи линейни уравнения – урок за 9 клас</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#2f5f9e; --blue-dark:#24497a; --line:#d6dde6; --bg:#f3f5f8; --card:#ffffff;
+    --soft:#eef2f7; --green:#3f8a55; --green-bg:#e8f4ec; --red:#b8433a; --red-bg:#fbeaea; --text:#2b2f36;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:"Merriweather",Georgia,"Times New Roman",serif;line-height:1.65;font-size:17px}
+  .wrap{padding:24px 18px 60px}
+  h1{font-size:2.1em;color:var(--blue);text-align:center;margin:.2em 0 .6em;line-height:1.25}
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 26px;margin-bottom:24px;scroll-margin-top:70px}
+  h2{font-size:1.45em;margin:0 0 16px;padding-bottom:8px;border-bottom:2px solid var(--blue-dark)}
+  h3{color:var(--blue);font-size:1.15em;margin:22px 0 8px}
+  .note{background:var(--soft);border-left:5px solid var(--blue-dark);border-radius:6px;padding:12px 16px;margin:12px 0}
+  .note.green{border-left-color:var(--green);background:var(--green-bg)}
+  .note.red{border-left-color:var(--red);background:var(--red-bg)}
+  table{width:100%;border-collapse:collapse;margin:12px 0}
+  th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:middle}
+  th{background:#e9eef5}
+  table.pt{width:auto;display:inline-table;margin:6px 14px 6px 0;vertical-align:top}
+  table.pt td,table.pt th{padding:4px 12px;text-align:center}
+  table.pt th{white-space:nowrap}
+  .sys{display:inline-flex;flex-direction:column;border-left:2px solid #333;padding:2px 0 2px 8px;margin:4px 6px;vertical-align:middle;white-space:nowrap;line-height:1.9}
+  .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.9em;line-height:1.25;margin:0 2px}
+  .fr>span:first-child{border-bottom:1px solid currentColor;padding:0 3px}
+  .fr>span:last-child{padding:0 3px}
+  .eq{display:inline-block;margin:0 6px;font-weight:700;color:var(--blue-dark)}
+  .math-line{margin:8px 0;overflow-x:auto;padding:2px 0}
+  .ans{font-weight:700;color:var(--green)}
+  .step{margin:6px 0}
+  .task{border-top:1px solid var(--line);padding:14px 0}
+  .task:first-of-type{border-top:none}
+  .task-title{font-weight:700}
+  .graph{margin:10px 0;max-width:100%;overflow-x:auto}
+  .graph svg{display:block;max-width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:8px}
+  .two{display:flex;flex-wrap:wrap;gap:16px 30px;align-items:flex-start}
+  .btn{font-family:"Merriweather",Georgia,serif;font-size:.95em;background:#fff;color:var(--blue);border:1.5px solid #9aa7b8;border-radius:10px;padding:8px 18px;cursor:pointer;margin:6px 8px 6px 0}
+  .btn:hover{background:#eef3fa}
+  .hidden{display:none}
+  .reveal{margin-top:8px;border-left:5px solid var(--green);background:var(--soft);border-radius:6px;padding:10px 16px}
+  .q{padding:14px 0;border-bottom:1px solid var(--line)}
+  .q:last-of-type{border-bottom:none}
+  .opts{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+  .opt{font-family:"Merriweather",Georgia,serif;font-size:1em;background:#fff;border:1.5px solid #9aa7b8;border-radius:10px;padding:8px 18px;cursor:pointer;color:var(--text)}
+  .opt:hover{background:#f2f5f9}
+  .opt.ok{background:var(--green-bg);border-color:var(--green);color:var(--green);font-weight:700}
+  .opt.bad{background:var(--red-bg);border-color:var(--red);color:var(--red)}
+  .opt:disabled{cursor:default}
+  .fb{margin-top:8px;font-size:.95em}
+  .score{font-family:"Roboto",Arial,sans-serif;font-weight:500;background:#e9eef5;border-radius:10px;padding:10px 14px;margin-top:14px;display:inline-block}
+  @media (max-width:640px){
+    body{font-size:15.5px} section{padding:16px 14px} h1{font-size:1.6em}
+    th,td{padding:6px 7px}
+    table{font-size:.92em} th,td{overflow-wrap:anywhere}
+  }
+</style>
+<link rel="stylesheet" href="../footer.css?v=20261126m">
+<link rel="stylesheet" href="../urok.css?v=20261129">
+</head>
+<body>
+<div class="bg" id="bg" aria-hidden="true" data-sym='["ax + by = c", "y = kx + n", "y = −x + 4", "y = 2x − 1", "(3; 1)", "k₁ ≠ k₂", "k₁ = k₂", "n₁ ≠ n₂", "M(x₀; y₀)", "a ∩ b", "a ∥ b", "a ≡ b", "1 решение", "няма решение", "∞ решения", "x + y = 5", "2x − y = 1", "Oxy"]'></div>
+<div class="wrap urok">
+<nav class="snav" aria-label="Главно меню">
+  <a href="../index.html">Начало</a>
+  <a href="index.html">9. клас</a>
+</nav>
+<h1 style="text-align: center;">Графично представяне на решенията на системи линейни уравнения с две неизвестни</h1>
+<nav class="tnav" aria-label="Съдържание на урока">
+<a href="#teoria">Теория</a><a href="#resheni">Решени задачи</a><a href="#test">Тест</a><a href="#vqrno">Вярно или грешно</a><a href="#uprajnenie">Упражнение</a>
+</nav>
+
+  <!-- ===================== 1. ТЕОРИЯ ===================== -->
+  <section id="teoria">
+    <h2>1. Накратко от теорията</h2>
+
+    <div class="note">
+      На всяка наредена двойка (x; y), която е решение на уравнението <b>ax + by = c</b>, съпоставяме точка с тези координати в правоъгълна координатна система. Всички такива точки образуват <b>права</b> – графиката на уравнението.
+    </div>
+
+    <div class="note">
+      <b>Графично решение на система.</b> Построяваме в една и съща координатна система графиките на двете уравнения и намираме координатите на пресечните им точки. Те са решенията на системата.
+    </div>
+
+    <h3>Как построяваме графиката на ax + by = c?</h3>
+    <div class="note green">
+      Правата се определя от <b>две точки</b>. Най-удобно е да вземем x = 0 и да намерим y, а после y = 0 и да намерим x (точките, в които правата пресича осите).<br>
+      Пример: x + y = 4 → при x = 0: y = 4; при y = 0: x = 4.
+      <table class="pt"><tr><th>x</th><td>0</td><td>4</td></tr><tr><th>y</th><td>4</td><td>0</td></tr></table>
+    </div>
+
+    <h3>Алгоритъм за графично решаване</h3>
+    <table>
+      <tr><th style="width:8%">№</th><th>Действие</th></tr>
+      <tr><td>1</td><td>За всяко уравнение намираме по две точки и ги записваме в таблица.</td></tr>
+      <tr><td>2</td><td>Построяваме двете прави в една координатна система.</td></tr>
+      <tr><td>3</td><td>Отчитаме координатите на пресечната точка (ако има такава).</td></tr>
+      <tr><td>4</td><td>Проверяваме отговора чрез заместване в двете уравнения, защото от чертежа координатите често се отчитат приблизително.</td></tr>
+    </table>
+
+    <div class="note green">
+      <b>Запомнете!</b>
+      <table>
+        <tr><th>Брой решения</th><th>Графично представяне</th><th>Системата е</th></tr>
+        <tr><td>Едно решение</td><td>Графиките се пресичат в точка, чиито координати са решението.</td><td>определена</td></tr>
+        <tr><td>Няма решение</td><td>Графиките са две успоредни прави.</td><td>несъвместима</td></tr>
+        <tr><td>Безброй много решения</td><td>Графиките съвпадат.</td><td>неопределена</td></tr>
+      </table>
+    </div>
+
+    <div class="note">
+      <b>Как да познаем без чертеж?</b> Изразяваме y от двете уравнения: y = a₁x + b₁ и y = a₂x + b₂.<br>
+      • a₁ ≠ a₂ → пресичат се (едно решение);<br>
+      • a₁ = a₂ и b₁ ≠ b₂ → успоредни (няма решение);<br>
+      • a₁ = a₂ и b₁ = b₂ → съвпадат (безброй много решения).
+    </div>
+
+    <div class="note red">
+      <b>Задачи за лице.</b> Графиките на двете уравнения и координатните оси (или друга права) ограничават фигура. Върховете ѝ са пресечните точки на правите помежду им и с осите. Намираме ги, след което пресмятаме лицето – обикновено като лице на триъгълник S = <span class="fr"><span>a · h</span><span>2</span></span> или като разлика от лица.
+    </div>
+  </section>
+
+  <!-- ===================== 2. РЕШЕНИ ЗАДАЧИ ===================== -->
+  <section id="resheni">
+    <h2>2. Решени задачи</h2>
+
+    <div class="task">
+      <div class="task-title">Задача 1. Решете графично системата <span class="sys"><span>x − y = 2</span><span>x + y = 4</span></span></div>
+      <div class="step">Намираме по две точки от всяка графика:</div>
+      <table class="pt"><tr><th rowspan="2">x − y = 2</th><th>x</th><td>0</td><td>2</td></tr><tr><th>y</th><td>−2</td><td>0</td></tr></table>
+      <table class="pt"><tr><th rowspan="2">x + y = 4</th><th>x</th><td>0</td><td>4</td></tr><tr><th>y</th><td>4</td><td>0</td></tr></table>
+      <div class="graph" data-graph='{"x":[-2,6],"y":[-3,5],"l":[[1,-1,2,"x − y = 2"],[1,1,4,"x + y = 4"]],"p":[[3,1,"M(3; 1)"]]}'></div>
+      <div class="step">Правите се пресичат в точката M(3; 1). Проверка: 3 − 1 = 2 ✓, 3 + 1 = 4 ✓.</div>
+      <div class="step">Решение: <span class="ans">(3; 1)</span> – системата е определена.</div>
+    </div>
+
+    <div class="task">
+      <div class="task-title">Задача 2. Решете графично системата <span class="sys"><span>2x − 2y = 2</span><span>x − y = 3</span></span></div>
+      <table class="pt"><tr><th rowspan="2">2x − 2y = 2</th><th>x</th><td>0</td><td>1</td></tr><tr><th>y</th><td>−1</td><td>0</td></tr></table>
+      <table class="pt"><tr><th rowspan="2">x − y = 3</th><th>x</th><td>0</td><td>3</td></tr><tr><th>y</th><td>−3</td><td>0</td></tr></table>
+      <div class="graph" data-graph='{"x":[-2,6],"y":[-4,4],"l":[[2,-2,2,"2x − 2y = 2"],[1,-1,3,"x − y = 3"]]}'></div>
+      <div class="step">Изразяваме y: y = x − 1 и y = x − 3. Коефициентите пред x са равни (1), а свободните членове – различни → правите са <b>успоредни</b>.</div>
+      <div class="step">Графиките нямат пресечна точка → системата <span class="ans">няма решение</span> (несъвместима).</div>
+    </div>
+
+    <div class="task">
+      <div class="task-title">Задача 3. Решете графично системата <span class="sys"><span>x + y = 2</span><span>2x + 2y = 4</span></span></div>
+      <table class="pt"><tr><th rowspan="2">x + y = 2</th><th>x</th><td>0</td><td>2</td></tr><tr><th>y</th><td>2</td><td>0</td></tr></table>
+      <table class="pt"><tr><th rowspan="2">2x + 2y = 4</th><th>x</th><td>0</td><td>2</td></tr><tr><th>y</th><td>2</td><td>0</td></tr></table>
+      <div class="graph" data-graph='{"x":[-2,5],"y":[-2,5],"l":[[1,1,2,"x + y = 2"],[2,2,4,"2x + 2y = 4","d"]]}'></div>
+      <div class="step">Второто уравнение, разделено на 2, е същото като първото. Графиките <b>съвпадат</b>.</div>
+      <div class="step">Системата има <span class="ans">безброй много решения</span> – всички точки от правата: (x; 2 − x), x ∈ ℝ.</div>
+    </div>
+
+    <div class="task">
+      <div class="task-title">Задача 4. Решете графично системата <span class="sys"><span>x − y = −1</span><span>x + y = 3</span></span>. Намерете в квадратни мерни единици лицето на частта от равнината, заградена от графиките на уравненията и координатните оси, която се намира в I квадрант.</div>
+      <table class="pt"><tr><th rowspan="3">x − y = −1</th><th>точка</th><td>C</td><td>A</td></tr><tr><th>x</th><td>0</td><td>−1</td></tr><tr><th>y</th><td>1</td><td>0</td></tr></table>
+      <table class="pt"><tr><th rowspan="3">x + y = 3</th><th>точка</th><td>D</td><td>B</td></tr><tr><th>x</th><td>0</td><td>3</td></tr><tr><th>y</th><td>3</td><td>0</td></tr></table>
+      <div class="graph" data-graph='{"x":[-2,4],"y":[-1,4],"u":40,"l":[[1,-1,-1,"x − y = −1"],[1,1,3,"x + y = 3"]],"poly":[[0,0],[3,0],[1,2],[0,1]],"p":[[-1,0,"A"],[3,0,"B"],[0,1,"C"],[0,3,"D"],[1,2,"M(1; 2)"]]}'></div>
+      <div class="step">Решаваме системата чрез събиране: 2x = 2 → x = 1, y = 2. Пресечната точка е <b>M(1; 2)</b>.</div>
+      <div class="step">Търсената част е четириъгълникът OBMC. Лицето му е разлика от лицата на триъгълниците ABM и AOC:</div>
+      <div class="math-line">S = S<sub>ABM</sub> − S<sub>AOC</sub> = <span class="fr"><span>AB · y<sub>M</sub></span><span>2</span></span> − <span class="fr"><span>AO · CO</span><span>2</span></span> = <span class="fr"><span>4 · 2</span><span>2</span></span> − <span class="fr"><span>1 · 1</span><span>2</span></span> = 4 − <span class="fr"><span>1</span><span>2</span></span> = <span class="fr"><span>7</span><span>2</span></span></div>
+      <div class="step">(AB = 3 − (−1) = 4, височината към AB е y<sub>M</sub> = 2.)</div>
+      <div class="step">Отговор: решение <span class="ans">(1; 2)</span>, лице <span class="ans">S = 3,5 кв. ед.</span></div>
+    </div>
+  </section>
+
+  <!-- ===================== 3. ТЕСТ ===================== -->
+  <section id="test">
+    <h2>3. Кратък тест</h2>
+    <p style="margin-top:0">Избери отговор – веднага ще видиш дали е верен.</p>
+
+    <div class="q" data-quiz>
+      <div>1. Графиката на уравнението 2x + 3y = 6 пресича оста Ox в точката:</div>
+      <div class="opts"><button class="opt" data-ok>(3; 0)</button><button class="opt">(0; 2)</button><button class="opt">(2; 0)</button><button class="opt">(0; 3)</button></div>
+      <div class="fb hidden">При y = 0: 2x = 6 → x = 3.</div>
+    </div>
+    <div class="q" data-quiz>
+      <div>2. Ако графиките на двете уравнения се пресичат в една точка, системата има:</div>
+      <div class="opts"><button class="opt">0 решения</button><button class="opt" data-ok>1 решение</button><button class="opt">2 решения</button><button class="opt">безброй много решения</button></div>
+      <div class="fb hidden">Координатите на пресечната точка са единственото решение.</div>
+    </div>
+    <div class="q" data-quiz>
+      <div>3. Графиките на x + y = 3 и x + y = 5 са:</div>
+      <div class="opts"><button class="opt">пресекателни</button><button class="opt" data-ok>успоредни</button><button class="opt">съвпадат</button></div>
+      <div class="fb hidden">y = −x + 3 и y = −x + 5 – равни коефициенти пред x, различни свободни членове.</div>
+    </div>
+    <div class="q" data-quiz>
+      <div>4. Пресечната точка на графиките на x + y = 6 и x − y = 2 е:</div>
+      <div class="opts"><button class="opt">(2; 4)</button><button class="opt" data-ok>(4; 2)</button><button class="opt">(3; 3)</button><button class="opt">(6; 2)</button></div>
+      <div class="fb hidden">Събираме: 2x = 8 → x = 4, y = 2.</div>
+    </div>
+    <div class="q" data-quiz>
+      <div>5. Ако графиките на уравненията съвпадат, системата е:</div>
+      <div class="opts"><button class="opt">определена</button><button class="opt">несъвместима</button><button class="opt" data-ok>неопределена</button></div>
+      <div class="fb hidden">Всяка точка от правата е решение – безброй много решения.</div>
+    </div>
+    <div class="q" data-quiz>
+      <div>6. Точката (2; 1) лежи на графиката на уравнението:</div>
+      <div class="opts"><button class="opt" data-ok>x + 2y = 4</button><button class="opt">2x + y = 4</button><button class="opt">x − y = 3</button><button class="opt">3x − y = 4</button></div>
+      <div class="fb hidden">2 + 2·1 = 4 ✓. В останалите заместването не дава вярно равенство.</div>
+    </div>
+    <div class="q" data-quiz>
+      <div>7. Лицето на триъгълника с върхове (0; 0), (4; 0) и (0; 3) е:</div>
+      <div class="opts"><button class="opt">12 кв. ед.</button><button class="opt">7 кв. ед.</button><button class="opt" data-ok>6 кв. ед.</button><button class="opt">3,5 кв. ед.</button></div>
+      <div class="fb hidden">Правоъгълен триъгълник: S = <span class="fr"><span>4 · 3</span><span>2</span></span> = 6.</div>
+    </div>
+    <div class="q" data-quiz>
+      <div>8. Колко точки са необходими, за да построим графиката на ax + by = c?</div>
+      <div class="opts"><button class="opt">1</button><button class="opt" data-ok>2</button><button class="opt">3</button><button class="opt">4</button></div>
+      <div class="fb hidden">През две различни точки минава точно една права.</div>
+    </div>
+
+    <div class="score" id="score">Верни отговори: 0 / 8</div>
+    <div><button class="btn" id="resetQuiz">Започни отначало</button></div>
+  </section>
+
+  <!-- ===================== 4. ВЯРНО ИЛИ ГРЕШНО ===================== -->
+  <section id="vqrno">
+    <h2>4. Вярно или грешно</h2>
+
+    <div class="q" data-tf="1">
+      <div>1. Графиката на уравнението ax + by = c (a и b не са едновременно 0) е права.</div>
+      <div class="opts"><button class="opt" data-v="1">Вярно</button><button class="opt" data-v="0">Грешно</button></div>
+      <div class="fb hidden">Вярно – затова уравнението се нарича линейно.</div>
+    </div>
+    <div class="q" data-tf="0">
+      <div>2. Ако графиките на уравненията са успоредни, системата има безброй много решения.</div>
+      <div class="opts"><button class="opt" data-v="1">Вярно</button><button class="opt" data-v="0">Грешно</button></div>
+      <div class="fb hidden">Грешно – успоредните прави нямат обща точка, системата няма решение.</div>
+    </div>
+    <div class="q" data-tf="0">
+      <div>3. Графичното решение винаги дава точния отговор.</div>
+      <div class="opts"><button class="opt" data-v="1">Вярно</button><button class="opt" data-v="0">Грешно</button></div>
+      <div class="fb hidden">Грешно – отчитането от чертежа може да е приблизително, затова проверяваме чрез заместване.</div>
+    </div>
+    <div class="q" data-tf="1">
+      <div>4. Графиките на x − y = 1 и 2x − 2y = 2 съвпадат.</div>
+      <div class="opts"><button class="opt" data-v="1">Вярно</button><button class="opt" data-v="0">Грешно</button></div>
+      <div class="fb hidden">Вярно – второто уравнение е първото, умножено с 2.</div>
+    </div>
+    <div class="q" data-tf="0">
+      <div>5. За да построим права, е достатъчна една нейна точка.</div>
+      <div class="opts"><button class="opt" data-v="1">Вярно</button><button class="opt" data-v="0">Грешно</button></div>
+      <div class="fb hidden">Грешно – през една точка минават безброй много прави; нужни са две.</div>
+    </div>
+    <div class="q" data-tf="1">
+      <div>6. Координатите на пресечната точка на графиките са решение на системата.</div>
+      <div class="opts"><button class="opt" data-v="1">Вярно</button><button class="opt" data-v="0">Грешно</button></div>
+      <div class="fb hidden">Вярно – точката лежи и на двете прави, значи удовлетворява и двете уравнения.</div>
+    </div>
+  </section>
+
+  <!-- ===================== 5. УПРАЖНЕНИЕ ===================== -->
+  <section id="uprajnenie">
+    <h2>5. Задачи за упражнение</h2>
+    <p style="margin-top:0;color:#555">Опитай първо сам, после виж отговора или подробното решение.</p>
+    <button class="btn" id="showAll">Покажи всички решения</button>
+    <button class="btn" id="hideAll">Скрий всичко</button>
+
+    <div class="task ex">
+      <div class="task-title">1. Решете графично системата <span class="sys"><span>x − 3y = 1</span><span>5x − 6y = 14</span></span></div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> (4; 1)</div>
+      <div class="reveal hidden" data-k="s">
+        <table class="pt"><tr><th rowspan="2">x − 3y = 1</th><th>x</th><td>1</td><td>4</td></tr><tr><th>y</th><td>0</td><td>1</td></tr></table>
+        <table class="pt"><tr><th rowspan="2">5x − 6y = 14</th><th>x</th><td>−2</td><td>4</td></tr><tr><th>y</th><td>−4</td><td>1</td></tr></table>
+        <div class="graph" data-graph='{"x":[-3,6],"y":[-5,3],"l":[[1,-3,1,"x − 3y = 1"],[5,-6,14,"5x − 6y = 14"]],"p":[[4,1,"M(4; 1)"]]}'></div>
+        Правите се пресичат в M(4; 1).<br>
+        Проверка чрез събиране: първото ·(−2): −2x + 6y = −2; събираме с второто: 3x = 12 → x = 4, y = 1 ✓.<br>
+        Решение: <span class="ans">(4; 1)</span>
+      </div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">2. Решете графично системата <span class="sys"><span>−x + 2y = 2</span><span>3x − 2y = −10</span></span></div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> (−4; −1)</div>
+      <div class="reveal hidden" data-k="s">
+        <table class="pt"><tr><th rowspan="2">−x + 2y = 2</th><th>x</th><td>0</td><td>−2</td></tr><tr><th>y</th><td>1</td><td>0</td></tr></table>
+        <table class="pt"><tr><th rowspan="2">3x − 2y = −10</th><th>x</th><td>0</td><td>−2</td></tr><tr><th>y</th><td>5</td><td>2</td></tr></table>
+        <div class="graph" data-graph='{"x":[-6,2],"y":[-3,6],"l":[[-1,2,2,"−x + 2y = 2"],[3,-2,-10,"3x − 2y = −10"]],"p":[[-4,-1,"M(−4; −1)"]]}'></div>
+        Правите се пресичат в M(−4; −1).<br>
+        Проверка: събираме уравненията: 2x = −8 → x = −4; −(−4) + 2y = 2 → y = −1 ✓.<br>
+        Решение: <span class="ans">(−4; −1)</span>
+      </div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">3. Решете графично системата <span class="sys"><span>4x − y = 2</span><span>−2x + 0,5y = −1</span></span></div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> безброй много решения (графиките съвпадат)</div>
+      <div class="reveal hidden" data-k="s">
+        <table class="pt"><tr><th rowspan="2">4x − y = 2</th><th>x</th><td>0</td><td>1</td></tr><tr><th>y</th><td>−2</td><td>2</td></tr></table>
+        <table class="pt"><tr><th rowspan="2">−2x + 0,5y = −1</th><th>x</th><td>0</td><td>1</td></tr><tr><th>y</th><td>−2</td><td>2</td></tr></table>
+        <div class="graph" data-graph='{"x":[-2,3],"y":[-3,4],"l":[[4,-1,2,"4x − y = 2"],[-2,0.5,-1,"","d"]]}'></div>
+        Двете таблици дават едни и същи точки. Наистина, второто уравнение, умножено с (−2), е 4x − y = 2 – същото като първото. Графиките <b>съвпадат</b>.<br>
+        Системата е <span class="ans">неопределена</span>: решенията са (x; 4x − 2), x ∈ ℝ.
+      </div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">4. Решете графично системата <span class="sys"><span>5x + y = 2</span><span>−3x + 2y = 4</span></span></div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> (0; 2)</div>
+      <div class="reveal hidden" data-k="s">
+        <table class="pt"><tr><th rowspan="2">5x + y = 2</th><th>x</th><td>0</td><td>1</td></tr><tr><th>y</th><td>2</td><td>−3</td></tr></table>
+        <table class="pt"><tr><th rowspan="2">−3x + 2y = 4</th><th>x</th><td>0</td><td>−2</td></tr><tr><th>y</th><td>2</td><td>−1</td></tr></table>
+        <div class="graph" data-graph='{"x":[-3,3],"y":[-4,5],"l":[[5,1,2,"5x + y = 2"],[-3,2,4,"−3x + 2y = 4"]],"p":[[0,2,"M(0; 2)"]]}'></div>
+        И двете прави минават през точката (0; 2) – там се пресичат (върху оста Oy).<br>
+        Проверка: 5·0 + 2 = 2 ✓; −3·0 + 2·2 = 4 ✓.<br>
+        Решение: <span class="ans">(0; 2)</span>
+      </div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">5. Решете графично системата <span class="sys"><span>−2x + y = 2</span><span>2x + y = 6</span></span>. Намерете в квадратни мерни единици лицето на частта от равнината, заградена от графиките на уравненията и абсцисната ос.</div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> решение (1; 4); лице 8 кв. ед.</div>
+      <div class="reveal hidden" data-k="s">
+        <table class="pt"><tr><th rowspan="2">−2x + y = 2</th><th>x</th><td>0</td><td>−1</td></tr><tr><th>y</th><td>2</td><td>0</td></tr></table>
+        <table class="pt"><tr><th rowspan="2">2x + y = 6</th><th>x</th><td>0</td><td>3</td></tr><tr><th>y</th><td>6</td><td>0</td></tr></table>
+        <div class="graph" data-graph='{"x":[-2,4],"y":[-1,6],"u":34,"l":[[-2,1,2,"−2x + y = 2"],[2,1,6,"2x + y = 6"]],"poly":[[-1,0],[3,0],[1,4]],"p":[[-1,0,"A"],[3,0,"B"],[1,4,"M(1; 4)"]]}'></div>
+        Пресечна точка: събираме уравненията → 2y = 8 → y = 4, x = 1. <b>M(1; 4)</b>.<br>
+        Пресечни точки с оста Ox (y = 0): A(−1; 0) и B(3; 0).<br>
+        Заградената част е триъгълникът ABM с основа AB = 3 − (−1) = 4 и височина y<sub>M</sub> = 4:<br>
+        S = <span class="fr"><span>AB · y<sub>M</sub></span><span>2</span></span> = <span class="fr"><span>4 · 4</span><span>2</span></span> = 8.<br>
+        Отговор: <span class="ans">(1; 4)</span>, <span class="ans">S = 8 кв. ед.</span>
+      </div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">6. Решете графично системата <span class="sys"><span>−x + y = 1</span><span>x + y = 5</span></span>. Намерете в квадратни мерни единици лицето на частта от равнината, заградена от графиките на уравненията и правата с уравнение y = −1.</div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> решение (2; 3); лице 16 кв. ед.</div>
+      <div class="reveal hidden" data-k="s">
+        <table class="pt"><tr><th rowspan="2">−x + y = 1</th><th>x</th><td>0</td><td>−1</td></tr><tr><th>y</th><td>1</td><td>0</td></tr></table>
+        <table class="pt"><tr><th rowspan="2">x + y = 5</th><th>x</th><td>0</td><td>5</td></tr><tr><th>y</th><td>5</td><td>0</td></tr></table>
+        <div class="graph" data-graph='{"x":[-3,7],"y":[-2,6],"l":[[-1,1,1,"−x + y = 1"],[1,1,5,"x + y = 5"],[0,1,-1,"y = −1"]],"poly":[[-2,-1],[6,-1],[2,3]],"p":[[-2,-1,"P"],[6,-1,"Q"],[2,3,"M(2; 3)"]]}'></div>
+        Пресечна точка: събираме → 2y = 6 → y = 3, x = 2. <b>M(2; 3)</b>.<br>
+        Пресечни точки с правата y = −1:<br>
+        • −x + (−1) = 1 → x = −2 → P(−2; −1);<br>
+        • x + (−1) = 5 → x = 6 → Q(6; −1).<br>
+        Триъгълникът PQM има основа PQ = 6 − (−2) = 8 и височина = 3 − (−1) = 4:<br>
+        S = <span class="fr"><span>8 · 4</span><span>2</span></span> = 16.<br>
+        Отговор: <span class="ans">(2; 3)</span>, <span class="ans">S = 16 кв. ед.</span>
+      </div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">7. Решете графично системата <span class="sys"><span>x + y = 5</span><span>x − y = 1</span></span></div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> (3; 2)</div>
+      <div class="reveal hidden" data-k="s">
+        <table class="pt"><tr><th rowspan="2">x + y = 5</th><th>x</th><td>0</td><td>5</td></tr><tr><th>y</th><td>5</td><td>0</td></tr></table>
+        <table class="pt"><tr><th rowspan="2">x − y = 1</th><th>x</th><td>0</td><td>1</td></tr><tr><th>y</th><td>−1</td><td>0</td></tr></table>
+        <div class="graph" data-graph='{"x":[-1,6],"y":[-2,6],"l":[[1,1,5,"x + y = 5"],[1,-1,1,"x − y = 1"]],"p":[[3,2,"M(3; 2)"]]}'></div>
+        Пресечната точка е M(3; 2). Проверка: 3 + 2 = 5 ✓, 3 − 2 = 1 ✓.<br>
+        Решение: <span class="ans">(3; 2)</span>
+      </div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">8. Решете графично системата <span class="sys"><span>2x − y = 1</span><span>x + y = 5</span></span></div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> (2; 3)</div>
+      <div class="reveal hidden" data-k="s">
+        <table class="pt"><tr><th rowspan="2">2x − y = 1</th><th>x</th><td>0</td><td>2</td></tr><tr><th>y</th><td>−1</td><td>3</td></tr></table>
+        <table class="pt"><tr><th rowspan="2">x + y = 5</th><th>x</th><td>0</td><td>5</td></tr><tr><th>y</th><td>5</td><td>0</td></tr></table>
+        <div class="graph" data-graph='{"x":[-1,6],"y":[-2,6],"l":[[2,-1,1,"2x − y = 1"],[1,1,5,"x + y = 5"]],"p":[[2,3,"M(2; 3)"]]}'></div>
+        Пресечната точка е M(2; 3). Проверка: 2·2 − 3 = 1 ✓, 2 + 3 = 5 ✓.<br>
+        Решение: <span class="ans">(2; 3)</span>
+      </div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">9. Решете графично системата <span class="sys"><span>x + 2y = 4</span><span>2x + 4y = 4</span></span></div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> няма решение (правите са успоредни)</div>
+      <div class="reveal hidden" data-k="s">
+        <table class="pt"><tr><th rowspan="2">x + 2y = 4</th><th>x</th><td>0</td><td>4</td></tr><tr><th>y</th><td>2</td><td>0</td></tr></table>
+        <table class="pt"><tr><th rowspan="2">2x + 4y = 4</th><th>x</th><td>0</td><td>2</td></tr><tr><th>y</th><td>1</td><td>0</td></tr></table>
+        <div class="graph" data-graph='{"x":[-2,5],"y":[-2,3],"l":[[1,2,4,"x + 2y = 4"],[2,4,4,"2x + 4y = 4"]]}'></div>
+        Изразяваме y: y = −<span class="fr"><span>1</span><span>2</span></span>x + 2 и y = −<span class="fr"><span>1</span><span>2</span></span>x + 1. Равни коефициенти пред x, различни свободни членове → <b>успоредни прави</b>.<br>
+        Системата <span class="ans">няма решение</span> (несъвместима).
+      </div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">10. Решете графично системата <span class="sys"><span>3x − y = 3</span><span>6x − 2y = 6</span></span></div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> безброй много решения (графиките съвпадат)</div>
+      <div class="reveal hidden" data-k="s">
+        <table class="pt"><tr><th rowspan="2">3x − y = 3</th><th>x</th><td>0</td><td>1</td></tr><tr><th>y</th><td>−3</td><td>0</td></tr></table>
+        <table class="pt"><tr><th rowspan="2">6x − 2y = 6</th><th>x</th><td>0</td><td>1</td></tr><tr><th>y</th><td>−3</td><td>0</td></tr></table>
+        <div class="graph" data-graph='{"x":[-1,3],"y":[-4,4],"l":[[3,-1,3,"3x − y = 3"],[6,-2,6,"","d"]]}'></div>
+        Второто уравнение е първото, умножено с 2 → графиките <b>съвпадат</b>.<br>
+        Системата е <span class="ans">неопределена</span>: решенията са (x; 3x − 3), x ∈ ℝ.
+      </div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">11. Решете графично системата <span class="sys"><span>2x + y = 4</span><span>x − y = −1</span></span>. Намерете лицето на триъгълника, заграден от графиките на уравненията и абсцисната ос.</div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> решение (1; 2); лице 3 кв. ед.</div>
+      <div class="reveal hidden" data-k="s">
+        <table class="pt"><tr><th rowspan="2">2x + y = 4</th><th>x</th><td>0</td><td>2</td></tr><tr><th>y</th><td>4</td><td>0</td></tr></table>
+        <table class="pt"><tr><th rowspan="2">x − y = −1</th><th>x</th><td>0</td><td>−1</td></tr><tr><th>y</th><td>1</td><td>0</td></tr></table>
+        <div class="graph" data-graph='{"x":[-2,3],"y":[-1,5],"u":36,"l":[[2,1,4,"2x + y = 4"],[1,-1,-1,"x − y = −1"]],"poly":[[-1,0],[2,0],[1,2]],"p":[[-1,0,"A"],[2,0,"B"],[1,2,"M(1; 2)"]]}'></div>
+        Пресечна точка: събираме → 3x = 3 → x = 1, y = 2. <b>M(1; 2)</b>.<br>
+        Пресечни точки с Ox: A(−1; 0) и B(2; 0); AB = 3.<br>
+        S = <span class="fr"><span>AB · y<sub>M</sub></span><span>2</span></span> = <span class="fr"><span>3 · 2</span><span>2</span></span> = 3.<br>
+        Отговор: <span class="ans">(1; 2)</span>, <span class="ans">S = 3 кв. ед.</span>
+      </div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">12. Решете графично системата <span class="sys"><span>x + y = 4</span><span>x − 2y = −2</span></span>. Намерете лицето на триъгълника, заграден от графиките на уравненията и ординатната ос.</div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> решение (2; 2); лице 3 кв. ед.</div>
+      <div class="reveal hidden" data-k="s">
+        <table class="pt"><tr><th rowspan="2">x + y = 4</th><th>x</th><td>0</td><td>4</td></tr><tr><th>y</th><td>4</td><td>0</td></tr></table>
+        <table class="pt"><tr><th rowspan="2">x − 2y = −2</th><th>x</th><td>0</td><td>−2</td></tr><tr><th>y</th><td>1</td><td>0</td></tr></table>
+        <div class="graph" data-graph='{"x":[-3,5],"y":[-1,5],"l":[[1,1,4,"x + y = 4"],[1,-2,-2,"x − 2y = −2"]],"poly":[[0,4],[0,1],[2,2]],"p":[[0,4,"A"],[0,1,"B"],[2,2,"M(2; 2)"]]}'></div>
+        Пресечна точка: изваждаме (първото по −1 и събираме): −3y = −6 → y = 2, x = 2. <b>M(2; 2)</b>.<br>
+        Пресечни точки с оста Oy (x = 0): A(0; 4) и B(0; 1); AB = 3.<br>
+        Височината към AB е разстоянието от M до оста Oy, т.е. x<sub>M</sub> = 2.<br>
+        S = <span class="fr"><span>AB · x<sub>M</sub></span><span>2</span></span> = <span class="fr"><span>3 · 2</span><span>2</span></span> = 3.<br>
+        Отговор: <span class="ans">(2; 2)</span>, <span class="ans">S = 3 кв. ед.</span>
+      </div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">13. Без да чертаете, определете колко решения има системата <span class="sys"><span>y = 3x + 1</span><span>6x − 2y = 4</span></span></div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> няма решение</div>
+      <div class="reveal hidden" data-k="s">
+        От второто уравнение изразяваме y: −2y = 4 − 6x → y = 3x − 2.<br>
+        Сравняваме y = 3x + 1 и y = 3x − 2: коефициентите пред x са равни (3), а свободните членове са различни (1 ≠ −2) → правите са <b>успоредни</b>.<br>
+        Системата <span class="ans">няма решение</span>.
+      </div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">14. При какво a графиките на уравненията на системата <span class="sys"><span>ax + 2y = 4</span><span>3x + y = 1</span></span> са успоредни прави?</div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> a = 6</div>
+      <div class="reveal hidden" data-k="s">
+        Изразяваме y: от първото y = −<span class="fr"><span>a</span><span>2</span></span>x + 2, от второто y = −3x + 1.<br>
+        Правите са успоредни, когато коефициентите пред x са равни, а свободните членове – различни:<br>
+        −<span class="fr"><span>a</span><span>2</span></span> = −3 → a = 6, а свободните членове 2 ≠ 1 ✓.<br>
+        Отговор: <span class="ans">a = 6</span> (тогава системата няма решение).
+      </div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">15. Решете графично системата <span class="sys"><span>x + y = 3</span><span>2x − y = 0</span></span></div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> (1; 2)</div>
+      <div class="reveal hidden" data-k="s">
+        <table class="pt"><tr><th rowspan="2">x + y = 3</th><th>x</th><td>0</td><td>3</td></tr><tr><th>y</th><td>3</td><td>0</td></tr></table>
+        <table class="pt"><tr><th rowspan="2">2x − y = 0</th><th>x</th><td>0</td><td>1</td></tr><tr><th>y</th><td>0</td><td>2</td></tr></table>
+        <div class="graph" data-graph='{"x":[-1,4],"y":[-1,4],"u":40,"l":[[1,1,3,"x + y = 3"],[2,-1,0,"2x − y = 0"]],"p":[[1,2,"M(1; 2)"]]}'></div>
+        Втората права минава през началото на координатната система O(0; 0). Правите се пресичат в M(1; 2).<br>
+        Проверка: 1 + 2 = 3 ✓; 2·1 − 2 = 0 ✓.<br>
+        Решение: <span class="ans">(1; 2)</span>
+      </div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">16. Решете графично системата <span class="sys"><span>y = x + 2</span><span>y = −2x + 5</span></span></div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> (1; 3)</div>
+      <div class="reveal hidden" data-k="s">
+        <table class="pt"><tr><th rowspan="2">y = x + 2</th><th>x</th><td>0</td><td>−2</td></tr><tr><th>y</th><td>2</td><td>0</td></tr></table>
+        <table class="pt"><tr><th rowspan="2">y = −2x + 5</th><th>x</th><td>0</td><td>2</td></tr><tr><th>y</th><td>5</td><td>1</td></tr></table>
+        <div class="graph" data-graph='{"x":[-3,4],"y":[-1,6],"l":[[-1,1,2,"y = x + 2"],[2,1,5,"y = −2x + 5"]],"p":[[1,3,"M(1; 3)"]]}'></div>
+        Правите се пресичат в M(1; 3).<br>
+        Проверка: приравняваме десните страни: x + 2 = −2x + 5 → 3x = 3 → x = 1, y = 1 + 2 = 3 ✓.<br>
+        Решение: <span class="ans">(1; 3)</span>
+      </div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">17. Решете графично системата <span class="sys"><span>x − 2y = 2</span><span>−2x + 4y = 6</span></span></div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> няма решение (правите са успоредни)</div>
+      <div class="reveal hidden" data-k="s">
+        <table class="pt"><tr><th rowspan="2">x − 2y = 2</th><th>x</th><td>0</td><td>2</td></tr><tr><th>y</th><td>−1</td><td>0</td></tr></table>
+        <table class="pt"><tr><th rowspan="2">−2x + 4y = 6</th><th>x</th><td>−3</td><td>1</td></tr><tr><th>y</th><td>0</td><td>2</td></tr></table>
+        <div class="graph" data-graph='{"x":[-4,4],"y":[-2,3],"l":[[1,-2,2,"x − 2y = 2"],[-2,4,6,"−2x + 4y = 6"]]}'></div>
+        Изразяваме y: y = <span class="fr"><span>1</span><span>2</span></span>x − 1 и y = <span class="fr"><span>1</span><span>2</span></span>x + <span class="fr"><span>3</span><span>2</span></span>.
+        Равни коефициенти пред x, различни свободни членове → <b>успоредни прави</b>.<br>
+        Системата <span class="ans">няма решение</span> (несъвместима).
+      </div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">18. Решете графично системата <span class="sys"><span>y = 2</span><span>x = −1</span></span></div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> (−1; 2)</div>
+      <div class="reveal hidden" data-k="s">
+        Графиката на y = 2 е права, успоредна на оста Ox, минаваща през точката (0; 2).<br>
+        Графиката на x = −1 е права, успоредна на оста Oy, минаваща през точката (−1; 0).
+        <div class="graph" data-graph='{"x":[-3,3],"y":[-1,4],"u":40,"l":[[0,1,2,"y = 2"],[1,0,-1,"x = −1"]],"p":[[-1,2,"M(−1; 2)"]]}'></div>
+        Двете прави се пресичат в M(−1; 2).<br>
+        Решение: <span class="ans">(−1; 2)</span>
+      </div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">19. Решете графично системата <span class="sys"><span>x + y = 1</span><span>3x + 3y = 3</span></span></div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> безброй много решения (графиките съвпадат)</div>
+      <div class="reveal hidden" data-k="s">
+        <table class="pt"><tr><th rowspan="2">x + y = 1</th><th>x</th><td>0</td><td>1</td></tr><tr><th>y</th><td>1</td><td>0</td></tr></table>
+        <table class="pt"><tr><th rowspan="2">3x + 3y = 3</th><th>x</th><td>0</td><td>1</td></tr><tr><th>y</th><td>1</td><td>0</td></tr></table>
+        <div class="graph" data-graph='{"x":[-2,3],"y":[-2,3],"u":40,"l":[[1,1,1,"x + y = 1"],[3,3,3,"3x + 3y = 3","d"]]}'></div>
+        Второто уравнение, разделено на 3, е x + y = 1 – същото като първото. Графиките <b>съвпадат</b>.<br>
+        Системата е <span class="ans">неопределена</span>: решенията са (x; 1 − x), x ∈ ℝ.
+      </div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">20. Решете графично системата <span class="sys"><span>x − y = −2</span><span>x + y = 4</span></span>. Намерете в квадратни мерни единици лицето на частта от равнината, заградена от графиките на уравненията и координатните оси, която се намира в I квадрант.</div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> решение (1; 3); лице 7 кв. ед.</div>
+      <div class="reveal hidden" data-k="s">
+        <table class="pt"><tr><th rowspan="3">x − y = −2</th><th>точка</th><td>C</td><td>A</td></tr><tr><th>x</th><td>0</td><td>−2</td></tr><tr><th>y</th><td>2</td><td>0</td></tr></table>
+        <table class="pt"><tr><th rowspan="3">x + y = 4</th><th>точка</th><td>D</td><td>B</td></tr><tr><th>x</th><td>0</td><td>4</td></tr><tr><th>y</th><td>4</td><td>0</td></tr></table>
+        <div class="graph" data-graph='{"x":[-3,5],"y":[-1,5],"l":[[1,-1,-2,"x − y = −2"],[1,1,4,"x + y = 4","",0.3]],"poly":[[0,0],[4,0],[1,3],[0,2]],"p":[[-2,0,"A"],[4,0,"B"],[0,2,"C"],[0,4,"D"],[1,3,"M(1; 3)"]]}'></div>
+        Пресечна точка: събираме → 2x = 2 → x = 1, y = 3. <b>M(1; 3)</b>.<br>
+        Търсената част е четириъгълникът OBMC. Лицето му е разлика от лицата на триъгълниците ABM и AOC:<br>
+        AB = 4 − (−2) = 6, височината към AB е y<sub>M</sub> = 3; AO = 2, CO = 2.<br>
+        S = <span class="fr"><span>AB · y<sub>M</sub></span><span>2</span></span> − <span class="fr"><span>AO · CO</span><span>2</span></span> = <span class="fr"><span>6 · 3</span><span>2</span></span> − <span class="fr"><span>2 · 2</span><span>2</span></span> = 9 − 2 = 7.<br>
+        Отговор: <span class="ans">(1; 3)</span>, <span class="ans">S = 7 кв. ед.</span>
+      </div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">21. Решете графично системата <span class="sys"><span>x + y = 6</span><span>x − y = 0</span></span>. Намерете в квадратни мерни единици лицето на частта от равнината, заградена от графиките на уравненията и правата с уравнение y = 1.</div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> решение (3; 3); лице 4 кв. ед.</div>
+      <div class="reveal hidden" data-k="s">
+        <table class="pt"><tr><th rowspan="2">x + y = 6</th><th>x</th><td>0</td><td>6</td></tr><tr><th>y</th><td>6</td><td>0</td></tr></table>
+        <table class="pt"><tr><th rowspan="2">x − y = 0</th><th>x</th><td>0</td><td>2</td></tr><tr><th>y</th><td>0</td><td>2</td></tr></table>
+        <div class="graph" data-graph='{"x":[-1,7],"y":[-1,7],"l":[[1,1,6,"x + y = 6"],[1,-1,0,"x − y = 0"],[0,1,1,"y = 1","",0.97]],"poly":[[1,1],[5,1],[3,3]],"p":[[1,1,"P"],[5,1,"Q"],[3,3,"M(3; 3)"]]}'></div>
+        Пресечна точка: събираме → 2x = 6 → x = 3, y = 3. <b>M(3; 3)</b>.<br>
+        Пресечни точки с правата y = 1:<br>
+        • x − 1 = 0 → x = 1 → P(1; 1);<br>
+        • x + 1 = 6 → x = 5 → Q(5; 1).<br>
+        Триъгълникът PQM има основа PQ = 5 − 1 = 4 и височина = 3 − 1 = 2:<br>
+        S = <span class="fr"><span>4 · 2</span><span>2</span></span> = 4.<br>
+        Отговор: <span class="ans">(3; 3)</span>, <span class="ans">S = 4 кв. ед.</span>
+      </div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">22. При какво b графиките на уравненията на системата <span class="sys"><span>2x − y = 3</span><span>4x − 2y = b</span></span> съвпадат? Какви са графиките при b ≠ 6?</div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> b = 6; при b ≠ 6 правите са успоредни</div>
+      <div class="reveal hidden" data-k="s">
+        Изразяваме y: от първото y = 2x − 3, от второто y = 2x − <span class="fr"><span>b</span><span>2</span></span>.<br>
+        Коефициентите пред x са равни (2), значи правите не се пресичат – или съвпадат, или са успоредни.<br>
+        Съвпадат, когато и свободните членове са равни: −<span class="fr"><span>b</span><span>2</span></span> = −3 → b = 6.<br>
+        Отговор: <span class="ans">b = 6</span> – безброй много решения; при <span class="ans">b ≠ 6</span> правите са успоредни – няма решение.
+      </div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">23. Без да чертаете, определете колко решения има системата <span class="sys"><span>y = −x + 4</span><span>2x + y = 7</span></span>. Ако има едно решение, намерете го.</div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> едно решение – (3; 1)</div>
+      <div class="reveal hidden" data-k="s">
+        От второто уравнение: y = −2x + 7.<br>
+        Сравняваме y = −x + 4 и y = −2x + 7: коефициентите пред x са различни (−1 ≠ −2) → правите се <b>пресичат</b>, системата има едно решение.<br>
+        Приравняваме десните страни: −x + 4 = −2x + 7 → x = 3, y = −3 + 4 = 1.<br>
+        Решение: <span class="ans">(3; 1)</span>
+      </div>
+    </div>
+  </section>
+
+</div>
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <div class="sf-logo" aria-hidden="true">∑</div>
+        <div class="sf-brand-text">
+          <div class="sf-name">Мат Зона</div>
+          <div class="sf-tagline">Образователен портал по математика</div>
+        </div>
+      </div>
+      <ul class="sf-links" aria-label="Навигация във футъра">
+        <li><a href="../index.html">Начало</a></li>
+        <li><a href="../8-klas/index.html">8. клас</a></li>
+        <li><a href="../9-klas/index.html">9. клас</a></li>
+        <li><a href="../11-klas/index.html">11. клас</a></li>
+      </ul>
+    </div>
+    <div class="sf-copy">© 2026 Даниела Петрова · Учебни материали с образователна цел</div>
+  </div>
+</footer>
+
+<script>
+  // ---- Чертане на графики ----
+  const COLORS = ['#2f5f9e', '#c0392b', '#2e8b57'];
+  function fmt(n){ return n < 0 ? '−' + Math.abs(n) : String(n); }
+  function drawGraph(el){
+    const g = JSON.parse(el.dataset.graph);
+    const [x0, x1] = g.x, [y0, y1] = g.y, u = g.u || 32, pad = 22;
+    const W = (x1 - x0) * u + 2 * pad, H = (y1 - y0) * u + 2 * pad;
+    const X = x => pad + (x - x0) * u, Y = y => pad + (y1 - y) * u;
+    let s = `<svg viewBox="0 0 ${W} ${H}" width="${W}" xmlns="http://www.w3.org/2000/svg" font-family="Merriweather, Georgia, serif">`;
+    s += `<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs>`;
+    // мрежа
+    for (let i = x0; i <= x1; i++) s += `<line x1="${X(i)}" y1="${Y(y0)}" x2="${X(i)}" y2="${Y(y1)}" stroke="#e3e8ef"/>`;
+    for (let j = y0; j <= y1; j++) s += `<line x1="${X(x0)}" y1="${Y(j)}" x2="${X(x1)}" y2="${Y(j)}" stroke="#e3e8ef"/>`;
+    // защриховане
+    if (g.poly) s += `<polygon points="${g.poly.map(p => X(p[0]) + ',' + Y(p[1])).join(' ')}" fill="rgba(47,95,158,.22)" stroke="none"/>`;
+    // оси
+    if (y0 <= 0 && y1 >= 0) {
+      s += `<line x1="${X(x0) - 8}" y1="${Y(0)}" x2="${X(x1) + 14}" y2="${Y(0)}" stroke="#333" stroke-width="1.4" marker-end="url(#ar)"/>`;
+      s += `<text x="${X(x1) + 10}" y="${Y(0) + 16}" font-size="13" font-style="italic">x</text>`;
+      for (let i = x0; i <= x1; i++) if (i !== 0) s += `<text x="${X(i)}" y="${Y(0) + 14}" font-size="10.5" text-anchor="middle" fill="#555">${fmt(i)}</text>`;
+    }
+    if (x0 <= 0 && x1 >= 0) {
+      s += `<line x1="${X(0)}" y1="${Y(y0) + 8}" x2="${X(0)}" y2="${Y(y1) - 14}" stroke="#333" stroke-width="1.4" marker-end="url(#ar)"/>`;
+      s += `<text x="${X(0) + 6}" y="${Y(y1) - 6}" font-size="13" font-style="italic">y</text>`;
+      for (let j = y0; j <= y1; j++) if (j !== 0) s += `<text x="${X(0) - 5}" y="${Y(j) + 4}" font-size="10.5" text-anchor="end" fill="#555">${fmt(j)}</text>`;
+      if (y0 <= 0 && y1 >= 0) s += `<text x="${X(0) - 5}" y="${Y(0) + 14}" font-size="10.5" text-anchor="end" fill="#555">0</text>`;
+    }
+    // прави
+    (g.l || []).forEach((ln, idx) => {
+      const [a, b, c, label, style, tFix] = ln;
+      const pts = [], eps = 1e-9;
+      if (b !== 0) [x0, x1].forEach(xx => { const yy = (c - a * xx) / b; if (yy >= y0 - eps && yy <= y1 + eps) pts.push([xx, yy]); });
+      if (a !== 0) [y0, y1].forEach(yy => { const xx = (c - b * yy) / a; if (xx >= x0 - eps && xx <= x1 + eps) pts.push([xx, yy]); });
+      const uniq = pts.filter((p, i) => pts.findIndex(q => Math.abs(q[0] - p[0]) < 1e-6 && Math.abs(q[1] - p[1]) < 1e-6) === i);
+      if (uniq.length < 2) return;
+      let [P, Q] = uniq; if (P[1] > Q[1]) [P, Q] = [Q, P];
+      const col = style === 'd' ? '#e67e22' : COLORS[idx % COLORS.length];
+      const dash = style === 'd' ? ' stroke-dasharray="8 6"' : '';
+      s += `<line x1="${X(P[0])}" y1="${Y(P[1])}" x2="${X(Q[0])}" y2="${Y(Q[1])}" stroke="${col}" stroke-width="2.4"${dash}/>`;
+      if (label) {
+        const falling = a !== 0 && b !== 0 && a * b > 0;
+        let t = 0.8, dx = 7, dy = -6, anchor = 'start';
+        if (a === 0) { t = 0.88; dx = 0; anchor = 'end'; }
+        else if (falling) { t = 0.7; dx = 10; dy = -4; }
+        if (style === 'd') { t = 0.5; dx = 10; dy = 16; }
+        if (typeof tFix === 'number') t = tFix;
+        const lx = X(P[0] + t * (Q[0] - P[0])), ly = Y(P[1] + t * (Q[1] - P[1]));
+        s += `<text x="${lx + dx}" y="${ly + dy}" font-size="13" fill="${col}" font-weight="700" text-anchor="${anchor}" stroke="#fff" stroke-width="4" paint-order="stroke">${label}</text>`;
+      }
+    });
+    // точки
+    (g.p || []).forEach(pt => {
+      const [px, py, lab] = pt;
+      s += `<circle cx="${X(px)}" cy="${Y(py)}" r="4.2" fill="#111"/>`;
+      if (lab) s += `<text x="${X(px) + 7}" y="${Y(py) - 7}" font-size="13" font-weight="700" fill="#111" stroke="#fff" stroke-width="4" paint-order="stroke">${lab}</text>`;
+    });
+    s += `</svg>`;
+    el.innerHTML = s;
+  }
+  document.querySelectorAll('[data-graph]').forEach(drawGraph);
+
+  // ---- Тест ----
+  const quizQs = document.querySelectorAll('[data-quiz]');
+  const scoreEl = document.getElementById('score');
+  let score = 0;
+  function updateScore(){ scoreEl.textContent = 'Верни отговори: ' + score + ' / ' + quizQs.length; }
+  quizQs.forEach(q => {
+    const fb = q.querySelector('.fb'); fb.dataset.text = fb.innerHTML;
+    q.querySelectorAll('.opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (q.dataset.done) return;
+        q.dataset.done = '1';
+        const correct = btn.hasAttribute('data-ok');
+        if (correct) score++;
+        q.querySelectorAll('.opt').forEach(b => { b.disabled = true; if (b.hasAttribute('data-ok')) b.classList.add('ok'); });
+        if (!correct) btn.classList.add('bad');
+        fb.innerHTML = (correct ? '<b style="color:var(--green)">Вярно!</b> ' : '<b style="color:var(--red)">Грешно.</b> ') + fb.dataset.text;
+        fb.classList.remove('hidden');
+        updateScore();
+      });
+    });
+  });
+  document.getElementById('resetQuiz').addEventListener('click', () => {
+    score = 0;
+    quizQs.forEach(q => {
+      delete q.dataset.done;
+      q.querySelectorAll('.opt').forEach(b => { b.disabled = false; b.classList.remove('ok','bad'); });
+      const fb = q.querySelector('.fb'); fb.classList.add('hidden'); fb.innerHTML = fb.dataset.text;
+    });
+    updateScore();
+  });
+
+  // ---- Вярно или грешно ----
+  document.querySelectorAll('[data-tf]').forEach(q => {
+    const fb = q.querySelector('.fb'); const text = fb.innerHTML;
+    q.querySelectorAll('.opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const ok = btn.dataset.v === q.dataset.tf;
+        q.querySelectorAll('.opt').forEach(b => b.classList.remove('ok','bad'));
+        btn.classList.add(ok ? 'ok' : 'bad');
+        fb.innerHTML = (ok ? '<b style="color:var(--green)">Правилно!</b> ' : '<b style="color:var(--red)">Не е правилно.</b> ') + text;
+        fb.classList.remove('hidden');
+      });
+    });
+  });
+
+  // ---- Упражнение: покажи/скрий ----
+  const labels = { a:['Покажи отговора','Скрий отговора'], s:['Покажи решението','Скрий решението'] };
+  function setState(task, key, show){
+    task.querySelector('[data-k="'+key+'"]').classList.toggle('hidden', !show);
+    task.querySelector('[data-t="'+key+'"]').textContent = labels[key][show ? 1 : 0];
+  }
+  document.querySelectorAll('.ex').forEach(task => {
+    task.querySelectorAll('[data-t]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.t;
+        setState(task, key, task.querySelector('[data-k="'+key+'"]').classList.contains('hidden'));
+      });
+    });
+  });
+  document.getElementById('showAll').addEventListener('click', () => document.querySelectorAll('.ex').forEach(t => { setState(t,'a',true); setState(t,'s',true); }));
+  document.getElementById('hideAll').addEventListener('click', () => document.querySelectorAll('.ex').forEach(t => { setState(t,'a',false); setState(t,'s',false); }));
+</script>
+<script src="../urok.js?v=20261129" defer></script>
+<script src="../totop.js?v=20261126m" defer></script>
+</body>
+</html>
