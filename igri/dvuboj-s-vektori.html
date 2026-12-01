@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Двубой с вектори – игра за 11 клас</title>
+<style>
+:root{--bd:#1d3a33;--bd2:#27493f;--chalk:#f4f1e8;--mute:#a9bdb4;--p0:#ffd84d;--p1:#ff8fb1;--ok:#6fe3a0;--bad:#ff7a7a;--line:#4b6b60}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bd);color:var(--chalk);font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;
+background-image:radial-gradient(ellipse at 30% 0,#2a5246 0,transparent 60%)}
+main{max-width:680px;margin:0 auto;padding:12px}
+h1{font-size:clamp(26px,7vw,40px);margin:6px 0 8px;letter-spacing:.5px}
+p{line-height:1.55;color:var(--mute);margin:8px 0}
+.panel{background:var(--bd2);border:2px dashed var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.hidden{display:none}
+input{width:100%;font:inherit;font-size:17px;padding:12px;border-radius:10px;border:2px solid var(--line);background:var(--bd);color:var(--chalk);margin:4px 0 10px}
+label{font-weight:700}
+button{font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.btn{background:var(--chalk);color:var(--bd);border:0;border-radius:10px;padding:13px 22px;font-weight:800;font-size:17px}
+.btn:focus-visible,.opt:focus-visible{outline:3px solid var(--p0);outline-offset:2px}
+.score{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pl{border:3px solid var(--line);border-radius:12px;padding:8px 12px;text-align:center;opacity:.65}
+.pl.on{opacity:1}
+.pl b{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pl span{font-size:30px;font-weight:800}
+#pl0{color:var(--p0)}#pl0.on{border-color:var(--p0)}
+#pl1{color:var(--p1)}#pl1.on{border-color:var(--p1)}
+.tug{height:14px;border-radius:8px;overflow:hidden;display:flex;margin:10px 0 12px;border:2px solid var(--line)}
+.tug i{display:block;transition:width .4s}
+#t0{background:var(--p0)}#t1{background:var(--p1)}
+.turn{font-size:18px;font-weight:800;margin:0 0 6px}
+.task{margin:0 0 6px;color:var(--chalk)}
+.poly{font-size:clamp(19px,5vw,28px);font-weight:700;margin:6px 0 10px;word-break:break-word;font-family:Georgia,"Times New Roman",serif}
+sup{font-size:.62em;line-height:0}
+.hz{border-collapse:collapse;margin:6px 0 12px;width:100%;table-layout:fixed;font-size:clamp(15px,4vw,20px);text-align:center}
+.hz td{border:2px solid var(--line);padding:8px 2px}
+.hz td.l{width:26%;font-size:.7em;color:var(--mute)}
+.hz td.q{background:var(--p0);color:var(--bd);font-weight:800}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{background:var(--bd);color:var(--chalk);border:2px solid var(--chalk);border-radius:10px;padding:16px 6px;font-size:20px;font-weight:800}
+.opt:disabled{cursor:default;opacity:.55}
+.opt.ok{background:var(--ok);color:var(--bd);border-color:var(--ok);opacity:1}
+.opt.bad{background:var(--bad);color:var(--bd);border-color:var(--bad);opacity:1}
+.fb{margin-top:12px;padding:10px 12px;border-left:6px solid var(--mute);background:var(--bd);border-radius:8px;line-height:1.5}
+.fb.good{border-color:var(--ok)}.fb.wrong{border-color:var(--bad)}
+.rules li{margin:6px 0;color:var(--mute)}
+.mid{text-align:center}
+.fnav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 12px}
+.fnav a{display:inline-block;padding:7px 13px;border-radius:999px;border:2px solid var(--line);background:var(--bd2);color:var(--chalk);font-weight:700;font-size:15px;text-decoration:none}
+.fnav a:hover,.fnav a:focus-visible{border-color:var(--p0);color:var(--p0);outline:none}
+.fnav .sep{display:none}
+.fnav-top{margin:6px 0 12px}
+.report{background:#fff;color:#1b1b1b;border-radius:12px;padding:18px;margin:14px 0;text-align:left;font-family:"Segoe UI",Arial,sans-serif}
+.report h2{margin:0 0 4px;font-size:22px;color:#1d3a33}
+.report .meta{color:#555;font-size:13px;margin:0 0 12px}
+.report .tot{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.report .tot div{border:2px solid #1d3a33;border-radius:10px;padding:8px;text-align:center}
+.report .tot b{display:block;font-size:15px;word-break:break-word}
+.report .tot span{font-size:26px;font-weight:800}
+.report .tot .w{background:#fff3b8}
+.report .win{font-weight:800;font-size:17px;margin:0 0 12px;color:#1d3a33}
+.rwrap{overflow-x:auto}
+.rt{border-collapse:collapse;width:100%;min-width:540px;font-size:13px;line-height:1.35}
+.rt th,.rt td{border:1px solid #9fb3ab;padding:5px 6px;vertical-align:top}
+.rt th{background:#1d3a33;color:#fff;text-align:center}
+.rt td.c{text-align:center;white-space:nowrap}
+.rt tr{page-break-inside:avoid;break-inside:avoid}
+.rt .ok{color:#137a3e;font-weight:700}.rt .bad{color:#c0392b;font-weight:700}
+.rt .pz{font-family:Georgia,"Times New Roman",serif;font-weight:700;display:block;margin-top:2px}
+.rt .st{font-size:11px;color:#777}
+.rt tfoot td{font-weight:800;background:#eef3f1}
+.report .note{font-size:12px;color:#555;margin:10px 0 0}
+.report.pdfmode{width:auto;margin:0;border-radius:0;padding:4px}
+.report.pdfmode .rwrap{overflow:visible}
+.ebtns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:6px}
+.btn.alt{background:transparent;color:var(--chalk);border:2px solid var(--chalk)}
+.v{position:relative;display:inline-block;font-style:normal}
+.v::before{content:"→";position:absolute;top:-.68em;left:0;right:0;text-align:center;font-size:.72em;line-height:1}
+.task{line-height:1.9}.fb{line-height:1.8}
+.grid{display:block;width:100%;max-width:380px;margin:4px auto 12px;font-family:"Trebuchet MS","Segoe UI",sans-serif}
+.grid .gl{stroke:#3b5d52;stroke-width:1}
+.grid .ax{stroke:#a9bdb4;stroke-width:1.6}
+.grid .tk{fill:#a9bdb4;font-size:10px}
+.grid .al{fill:#a9bdb4;font-size:13px;font-style:italic;font-weight:700}
+.grid .sg{stroke:#f4f1e8;stroke-width:2;stroke-dasharray:6 5}
+.grid .vc{stroke:#ffd84d;stroke-width:3.2;stroke-linecap:round}
+.grid .pt{fill:#ff8fb1;stroke:#1d3a33;stroke-width:1.5}
+.grid .pn{fill:#f4f1e8;font-size:15px;font-weight:800;paint-order:stroke;stroke:#1d3a33;stroke-width:3px}
+.opt{font-family:Georgia,"Times New Roman",serif}
+@media print{body{background:#fff}body *{visibility:hidden}#report,#report *{visibility:visible}#report{position:absolute;left:0;top:0;width:100%;margin:0}.rwrap{overflow:visible}}
+@media (max-width:420px){main{padding:8px}.panel{padding:12px}.opt{font-size:18px}}
+</style>
+<link rel="stylesheet" href="../footer.css?v=20261126m">
+</head>
+<body>
+<main>
+<nav class="fnav fnav-top" aria-label="Главно меню">
+  <a href="../index.html">Начало</a>
+  <a href="index.html">Игри</a>
+  <a href="../11-klas/koordinati-na-vektor.html">Урок: Координати на вектор</a>
+</nav>
+<section class="panel" id="setup">
+ <h1>Двубой с вектори</h1>
+ <p>Игра за двама на едно устройство по урока „Координати на вектор“: вектор по мрежата и по две точки, действия с вектори, дължина, среда на отсечка, колинеарност и успоредник. Задачите стават по-трудни към края.</p>
+ <ul class="rules">
+  <li>Играчите отговарят на задачи на смени, общо 20 задачи.</li>
+  <li>Верен отговор на твоя ред носи 2 точки.</li>
+  <li>След теб противникът отговаря на същата задача, без да вижда твоя отговор. Верен отговор му носи 1 точка.</li>
+  <li>Кое е правилно и кое грешно, се показва едва след като отговорят и двамата.</li>
+  <li>Печели този, който има повече точки накрая.</li>
+ </ul>
+ <label for="n0">Играч 1</label><input id="n0" maxlength="14" placeholder="Име" autocomplete="off">
+ <label for="n1">Играч 2</label><input id="n1" maxlength="14" placeholder="Име" autocomplete="off">
+ <div class="mid"><button class="btn" id="go">Започни двубоя</button></div>
+</section>
+
+<section class="hidden" id="game">
+ <div class="score">
+  <div class="pl on" id="pl0"><b id="nm0"></b><span id="sc0">0</span></div>
+  <div class="pl" id="pl1"><b id="nm1"></b><span id="sc1">0</span></div>
+ </div>
+ <div class="tug" aria-hidden="true"><i id="t0" style="width:50%"></i><i id="t1" style="width:50%"></i></div>
+ <div class="panel">
+  <p class="turn" id="turn"></p>
+  <p class="task" id="task"></p>
+  <div class="poly" id="poly"></div>
+  <div id="ht"></div>
+  <div class="opts" id="opts"></div>
+  <div class="fb hidden" id="fb" role="status"></div>
+  <div class="mid hidden" id="nx" style="margin-top:12px"><button class="btn" id="next">Следваща задача</button></div>
+ </div>
+ <p class="mid" id="rd"></p>
+</section>
+
+<section class="panel mid hidden" id="end">
+ <h1 id="win"></h1>
+ <p id="fin"></p>
+ <div class="report" id="report"></div>
+ <div class="ebtns">
+  <button class="btn" id="pdf">Запази в PDF</button>
+  <button class="btn alt hidden" id="share">Изпрати PDF</button>
+  <button class="btn alt hidden" id="teach">Изпрати на учителя</button>
+  <button class="btn alt" id="again">Нов двубой</button>
+ </div>
+ <p id="pmsg" role="status"></p>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <div class="sf-logo" aria-hidden="true">∑</div>
+        <div class="sf-brand-text">
+          <div class="sf-name">Мат Зона</div>
+          <div class="sf-tagline">Образователен портал по математика</div>
+        </div>
+      </div>
+      <ul class="sf-links" aria-label="Навигация във футъра">
+        <li><a href="../index.html">Начало</a></li>
+        <li><a href="../8-klas/index.html">8. клас</a></li>
+        <li><a href="../9-klas/index.html">9. клас</a></li>
+        <li><a href="../11-klas/index.html">11. клас</a></li>
+      </ul>
+    </div>
+    <div class="sf-copy">© 2026 Даниела Петрова · Учебни материали с образователна цел</div>
+  </div>
+</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const pick=a=>a[rnd(0,a.length-1)];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const nz=(a,b)=>{let v=0;while(v===0)v=rnd(a,b);return v};
+const M=n=>String(n).replace(/-/g,'−');
+const P=(x,y)=>`(${M(x)}; ${M(y)})`;
+const V=s=>`<span class="v">${s}</span>`;
+const pt=r=>[rnd(-r,r),rnd(-r,r)];
+const inR=(p,r)=>Math.abs(p[0])<=r&&Math.abs(p[1])<=r;
+const add=(p,q)=>[p[0]+q[0],p[1]+q[1]],sub=(p,q)=>[p[0]-q[0],p[1]-q[1]],mul=(k,p)=>[k*p[0],k*p[1]];
+const par=(x,y)=>x<0?`(${M(x)})`:M(y===undefined?x:y);   // число в скоби, ако е отрицателно
+
+function fill(set,make){let g=0;while(set.size<4&&g<200){set.add(make());g++}return shuffle([...set])}
+function optsV(a,near){const s=new Set([P(...a)]);near.forEach(v=>{if(s.size<4)s.add(P(...v))});
+  return fill(s,()=>P(a[0]+rnd(-3,3),a[1]+rnd(-3,3)))}
+function optsN(a,near){const s=new Set([M(a)]);near.forEach(v=>{if(s.size<4)s.add(M(v))});
+  let d=1;return fill(s,()=>M(a+pick([-1,1])*rnd(1,2+d++)))}
+function optsS(a,near,make){const s=new Set([a]);near.forEach(v=>{if(s.size<4)s.add(v)});return fill(s,make)}
+
+// Координатна мрежа (SVG). pts: [[име,x,y],…]; vecs: [[x1,y1,x2,y2],…]; segs: пунктирни отсечки
+function grid(pts,vecs=[],segs=[]){
+  const R=6,u=22,X=x=>x*u,Y=y=>-y*u;let s='';
+  for(let k=-R;k<=R;k++){
+    s+=`<line x1="${X(k)}" y1="${Y(-R)}" x2="${X(k)}" y2="${Y(R)}" class="gl"/><line x1="${X(-R)}" y1="${Y(k)}" x2="${X(R)}" y2="${Y(k)}" class="gl"/>`;
+    if(k&&k%2===0)s+=`<text x="${X(k)}" y="${Y(0)+13}" class="tk" text-anchor="middle">${M(k)}</text><text x="${X(0)-5}" y="${Y(k)+4}" class="tk" text-anchor="end">${M(k)}</text>`;
+  }
+  s+=`<line x1="${X(-R)}" y1="0" x2="${X(R)+8}" y2="0" class="ax" marker-end="url(#ah)"/><line x1="0" y1="${Y(-R)}" x2="0" y2="${Y(R)-8}" class="ax" marker-end="url(#ah)"/>`;
+  s+=`<text x="${X(R)+6}" y="${Y(0)-6}" class="al">x</text><text x="8" y="${Y(R)-2}" class="al">y</text><text x="-12" y="14" class="tk">O</text>`;
+  segs.forEach(([a,b,c,d])=>s+=`<line x1="${X(a)}" y1="${Y(b)}" x2="${X(c)}" y2="${Y(d)}" class="sg"/>`);
+  vecs.forEach(([a,b,c,d])=>{const L=Math.hypot(c-a,d-b),k=(L*u-9)/(L*u);
+    s+=`<line x1="${X(a)}" y1="${Y(b)}" x2="${X(a+(c-a)*k)}" y2="${Y(b+(d-b)*k)}" class="vc" marker-end="url(#vh)"/>`});
+  pts.forEach(([n,x,y])=>s+=`<circle cx="${X(x)}" cy="${Y(y)}" r="4.5" class="pt"/><text x="${X(x)+7}" y="${Y(y)-7}" class="pn">${n}</text>`);
+  const m=R*u+18;
+  return `<svg class="grid" viewBox="${-m} ${-m} ${2*m} ${2*m}" role="img" aria-label="Координатна мрежа"><defs>
+<marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a9bdb4"/></marker>
+<marker id="vh" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffd84d"/></marker></defs>${s}</svg>`;
+}
+
+function qGrid(){
+  let A,B,d;do{A=pt(5);d=[nz(-5,5),nz(-5,5)];B=add(A,d)}while(!inR(B,5)||Math.abs(d[0])+Math.abs(d[1])<3);
+  return{type:'grid',task:`Какви са координатите на вектора ${V('AB')}? Брой квадратчетата по мрежата.`,
+    grid:grid([['A',...A],['B',...B]],[[...A,...B]]),rep:`A${P(...A)}, B${P(...B)}`,ans:P(...d),
+    opts:optsV(d,[mul(-1,d),[d[1],d[0]],B,[d[0],-d[1]]]),
+    why:`От A до B: ${Math.abs(d[0])} ${d[0]>0?'надясно':'наляво'} и ${Math.abs(d[1])} ${d[1]>0?'нагоре':'надолу'}, т.е. ${V('AB')} = ${P(...d)}.`};
+}
+function qAB(){
+  let A,B;do{A=pt(6);B=pt(6)}while(A[0]===B[0]||A[1]===B[1]);const d=sub(B,A);
+  return{type:'ab',task:`Намери координатите на вектора ${V('AB')}.`,show:`A${P(...A)}, B${P(...B)}`,rep:`A${P(...A)}, B${P(...B)}`,ans:P(...d),
+    opts:optsV(d,[mul(-1,d),add(A,B),[d[1],d[0]]]),
+    why:`Край минус начало: ${V('AB')} = (${M(B[0])} − ${par(A[0])}; ${M(B[1])} − ${par(A[1])}) = ${P(...d)}.`};
+}
+function lin(m,a,n,b){
+  const c=(k,first)=>{const s=first?(k<0?'−':''):(k<0?' − ':' + '),t=Math.abs(k);return s+(t===1?'':t)};
+  return (m?c(m,true)+V(a):'')+(n?(m?c(n,false):c(n,true))+V(b):'')||'0';
+}
+function qIJ(){
+  const x=rnd(-7,7),y=x===0?nz(-7,7):rnd(-7,7);
+  return{type:'ij',task:`Какви са координатите на вектора ${V('a')}?`,show:`${V('a')} = ${lin(x,'i',y,'j')}`,rep:`a = ${x}i + ${y}j`.replace(/-/g,'−').replace('+ −','− '),ans:P(x,y),
+    opts:optsV([x,y],[[y,x],[-x,y],[x,-y]]),
+    why:`${V('a')} = x·${V('i')} + y·${V('j')} ⇔ ${V('a')} = (x; y). Тук x = ${M(x)}, y = ${M(y)}${x===0||y===0?' (липсващата координата е 0)':''}.`};
+}
+function qSum(){
+  const a=pt(5),b=pt(5),plus=Math.random()<.5,r=plus?add(a,b):sub(a,b),o=plus?sub(a,b):add(a,b);
+  return{type:'sum',task:`Намери ${V('a')} ${plus?'+':'−'} ${V('b')}.`,show:`${V('a')}${P(...a)}, ${V('b')}${P(...b)}`,rep:`a${P(...a)}, b${P(...b)}`,ans:P(...r),
+    opts:optsV(r,[o,plus?[a[0]+b[1],a[1]+b[0]]:sub(b,a),[r[0],-r[1]]]),
+    why:`Действаме поотделно по x и по y: (${M(a[0])} ${plus?'+':'−'} ${par(b[0])}; ${M(a[1])} ${plus?'+':'−'} ${par(b[1])}) = ${P(...r)}.`};
+}
+function qLin(){
+  const a=pt(3),b=pt(3),m=pick([2,3,-2,4]),n=pick([2,3,-3,-2,-1]),r=add(mul(m,a),mul(n,b));
+  return{type:'lin',task:`Намери ${lin(m,'a',n,'b')}.`,show:`${V('a')}${P(...a)}, ${V('b')}${P(...b)}`,rep:`a${P(...a)}, b${P(...b)}`,ans:P(...r),
+    opts:optsV(r,[sub(mul(m,a),mul(n,b)),add(mul(n,a),mul(m,b)),[m*a[0]+n*b[0],m*a[1]-n*b[1]]]),
+    why:`${M(m)}${V('a')} = ${P(...mul(m,a))}, ${M(n)}${V('b')} = ${P(...mul(n,b))}. Събираме: ${P(...r)}.`};
+}
+const TR=[[3,4,5],[6,8,10],[5,12,13],[8,15,17],[9,12,15],[12,16,20],[7,24,25]];
+function qLen(L){
+  if(L===3&&Math.random()<.5){
+    let x,y,s;do{x=nz(-6,6);y=nz(-6,6);s=x*x+y*y}while(Number.isInteger(Math.sqrt(s)));
+    return{type:'len',task:`Намери дължината на вектора ${V('a')}.`,show:`${V('a')}${P(x,y)}`,rep:`a${P(x,y)}`,ans:`√${s}`,
+      opts:optsS(`√${s}`,[`√${Math.abs(x*x-y*y)||s+2}`,`${Math.abs(x)+Math.abs(y)}`,`√${s+2*Math.abs(x*y)}`],()=>`√${s+nz(-5,5)}`),
+      why:`|${V('a')}| = √(x² + y²) = √(${x*x} + ${y*y}) = √${s}.`};
+  }
+  let [x,y,c]=pick(TR.slice(0,L===1?3:7));if(Math.random()<.5)[x,y]=[y,x];x*=pick([1,-1]);y*=pick([1,-1]);
+  return{type:'len',task:`Намери дължината на вектора ${V('a')}.`,show:`${V('a')}${P(x,y)}`,rep:`a${P(x,y)}`,ans:M(c),
+    opts:optsN(c,[Math.abs(x)+Math.abs(y),c+1,Math.abs(Math.abs(x)-Math.abs(y)),c-1]),
+    why:`|${V('a')}| = √(x² + y²) = √(${x*x} + ${y*y}) = √${c*c} = ${c}.`};
+}
+function qDist(){
+  const [p,q,c]=pick(TR.slice(0,3)),sw=Math.random()<.5,d=[(sw?q:p)*pick([1,-1]),(sw?p:q)*pick([1,-1])];
+  let A,B;do{A=pt(7);B=add(A,d)}while(!inR(B,9));
+  return{type:'dist',task:`Намери разстоянието между точките A и B.`,show:`A${P(...A)}, B${P(...B)}`,rep:`A${P(...A)}, B${P(...B)}`,ans:M(c),
+    opts:optsN(c,[p+q,c+2,Math.abs(B[0]+B[1]-A[0]-A[1])||c-2]),
+    why:`${V('AB')} = ${P(...d)}, значи AB = √(${d[0]*d[0]} + ${d[1]*d[1]}) = ${c}.`};
+}
+function qMid(){
+  let A,B;do{A=pt(7);B=pt(7)}while((A[0]+B[0])%2||(A[1]+B[1])%2||A[0]===B[0]);const m=mul(.5,add(A,B));
+  return{type:'mid',task:`Намери координатите на средата M на отсечката AB.`,show:`A${P(...A)}, B${P(...B)}`,rep:`A${P(...A)}, B${P(...B)}`,ans:P(...m),
+    opts:optsV(m,[add(A,B),mul(.5,sub(B,A)),[m[1],m[0]]]),
+    why:`M е средноаритметичното: M((${M(A[0])} + ${par(B[0])})/2; (${M(A[1])} + ${par(B[1])})/2) = M${P(...m)}.`};
+}
+function qEnd(){
+  let A,d,B;do{A=pt(5);d=[nz(-6,6),nz(-6,6)];B=add(A,d)}while(!inR(B,8));
+  return{type:'end',task:`Дадени са ${V('AB')} и началото A. Намери края B.`,show:`${V('AB')}${P(...d)}, A${P(...A)}`,rep:`AB${P(...d)}, A${P(...A)}`,ans:P(...B),
+    opts:optsV(B,[sub(A,d),sub(d,A),[A[0]+d[1],A[1]+d[0]]]),
+    why:`Към координатите на A прибавяме координатите на вектора: B(${M(A[0])} + ${par(d[0])}; ${M(A[1])} + ${par(d[1])}) = B${P(...B)}.`};
+}
+function qCol(){
+  const p=nz(-4,4),q=nz(-4,4),l=pick([-3,-2,2,3]),k=l*p;
+  return{type:'col',task:`За коя стойност на k векторите ${V('a')} и ${V('b')} са колинеарни?`,show:`${V('a')}(k; ${M(l*q)}), ${V('b')}${P(p,q)}`,rep:`a(k; ${M(l*q)}), b${P(p,q)}`,ans:M(k),
+    opts:optsN(k,[-k,l,p+l*q,l*q]),
+    why:`Условие: x₁·y₂ − x₂·y₁ = 0 ⇒ k·${par(q)} − ${par(p)}·${par(l*q)} = 0 ⇒ k = ${M(k)}. Наистина ${V('a')} = ${M(l)}·${V('b')}.`};
+}
+function qPar(){
+  let A,B,C,D;do{A=pt(5);B=pt(5);C=pt(5);D=sub(add(A,C),B)}while(!inR(D,5)||Math.abs((B[0]-A[0])*(C[1]-A[1])-(C[0]-A[0])*(B[1]-A[1]))<4);
+  return{type:'par',task:`ABCD е успоредник. Намери координатите на върха D.`,
+    grid:grid([['A',...A],['B',...B],['C',...C]],[],[[...A,...B],[...B,...C]]),rep:`A${P(...A)}, B${P(...B)}, C${P(...C)}`,ans:P(...D),
+    opts:optsV(D,[sub(add(B,C),A),sub(add(A,B),C),[D[1],D[0]]]),
+    why:`В успоредника ${V('AD')} = ${V('BC')} = ${P(...sub(C,B))}, затова D = A + ${V('BC')} = (${M(A[0])} + ${par(C[0]-B[0])}; ${M(A[1])} + ${par(C[1]-B[1])}) = D${P(...D)}.`};
+}
+function qMidB(){
+  let A,m,B;do{A=pt(6);m=pt(5);B=sub(mul(2,m),A)}while(!inR(B,9)||(A[0]===m[0]&&A[1]===m[1]));
+  return{type:'midb',task:`Точката M е средата на отсечката AB. Намери координатите на B.`,show:`A${P(...A)}, M${P(...m)}`,rep:`A${P(...A)}, M${P(...m)}`,ans:P(...B),
+    opts:optsV(B,[sub(m,A),add(mul(2,m),A),add(A,m)]),
+    why:`От ${M(m[0])} = (${M(A[0])} + x)/2 ⇒ x = ${M(2*m[0])} − ${par(A[0])} = ${M(B[0])}; от ${M(m[1])} = (${M(A[1])} + y)/2 ⇒ y = ${M(B[1])}. B${P(...B)}.`};
+}
+function qDecomp(){
+  let a,b;do{a=pt(3);b=pt(3)}while(a[0]*b[1]-a[1]*b[0]===0);
+  const m=nz(-3,3),n=nz(-3,3),c=add(mul(m,a),mul(n,b)),S=(x,y)=>`m = ${M(x)}, n = ${M(y)}`;
+  return{type:'dec',task:`Намери m и n, така че ${V('c')} = m${V('a')} + n${V('b')}.`,show:`${V('a')}${P(...a)}, ${V('b')}${P(...b)}, ${V('c')}${P(...c)}`,rep:`a${P(...a)}, b${P(...b)}, c${P(...c)}`,ans:S(m,n),
+    opts:optsS(S(m,n),[S(n,m),S(-m,n),S(m,-n)],()=>S(nz(-4,4),nz(-4,4))),
+    why:`По координати: ${M(a[0])}m + ${par(b[0])}n = ${M(c[0])} и ${M(a[1])}m + ${par(b[1])}n = ${M(c[1])}. Решението на системата е m = ${M(m)}, n = ${M(n)}.`};
+}
+function qEq(){
+  const x=rnd(-4,5),y=rnd(-4,5),p=pick([2,3]),s=nz(-3,3),t=rnd(-3,3)||1;
+  return{type:'eq',task:`При коя стойност на x векторите ${V('a')} и ${V('b')} са равни?`,show:`${V('a')}(${p}x ${s<0?'−':'+'} ${Math.abs(s)}; ${M(y)}), ${V('b')}(${M(p*x+s)}; y ${t<0?'−':'+'} ${Math.abs(t)})`,
+    rep:`a(${p}x ${s<0?'−':'+'} ${Math.abs(s)}; ${M(y)}), b(${M(p*x+s)}; y ${t<0?'−':'+'} ${Math.abs(t)})`,ans:M(x),
+    opts:optsN(x,[p*x+s,x+1,-x]),
+    why:`Равни вектори имат равни съответни координати: ${p}x ${s<0?'−':'+'} ${Math.abs(s)} = ${M(p*x+s)} ⇒ x = ${M(x)}.`};
+}
+let lastType='';
+function gen(r){
+  const L=r<6?1:r<13?2:3;
+  let p=[qGrid,qAB,qIJ,qSum,qGrid,qAB];
+  if(L===2)p=[qGrid,qAB,qSum,qLin,qLen,qMid,qEnd,qCol,qEq];
+  if(L===3)p=[qLin,qLen,qMid,qEnd,qCol,qPar,qDist,qMidB,qDecomp,qPar,qMidB,qDecomp];
+  let q;do{q=pick(p)(L)}while(q.type===lastType);lastType=q.type;return q;
+}
+
+// Връзка към Google Apps Script (уеб приложение), което праща PDF-а на учителя.
+// Докато е празна, бутонът „Изпрати на учителя“ не се показва.
+const TEACHER_URL='https://script.google.com/macros/s/AKfycbyiG7NDZZKULsHwE1he0khXmAkgyh6KOvcNoPtvl9WV48x6E9t6PcPKxK6VQeA1gfuXNA/exec';
+const N=20;
+const G={names:['',''],sc:[0,0],round:0,q:null,phase:'',asker:0,wrong:null,log:[],t0:null};
+const show=id=>['setup','game','end'].forEach(s=>$(s).classList.toggle('hidden',s!==id));
+const nm=i=>G.names[i];
+
+function scoreUI(){
+  $('sc0').textContent=G.sc[0];$('sc1').textContent=G.sc[1];
+  $('nm0').textContent=nm(0);$('nm1').textContent=nm(1);
+  const d=Math.max(-5,Math.min(5,G.sc[0]-G.sc[1]));const w=50+d*7;
+  $('t0').style.width=w+'%';$('t1').style.width=(100-w)+'%';
+}
+function turnUI(who,txt){
+  $('pl0').classList.toggle('on',who===0);$('pl1').classList.toggle('on',who===1);
+  const t=$('turn');t.textContent=txt;t.style.color=who===0?'var(--p0)':who===1?'var(--p1)':'var(--chalk)';
+}
+function start(){
+  G.names=[$('n0').value.trim()||'Играч 1',$('n1').value.trim()||'Играч 2'];
+  G.sc=[0,0];G.round=0;G.log=[];G.t0=new Date();show('game');nextQ();
+}
+function renderOpts(list){
+  const o=$('opts');o.innerHTML='';
+  list.forEach(v=>{const b=document.createElement('button');b.className='opt';b.textContent=v;b.dataset.v=v;b.onclick=()=>answer(v);o.appendChild(b)});
+}
+function nextQ(){
+  if(G.round>=N)return finish();
+  const q=G.q=gen(G.round);G.asker=G.round%2;G.phase='ask';G.pick=[null,null];
+  scoreUI();turnUI(G.asker,`Ред на ${nm(G.asker)}`);
+  $('rd').textContent=`Задача ${G.round+1} от ${N}`;
+  $('task').innerHTML=q.task;
+  $('poly').innerHTML=q.show||'';
+  $('poly').classList.toggle('hidden',!q.show);
+  $('ht').innerHTML=q.grid||'';
+  renderOpts(q.opts);
+  $('fb').classList.add('hidden');$('nx').classList.add('hidden');
+}
+function answer(v){
+  const q=G.q,o=1-G.asker;
+  if(G.phase==='ask'){
+    G.pick[G.asker]=v;G.phase='second';
+    turnUI(o,`${nm(o)}, сега отговаряш ти`);
+    renderOpts(shuffle([...q.opts]));
+    const fb=$('fb');fb.className='fb';
+    fb.textContent=`${nm(G.asker)} отговори. Верният отговор ще се покаже, след като отговориш и ти.`;
+  }else if(G.phase==='second'){
+    G.pick[o]=v;G.phase='done';reveal();
+  }
+}
+function reveal(){
+  const q=G.q,a=G.asker,o=1-a,fb=$('fb');
+  const okA=G.pick[a]===q.ans,okO=G.pick[o]===q.ans;
+  if(okA)G.sc[a]+=2;
+  if(okO)G.sc[o]+=1;
+  const pts=[0,0];pts[a]=okA?2:0;pts[o]=okO?1:0;
+  G.log.push({n:G.round+1,task:q.task,rep:q.rep,ans:q.ans,asker:a,pick:[...G.pick],pts});
+  document.querySelectorAll('.opt').forEach(b=>{
+    b.disabled=true;const v=b.dataset.v;
+    if(v===q.ans)b.classList.add('ok');
+    else if(v===G.pick[a]||v===G.pick[o])b.classList.add('bad');
+  });
+  const line=(i,ok,pts)=>`${nm(i)}: ${M(G.pick[i])} ${ok?'✓ (+'+pts+')':'✗'}`;
+  fb.className='fb '+(okA||okO?'good':'wrong');
+  fb.innerHTML=`<b>Верният отговор е ${M(q.ans)}.</b><br>${line(a,okA,2)}<br>${line(o,okO,1)}<br>${q.why}`;
+  scoreUI();turnUI(-1,'Резултат от задачата');G.round++;
+  $('next').textContent=G.round>=N?'Виж резултата':'Следваща задача';
+  $('nx').classList.remove('hidden');$('next').focus();
+}
+function finish(){
+  show('end');
+  const [a,b]=G.sc;
+  $('win').textContent=a===b?'Равен резултат!':`Победител: ${nm(a>b?0:1)}`;
+  $('fin').textContent=`${nm(0)}: ${a} т. | ${nm(1)}: ${b} т.`;
+  buildReport();
+  $('pmsg').textContent='';
+  $('share').classList.toggle('hidden',!canShareFiles());
+  $('teach').classList.toggle('hidden',!TEACHER_URL);$('teach').disabled=false;
+}
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function buildReport(){
+  const [a,b]=G.sc,d=G.t0||new Date();
+  const date=d.toLocaleDateString('bg-BG')+' '+d.toLocaleTimeString('bg-BG',{hour:'2-digit',minute:'2-digit'});
+  const cnt=i=>G.log.filter(r=>r.pick[i]===r.ans).length;
+  const cell=(r,i)=>{const ok=r.pick[i]===r.ans;
+    return `<td class="c"><span class="${ok?'ok':'bad'}">${M(r.pick[i])} ${ok?'✓':'✗'}</span><br>${r.pts[i]} т.${r.asker===i?'<br><span class="st">на ред</span>':''}</td>`};
+  const rows=G.log.map(r=>`<tr><td class="c">${r.n}</td><td>${r.task}<span class="pz">${esc(r.rep)}</span></td><td class="c"><b>${M(r.ans)}</b></td>${cell(r,0)}${cell(r,1)}</tr>`).join('');
+  $('report').innerHTML=`<h2>Двубой с вектори – резултати</h2>
+  <p class="meta">Мат Зона · ${esc(date)} · ${G.log.length} задачи</p>
+  <div class="tot"><div class="${a>b?'w':''}"><b>${esc(nm(0))}</b><span>${a} т.</span><br>${cnt(0)} верни от ${G.log.length}</div>
+  <div class="${b>a?'w':''}"><b>${esc(nm(1))}</b><span>${b} т.</span><br>${cnt(1)} верни от ${G.log.length}</div></div>
+  <p class="win">${a===b?'Равен резултат!':'Победител: '+esc(nm(a>b?0:1))}</p>
+  <div class="rwrap"><table class="rt"><thead><tr><th>№</th><th>Задача</th><th>Верен отговор</th><th>${esc(nm(0))}</th><th>${esc(nm(1))}</th></tr></thead>
+  <tbody>${rows}</tbody><tfoot><tr><td colspan="3">Общо точки</td><td class="c">${a} т.</td><td class="c">${b} т.</td></tr></tfoot></table></div>
+  <p class="note">Точкуване: верен отговор на твоя ред („на ред“) – 2 т.; верен отговор на задача на противника – 1 т.</p>`;
+}
+function pdfName(){
+  const d=G.t0||new Date(),z=n=>String(n).padStart(2,'0');
+  const clean=t=>t.replace(/[\\/:*?"<>|\s]+/g,'_');
+  return `dvuboj-vektori-${clean(nm(0))}-${clean(nm(1))}-${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}.pdf`;
+}
+let libP=null;
+function loadLib(){
+  if(window.html2pdf)return Promise.resolve();
+  if(!libP)libP=new Promise((ok,no)=>{const s=document.createElement('script');
+    s.src='https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';
+    s.onload=ok;s.onerror=()=>{libP=null;no()};document.head.appendChild(s)});
+  return libP;
+}
+async function makePdf(){
+  await loadLib();
+  const el=$('report'),sy=window.scrollY;el.classList.add('pdfmode');window.scrollTo(0,0);
+  try{
+    return await html2pdf().set({margin:[10,10,10,10],filename:pdfName(),image:{type:'jpeg',quality:0.95},
+      html2canvas:{scale:2,backgroundColor:'#ffffff',scrollX:0,scrollY:0},
+      jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','legacy'],avoid:'tr'}}).from(el).outputPdf('blob');
+  }finally{el.classList.remove('pdfmode');window.scrollTo(0,sy)}
+}
+function canShareFiles(){
+  try{return !!(navigator.canShare&&navigator.canShare({files:[new File([''],'a.pdf',{type:'application/pdf'})]}))}catch(e){return false}
+}
+async function savePdf(){
+  const m=$('pmsg'),btn=$('pdf');btn.disabled=true;m.textContent='Създаване на PDF…';
+  try{
+    const blob=await makePdf(),url=URL.createObjectURL(blob),a=document.createElement('a');
+    a.href=url;a.download=pdfName();document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),4000);
+    m.textContent='PDF файлът е запазен: '+pdfName();
+  }catch(e){
+    m.textContent='Не успях да създам PDF директно. Отваря се прозорецът за печат – изберете „Запази като PDF“.';
+    window.print();
+  }finally{btn.disabled=false}
+}
+async function sharePdf(){
+  const m=$('pmsg'),btn=$('share');btn.disabled=true;m.textContent='Подготовка за изпращане…';
+  try{
+    const blob=await makePdf(),file=new File([blob],pdfName(),{type:'application/pdf'});
+    await navigator.share({files:[file],title:'Двубой с вектори – резултати',text:`${nm(0)}: ${G.sc[0]} т. | ${nm(1)}: ${G.sc[1]} т.`});
+    m.textContent='';
+  }catch(e){
+    m.textContent=e&&e.name==='AbortError'?'':'Изпращането не успя. Запазете PDF файла и го изпратете ръчно.';
+  }finally{btn.disabled=false}
+}
+$('pdf').onclick=savePdf;
+$('share').onclick=sharePdf;
+const toB64=blob=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(blob)});
+function postForm(url,data){
+  return new Promise(ok=>{
+    const name='tf'+Date.now(),ifr=document.createElement('iframe'),f=document.createElement('form'),inp=document.createElement('input');
+    ifr.name=name;ifr.style.display='none';
+    f.method='POST';f.action=url;f.target=name;f.style.display='none';
+    inp.type='hidden';inp.name='data';inp.value=data;f.appendChild(inp);
+    document.body.append(ifr,f);
+    let done=false;const fin=()=>{if(done)return;done=true;ok();setTimeout(()=>{ifr.remove();f.remove()},2000)};
+    ifr.onload=fin;setTimeout(fin,25000);
+    f.submit();
+  });
+}
+async function sendTeacher(){
+  const m=$('pmsg'),btn=$('teach');btn.disabled=true;m.textContent='Изпращане на учителя…';
+  let stage='PDF';
+  try{
+    const pdf=await toB64(await makePdf());
+    stage='връзка';
+    // Праща се като обикновена HTML форма в скрит iframe: формите не се спират от CORS.
+    await postForm(TEACHER_URL,JSON.stringify({filename:pdfName(),pdf,
+        subject:`Двубой с вектори: ${nm(0)} ${G.sc[0]} т. – ${nm(1)} ${G.sc[1]} т.`,
+        text:`${nm(0)}: ${G.sc[0]} т.\n${nm(1)}: ${G.sc[1]} т.\n${G.sc[0]===G.sc[1]?'Равен резултат':'Победител: '+nm(G.sc[0]>G.sc[1]?0:1)}\n\nПодробните отговори са в прикачения PDF.`}));
+    m.textContent='Резултатите са изпратени на учителя ✓';
+    btn.textContent='Изпратено ✓';
+  }catch(e){
+    m.textContent=`Изпращането не успя. Опитайте пак или запазете PDF файла. (${stage}: ${e&&e.message||e})`;
+    btn.disabled=false;
+  }
+}
+$('teach').onclick=sendTeacher;
+$('go').onclick=start;
+$('next').onclick=nextQ;
+$('again').onclick=()=>{$('teach').textContent='Изпрати на учителя';show('setup')};
+</script>
+<script src="../totop.js?v=20261126m" defer></script>
+</body>
+</html>
