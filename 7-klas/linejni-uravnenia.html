@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Линейни уравнения с едно неизвестно – урок за 7 клас</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>∑</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#2f5f9e; --blue-dark:#24497a; --line:#d6dde6; --bg:#f3f5f8; --card:#ffffff;
+    --soft:#eef2f7; --green:#3f8a55; --green-bg:#e8f4ec; --red:#b8433a; --red-bg:#fbeaea; --text:#2b2f36;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:"Merriweather",Georgia,"Times New Roman",serif;line-height:1.65;font-size:17px}
+  .wrap{padding:24px 18px 60px}
+  h1{font-size:2.1em;color:var(--blue);text-align:center;margin:.2em 0 .6em;line-height:1.25}
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 26px;margin-bottom:24px;scroll-margin-top:70px}
+  h2{font-size:1.45em;margin:0 0 16px;padding-bottom:8px;border-bottom:2px solid var(--blue-dark)}
+  h3{color:var(--blue);font-size:1.15em;margin:22px 0 8px}
+  .note{background:var(--soft);border-left:5px solid var(--blue-dark);border-radius:6px;padding:12px 16px;margin:12px 0}
+  .note.green{border-left-color:var(--green);background:var(--green-bg)}
+  .note.red{border-left-color:var(--red);background:var(--red-bg)}
+  table{width:100%;border-collapse:collapse;margin:12px 0}
+  th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:middle}
+  th{background:#e9eef5}
+  /* математика */
+  .sys{display:inline-flex;flex-direction:column;border-left:2px solid #333;padding:2px 0 2px 8px;margin:4px 6px;vertical-align:middle;white-space:nowrap;line-height:1.9}
+  .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.9em;line-height:1.25;margin:0 2px}
+  .fr>span:first-child{border-bottom:1px solid currentColor;padding:0 3px}
+  .fr>span:last-child{padding:0 3px}
+  .eq{display:inline-block;margin:0 6px;font-weight:700;color:var(--blue-dark)}
+  .math-line{margin:8px 0;overflow-x:auto;padding:2px 0}
+  .ans{font-weight:700;color:var(--green)}
+  .step{margin:6px 0}
+  .task{border-top:1px solid var(--line);padding:14px 0}
+  .task:first-of-type{border-top:none}
+  .task-title{font-weight:700}
+  /* бутони */
+  .btn{font-family:"Merriweather",Georgia,serif;font-size:.95em;background:#fff;color:var(--blue);border:1.5px solid #9aa7b8;border-radius:10px;padding:8px 18px;cursor:pointer;margin:6px 8px 6px 0}
+  .btn:hover{background:#eef3fa}
+  .hidden{display:none}
+  .reveal{margin-top:8px;border-left:5px solid var(--green);background:var(--soft);border-radius:6px;padding:10px 16px}
+  /* тест */
+  .q{padding:14px 0;border-bottom:1px solid var(--line)}
+  .q:last-of-type{border-bottom:none}
+  .opts{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+  .opt{font-family:"Merriweather",Georgia,serif;font-size:1em;background:#fff;border:1.5px solid #9aa7b8;border-radius:10px;padding:8px 18px;cursor:pointer;color:var(--text)}
+  .opt:hover{background:#f2f5f9}
+  .opt.ok{background:var(--green-bg);border-color:var(--green);color:var(--green);font-weight:700}
+  .opt.bad{background:var(--red-bg);border-color:var(--red);color:var(--red)}
+  .opt:disabled{cursor:default}
+  .fb{margin-top:8px;font-size:.95em}
+  .score{font-family:"Roboto",Arial,sans-serif;font-weight:500;background:#e9eef5;border-radius:10px;padding:10px 14px;margin-top:14px;display:inline-block}
+  @media (max-width:640px){
+    body{font-size:15.5px} section{padding:16px 14px} h1{font-size:1.6em}
+    th,td{padding:6px 7px}
+  }
+</style>
+<link rel="stylesheet" href="../footer.css?v=20261126m">
+<link rel="stylesheet" href="../urok.css?v=20261129">
+</head>
+<body>
+<div class="bg" id="bg" aria-hidden="true" data-sym='["ax + b = 0","x = −b/a","a ≠ 0","0x = 0","0x = 5","2x − 6 = 0","x₁ = 3","13x = 65","−2x = −16","x = 8","3x − 7 = 8","x/3 = 3","4x = 12","7x + 4 = 3x − 8","x + (x + 1) + (x + 2) = 48","5x = 45","x ∈ ℚ","2(x − 3) = 5x + 9"]'></div>
+<div class="wrap urok">
+<nav class="snav" aria-label="Главно меню">
+  <a href="../index.html">Начало</a>
+  <a href="index.html">7. клас</a>
+</nav>
+
+  <h1 style="text-align: center;">Линейни уравнения с едно неизвестно</h1>
+
+  <nav class="tnav" aria-label="Съдържание на урока">
+    <a href="#teoria">Теория</a>
+    <a href="#resheni">Решени задачи</a>
+    <a href="#test">Тест</a>
+    <a href="#vqrno">Вярно или грешно</a>
+    <a href="#uprajnenie">Упражнение</a>
+  </nav>
+
+  <!-- ===================== 1. ТЕОРИЯ ===================== -->
+  <section id="teoria">
+    <h2>1. Накратко от теорията</h2>
+
+    <div class="note">
+      Уравнение от вида <b>ax + b = 0</b>, където x е променлива, а a и b са константи, се нарича <b>линейно уравнение с едно неизвестно</b>.<br>
+      • a – <b>коефициент пред неизвестното</b> (старши коефициент);<br>
+      • b – <b>свободен член</b>.<br>
+      Пример: в 13x − 65 = 0 имаме a = 13, b = −65.
+    </div>
+
+    <div class="note">
+      <b>Корен (решение)</b> на линейно уравнение наричаме числото, с което, като се замести неизвестното, се получава вярно числово равенство.<br>
+      Пример: 5 е корен на 12x + x = 65, защото 12 · 5 + 5 = 65 е вярно.
+    </div>
+
+    <div class="note green">
+      <b>Да се реши едно уравнение</b> означава да се намерят всичките му корени или да се установи, че уравнението няма корени.
+    </div>
+
+    <h3>Решаване на уравнения от вида ax + b = 0, a ≠ 0</h3>
+    <table>
+      <tr><th style="width:50%">Действие</th><th>Пример: −2x + 16 = 0</th></tr>
+      <tr><td><b>1.</b> <b>Прехвърляме</b> свободния член в другата страна на уравнението <b>с противоположен знак</b>.</td><td>−2x = −16</td></tr>
+      <tr><td><b>2.</b> <b>Делим</b> двете страни на уравнението на <b>старшия коефициент</b>.</td><td>x = <span class="fr"><span>−16</span><span>−2</span></span></td></tr>
+      <tr><td><b>3.</b> Записваме корена.</td><td><span class="ans">x₁ = 8</span></td></tr>
+    </table>
+    <div class="note">
+      Общо: ax + b = 0 → ax = −b → <b>x₁ = −<span class="fr"><span>b</span><span>a</span></span></b>
+    </div>
+
+    <h3>Решаване на уравнения от вида ax + b = 0, a = 0</h3>
+    <div class="note">
+      Когато a = 0, уравнението става <b>0 · x = −b</b>. Не можем да делим на 0, затова разсъждаваме:<br>
+      • <b>0x = −16</b> – няма число, което умножено по 0 да дава −16 → <b>няма решение</b>;<br>
+      • <b>0x = 0</b> – всяко число, умножено по 0, дава 0 → <b>всяко число е решение</b>.
+    </div>
+
+    <div class="note green">
+      <b>Запомнете!</b> Линейното уравнение ax + b = 0:
+      <table>
+        <tr><th>Условие</th><th>Брой корени</th><th>Пример</th></tr>
+        <tr><td>a ≠ 0</td><td>единствен корен x₁ = −<span class="fr"><span>b</span><span>a</span></span></td><td>2x − 6 = 0 → x₁ = 3</td></tr>
+        <tr><td>a = 0 и b ≠ 0</td><td>няма корени</td><td>0x = 5</td></tr>
+        <tr><td>a = 0 и b = 0</td><td>безброй много корени (всяко число)</td><td>0x = 0</td></tr>
+      </table>
+    </div>
+
+    <div class="note red">
+      <b>Внимание!</b> Уравнения като <span class="fr"><span>13</span><span>x</span></span> + 4 = 0 (неизвестното е в знаменателя) или x³ + 6,7 = 0 (неизвестното е на степен) <b>не са линейни</b>.
+      А <span class="fr"><span>x</span><span>22</span></span> = 0 е линейно – това е <span class="fr"><span>1</span><span>22</span></span>·x = 0.
+    </div>
+  </section>
+
+  <!-- ===================== 2. РЕШЕНИ ЗАДАЧИ ===================== -->
+  <section id="resheni">
+    <h2>2. Решени задачи</h2>
+
+    <div class="task">
+      <div class="task-title">Задача 1. Алекс купил бинокъл за коледен подарък на брат си. За бинокъла и опаковката на подаръка платил общо 65 лева. Цената на подаръка е 12 пъти по-висока от цената на опаковката. Колко лева струва бинокълът?</div>
+      <div class="step">Нека опаковката струва x лева (x &gt; 0). Тогава бинокълът струва 12x лева.</div>
+      <div class="math-line">12x + x = 65 &nbsp;→&nbsp; 13x = 65 &nbsp;→&nbsp; x = 5</div>
+      <div class="step">Опаковката струва 5 лева, а бинокълът: 12 · 5 = 60 лева.</div>
+      <div class="step">Отговор: бинокълът струва <span class="ans">60 лева</span>.</div>
+    </div>
+
+    <div class="task">
+      <div class="task-title">Задача 2. Кои от уравненията са линейни?<br>
+        (1) <span class="fr"><span>x</span><span>22</span></span> = 0 &nbsp; (2) <span class="fr"><span>13</span><span>x</span></span> + 4 = 0 &nbsp; (3) 4x − 4 = 0 &nbsp; (4) x³ + 6,7 = 0 &nbsp; (5) 0 = 9 + 4x</div>
+      <div class="step">(1) – линейно: <span class="fr"><span>1</span><span>22</span></span>x = 0.</div>
+      <div class="step">(2) – не е линейно: x е в знаменателя.</div>
+      <div class="step">(3) – линейно: a = 4, b = −4.</div>
+      <div class="step">(4) – не е линейно: x е на трета степен.</div>
+      <div class="step">(5) – линейно: 4x + 9 = 0.</div>
+      <div class="step">Отговор: <span class="ans">(1), (3) и (5)</span>.</div>
+    </div>
+
+    <div class="task">
+      <div class="task-title">Задача 3. На кое уравнение е корен числото 3?<br>
+        А) −4x = 12 &nbsp; Б) −<span class="fr"><span>2</span><span>3</span></span>x − 5 = −11 &nbsp; В) x : 5 − 5 = 3 &nbsp; Г) 3(2x + 4) = 30</div>
+      <div class="step">Заместваме x = 3 във всяко уравнение:</div>
+      <div class="step">А) −4 · 3 = −12 ≠ 12 ✗</div>
+      <div class="step">Б) −<span class="fr"><span>2</span><span>3</span></span> · 3 − 5 = −2 − 5 = −7 ≠ −11 ✗</div>
+      <div class="step">В) 3 : 5 − 5 = 0,6 − 5 = −4,4 ≠ 3 ✗</div>
+      <div class="step">Г) 3(2 · 3 + 4) = 3 · 10 = 30 ✓</div>
+      <div class="step">Отговор: <span class="ans">Г)</span></div>
+    </div>
+
+    <div class="task">
+      <div class="task-title">Задача 4. Решете уравненията: а) −6x + 18 = 0 &nbsp; б) 0,4x − 2 = 0 &nbsp; в) −<span class="fr"><span>1</span><span>5</span></span>x + 70 = 0 &nbsp; г) 0,01x − 7,3 = 0</div>
+      <div class="step">а) −6x = −18 → x = <span class="fr"><span>−18</span><span>−6</span></span> → <span class="ans">x₁ = 3</span></div>
+      <div class="step">б) 0,4x = 2 → x = 2 : 0,4 → <span class="ans">x₁ = 5</span></div>
+      <div class="step">в) −<span class="fr"><span>1</span><span>5</span></span>x = −70 → x = −70 : (−<span class="fr"><span>1</span><span>5</span></span>) = −70 · (−5) → <span class="ans">x₁ = 350</span></div>
+      <div class="step">г) 0,01x = 7,3 → x = 7,3 : 0,01 → <span class="ans">x₁ = 730</span></div>
+    </div>
+
+    <div class="task">
+      <div class="task-title">Задача 5. Решете уравненията: а) 0x = −16 &nbsp; б) 0x = 0</div>
+      <div class="step">Старшият коефициент е 0, а на 0 не се дели. Затова разсъждаваме:</div>
+      <div class="step">а) Търсим число, което умножено по 0 дава −16. Няма такова число → уравнението <span class="ans">няма решение</span>.</div>
+      <div class="step">б) Всяко число, умножено по 0, е 0 → <span class="ans">всяко число е решение</span> (безброй много корени).</div>
+    </div>
+
+    <div class="task">
+      <div class="task-title">Задача 6. Колко корена има всяко от уравненията?<br>
+        (1) 0 = 13 − 5x &nbsp; (2) 29x − 5 = −(5 − 29x) &nbsp; (3) 23x = −23x &nbsp; (4) 5x − 1 = 5(x + 0,2)</div>
+      <div class="step">(1) 5x = 13 → x = <span class="fr"><span>13</span><span>5</span></span> = 2,6 → <b>единствен корен</b>.</div>
+      <div class="step">(2) 29x − 5 = −5 + 29x → 29x − 29x = −5 + 5 → 0x = 0 → <b>безброй много корени</b>.</div>
+      <div class="step">(3) 23x + 23x = 0 → 46x = 0 → x = 0 → <b>единствен корен</b>.</div>
+      <div class="step">(4) 5x − 1 = 5x + 1 → 0x = 2 → <b>няма корени</b>.</div>
+      <div class="step">Отговор: единствен корен – <span class="ans">(1) и (3)</span>; безброй много – <span class="ans">(2)</span>; нямат корени – <span class="ans">(4)</span>.</div>
+    </div>
+  </section>
+
+  <!-- ===================== 3. ТЕСТ ===================== -->
+  <section id="test">
+    <h2>3. Кратък тест</h2>
+    <p style="margin-top:0">Избери отговор – веднага ще видиш дали е верен.</p>
+
+    <div class="q" data-quiz>
+      <div>1. Старшият коефициент в уравнението 3 − 7x = 0 е:</div>
+      <div class="opts"><button class="opt">3</button><button class="opt">7</button><button class="opt" data-ok>−7</button><button class="opt">0</button></div>
+      <div class="fb hidden">Коефициентът пред x е −7 (със знака пред него).</div>
+    </div>
+    <div class="q" data-quiz>
+      <div>2. Свободният член в уравнението 5x − 9 = 0 е:</div>
+      <div class="opts"><button class="opt">5</button><button class="opt">9</button><button class="opt" data-ok>−9</button><button class="opt">x</button></div>
+      <div class="fb hidden">Свободният член е числото без x, заедно със знака си: −9.</div>
+    </div>
+    <div class="q" data-quiz>
+      <div>3. Коренът на уравнението 4x − 12 = 0 е:</div>
+      <div class="opts"><button class="opt">−3</button><button class="opt" data-ok>3</button><button class="opt">8</button><button class="opt">48</button></div>
+      <div class="fb hidden">4x = 12 → x = 3.</div>
+    </div>
+    <div class="q" data-quiz>
+      <div>4. Уравнението 0x = 5:</div>
+      <div class="opts"><button class="opt">има корен 5</button><button class="opt">има корен 0</button><button class="opt" data-ok>няма корени</button><button class="opt">има безброй много корени</button></div>
+      <div class="fb hidden">Всяко число по 0 дава 0, никога 5.</div>
+    </div>
+    <div class="q" data-quiz>
+      <div>5. Уравнението 0x = 0:</div>
+      <div class="opts"><button class="opt">няма корени</button><button class="opt">има корен 0</button><button class="opt" data-ok>всяко число е корен</button></div>
+      <div class="fb hidden">Всяко число, умножено по 0, е 0.</div>
+    </div>
+    <div class="q" data-quiz>
+      <div>6. Кое от уравненията е линейно?</div>
+      <div class="opts"><button class="opt" data-ok>2x + 1 = 7</button><button class="opt">x² = 4</button><button class="opt"><span class="fr"><span>3</span><span>x</span></span> = 1</button><button class="opt">x³ − 1 = 0</button></div>
+      <div class="fb hidden">Само в 2x + 1 = 7 неизвестното е на първа степен и не е в знаменател.</div>
+    </div>
+    <div class="q" data-quiz>
+      <div>7. Коренът на уравнението −<span class="fr"><span>x</span><span>4</span></span> = 2 е:</div>
+      <div class="opts"><button class="opt">8</button><button class="opt" data-ok>−8</button><button class="opt">−<span class="fr"><span>1</span><span>2</span></span></button><button class="opt">−2</button></div>
+      <div class="fb hidden">Умножаваме двете страни с −4: x = −8.</div>
+    </div>
+    <div class="q" data-quiz>
+      <div>8. Числото −2 е корен на уравнението:</div>
+      <div class="opts"><button class="opt" data-ok>3x + 6 = 0</button><button class="opt">3x − 6 = 0</button><button class="opt">2x + 2 = 0</button><button class="opt">−2x = −4</button></div>
+      <div class="fb hidden">3 · (−2) + 6 = 0 ✓.</div>
+    </div>
+
+    <div class="score" id="score">Верни отговори: 0 / 8</div>
+    <div><button class="btn" id="resetQuiz">Започни отначало</button></div>
+  </section>
+
+  <!-- ===================== 4. ВЯРНО ИЛИ ГРЕШНО ===================== -->
+  <section id="vqrno">
+    <h2>4. Вярно или грешно</h2>
+
+    <div class="q" data-tf="1">
+      <div>1. Уравнението ax + b = 0 при a ≠ 0 има точно един корен.</div>
+      <div class="opts"><button class="opt" data-v="1">Вярно</button><button class="opt" data-v="0">Грешно</button></div>
+      <div class="fb hidden">Вярно – коренът е x₁ = −b/a.</div>
+    </div>
+    <div class="q" data-tf="0">
+      <div>2. Уравнението 0x = 7 има корен 0.</div>
+      <div class="opts"><button class="opt" data-v="1">Вярно</button><button class="opt" data-v="0">Грешно</button></div>
+      <div class="fb hidden">Грешно – 0 · 0 = 0 ≠ 7. Уравнението няма корени.</div>
+    </div>
+    <div class="q" data-tf="1">
+      <div>3. Числото 2 е корен на уравнението 3x − 1 = 5.</div>
+      <div class="opts"><button class="opt" data-v="1">Вярно</button><button class="opt" data-v="0">Грешно</button></div>
+      <div class="fb hidden">Вярно – 3 · 2 − 1 = 5.</div>
+    </div>
+    <div class="q" data-tf="0">
+      <div>4. Уравнението <span class="fr"><span>5</span><span>x</span></span> + 1 = 0 е линейно.</div>
+      <div class="opts"><button class="opt" data-v="1">Вярно</button><button class="opt" data-v="0">Грешно</button></div>
+      <div class="fb hidden">Грешно – неизвестното е в знаменателя.</div>
+    </div>
+    <div class="q" data-tf="0">
+      <div>5. Да се реши уравнение означава да се намери поне един негов корен.</div>
+      <div class="opts"><button class="opt" data-v="1">Вярно</button><button class="opt" data-v="0">Грешно</button></div>
+      <div class="fb hidden">Грешно – трябва да се намерят <b>всички</b> корени или да се установи, че няма корени.</div>
+    </div>
+    <div class="q" data-tf="1">
+      <div>6. Когато прехвърляме член от едната страна на уравнението в другата, сменяме знака му.</div>
+      <div class="opts"><button class="opt" data-v="1">Вярно</button><button class="opt" data-v="0">Грешно</button></div>
+      <div class="fb hidden">Вярно – например 2x + 5 = 0 → 2x = −5.</div>
+    </div>
+  </section>
+
+  <!-- ===================== 5. УПРАЖНЕНИЕ ===================== -->
+  <section id="uprajnenie">
+    <h2>5. Задачи за упражнение</h2>
+    <p style="margin-top:0;color:#555">Опитай първо сам, после виж отговора или подробното решение.</p>
+    <button class="btn" id="showAll">Покажи всички решения</button>
+    <button class="btn" id="hideAll">Скрий всичко</button>
+
+    <div class="task ex">
+      <div class="task-title">1. Решете уравненията: а) −5x = 20 &nbsp; б) 4x − 2 = 2 &nbsp; в) x · (−11) − 12 = −13 &nbsp; г) 10x + x = 0</div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> а) −4; б) 1; в) <span class="fr"><span>1</span><span>11</span></span>; г) 0</div>
+      <div class="reveal hidden" data-k="s">а) x = 20 : (−5) → <span class="ans">x₁ = −4</span><br>б) 4x = 2 + 2 → 4x = 4 → <span class="ans">x₁ = 1</span><br>в) −11x = −13 + 12 → −11x = −1 → <span class="ans">x₁ = <span class="fr"><span>1</span><span>11</span></span></span><br>г) 11x = 0 → <span class="ans">x₁ = 0</span></div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">2. (Устно) Решете уравненията: а) 0x = 2 &nbsp; б) 0x = −5 &nbsp; в) 0x = 0 &nbsp; г) 2x = 0 &nbsp; д) 0x = −13 &nbsp; е) −13x = 0</div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> а), б), д) – няма корени; в) всяко число; г) 0; е) 0</div>
+      <div class="reveal hidden" data-k="s">а) 0x = 2 – няма число, което по 0 да дава 2 → <span class="ans">няма корени</span><br>б) 0x = −5 → <span class="ans">няма корени</span><br>в) 0x = 0 → <span class="ans">всяко число е корен</span><br>г) 2x = 0 → x = 0 : 2 → <span class="ans">x₁ = 0</span><br>д) 0x = −13 → <span class="ans">няма корени</span><br>е) −13x = 0 → x = 0 : (−13) → <span class="ans">x₁ = 0</span><br><i>Внимание: в г) и е) коефициентът не е 0, затова има корен – числото 0.</i></div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">3. Колко корена има уравнението? а) 2x − 3 = 0 &nbsp; б) −42x = 0 &nbsp; в) 0x = <span class="fr"><span>1</span><span>5</span></span> &nbsp; г) 0x = 0</div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> а) един; б) един; в) няма; г) безброй много</div>
+      <div class="reveal hidden" data-k="s">а) a = 2 ≠ 0 → <span class="ans">един корен</span>: x₁ = 1,5<br>б) a = −42 ≠ 0 → <span class="ans">един корен</span>: x₁ = 0<br>в) a = 0, b ≠ 0 → <span class="ans">няма корени</span><br>г) a = 0, b = 0 → <span class="ans">безброй много корени</span></div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">4. Кои от уравненията НЕ са линейни?<br>(1) <span class="fr"><span>x</span><span>−7</span></span> = 7 &nbsp; (2) <span class="fr"><span>24</span><span>x</span></span> − 4 = 6 &nbsp; (3) 5x − 2 = 8 &nbsp; (4) x³ − 7,3 = 0 &nbsp; (5) 27 = 11 − 9x<br>А) само (2) &nbsp; Б) само (4) &nbsp; В) (2) и (4) &nbsp; Г) (1), (3) и (5)</div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> В) (2) и (4)</div>
+      <div class="reveal hidden" data-k="s">(1) <span class="fr"><span>x</span><span>−7</span></span> = 7 е линейно – това е −<span class="fr"><span>1</span><span>7</span></span>x = 7.<br>(2) не е линейно – x е в знаменателя.<br>(3) линейно.<br>(4) не е линейно – x е на трета степен.<br>(5) линейно – 9x + 16 = 0.<br>Отговор: <span class="ans">В) (2) и (4)</span></div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">5. На кое уравнение е корен числото −5?<br>А) −5x = −25 &nbsp; Б) −<span class="fr"><span>4</span><span>5</span></span>x − 5 = −9 &nbsp; В) 0,5x − 5 = −2,5 &nbsp; Г) 5(2,4x + 4) = −40</div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> Г)</div>
+      <div class="reveal hidden" data-k="s">Заместваме x = −5:<br>А) −5 · (−5) = 25 ≠ −25 ✗<br>Б) −<span class="fr"><span>4</span><span>5</span></span> · (−5) − 5 = 4 − 5 = −1 ≠ −9 ✗<br>В) 0,5 · (−5) − 5 = −2,5 − 5 = −7,5 ≠ −2,5 ✗<br>Г) 5(2,4 · (−5) + 4) = 5(−12 + 4) = 5 · (−8) = −40 ✓<br>Отговор: <span class="ans">Г)</span></div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">6. Кое от числата е корен на уравнението 3x − 12 = −18?<br>А) 2<sup>−1</sup> &nbsp; Б) 6 + |−8| &nbsp; В) −4 + 6 · <span class="fr"><span>1</span><span>2</span></span> &nbsp; Г) <span class="fr"><span>2<sup>8</sup> − 2<sup>9</sup></span><span>2<sup>−1</sup> · 2<sup>8</sup></span></span></div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> Г)</div>
+      <div class="reveal hidden" data-k="s">Решаваме уравнението: 3x = −18 + 12 → 3x = −6 → x = −2.<br>Пресмятаме числата:<br>А) 2<sup>−1</sup> = <span class="fr"><span>1</span><span>2</span></span><br>Б) 6 + 8 = 14<br>В) −4 + 3 = −1<br>Г) <span class="fr"><span>2<sup>8</sup>(1 − 2)</span><span>2<sup>7</sup></span></span> = <span class="fr"><span>−2<sup>8</sup></span><span>2<sup>7</sup></span></span> = −2 ✓<br>Отговор: <span class="ans">Г)</span></div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">7. Проверете кое от числата 4, 1, −5 и 0 е корен на уравнението 5x − 2 = −2.</div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> 0</div>
+      <div class="reveal hidden" data-k="s">Заместваме:<br>x = 4: 5 · 4 − 2 = 18 ≠ −2 ✗<br>x = 1: 5 · 1 − 2 = 3 ≠ −2 ✗<br>x = −5: 5 · (−5) − 2 = −27 ≠ −2 ✗<br>x = 0: 5 · 0 − 2 = −2 ✓<br>Или директно: 5x = 0 → x = 0. Коренът е <span class="ans">0</span>.</div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">8. Посочете вярно ли е, че:<br>а) числото −7 е корен на уравнението 7x = 0;<br>б) всяко рационално число е корен на уравнението 0x = 13;<br>в) няма стойност на x, която да е решение на уравнението 2024x = 2024.</div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> а) Не; б) Не; в) Не</div>
+      <div class="reveal hidden" data-k="s">а) 7 · (−7) = −49 ≠ 0. Коренът на 7x = 0 е 0 → <span class="ans">Не</span><br>б) 0x = 13 няма корени (a = 0, b ≠ 0) → <span class="ans">Не</span><br>в) 2024x = 2024 → x = 1 – има решение → <span class="ans">Не</span></div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">9. Решете уравнението 3x − 7 = 8.</div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> x = 5</div>
+      <div class="reveal hidden" data-k="s">3x = 8 + 7 → 3x = 15 → x = 15 : 3 → <span class="ans">x₁ = 5</span><br>Проверка: 3 · 5 − 7 = 8 ✓</div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">10. Решете уравнението 5 − 2x = 11.</div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> x = −3</div>
+      <div class="reveal hidden" data-k="s">−2x = 11 − 5 → −2x = 6 → x = 6 : (−2) → <span class="ans">x₁ = −3</span><br>Проверка: 5 − 2 · (−3) = 5 + 6 = 11 ✓</div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">11. Решете уравнението 7x + 4 = 3x − 8.</div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> x = −3</div>
+      <div class="reveal hidden" data-k="s">Прехвърляме членовете с x вляво, а числата вдясно (със смяна на знака):<br>7x − 3x = −8 − 4 → 4x = −12 → <span class="ans">x₁ = −3</span><br>Проверка: 7 · (−3) + 4 = −17 и 3 · (−3) − 8 = −17 ✓</div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">12. Решете уравнението 2(x − 3) = 5x + 9.</div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> x = −5</div>
+      <div class="reveal hidden" data-k="s">Разкриваме скобите: 2x − 6 = 5x + 9<br>2x − 5x = 9 + 6 → −3x = 15 → <span class="ans">x₁ = −5</span><br>Проверка: 2(−5 − 3) = −16 и 5 · (−5) + 9 = −16 ✓</div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">13. Решете уравнението <span class="fr"><span>x</span><span>3</span></span> − 2 = 1.</div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> x = 9</div>
+      <div class="reveal hidden" data-k="s"><span class="fr"><span>x</span><span>3</span></span> = 1 + 2 → <span class="fr"><span>x</span><span>3</span></span> = 3 → x = 3 · 3 → <span class="ans">x₁ = 9</span><br>Проверка: 9 : 3 − 2 = 1 ✓</div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">14. Решете уравнението 0,3x + 1,2 = 0.</div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> x = −4</div>
+      <div class="reveal hidden" data-k="s">0,3x = −1,2 → x = −1,2 : 0,3 → <span class="ans">x₁ = −4</span><br>Проверка: 0,3 · (−4) + 1,2 = −1,2 + 1,2 = 0 ✓</div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">15. Решете уравнението <span class="fr"><span>x + 1</span><span>2</span></span> = <span class="fr"><span>x − 1</span><span>3</span></span>.</div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> x = −5</div>
+      <div class="reveal hidden" data-k="s">Умножаваме двете страни с 6 (НОК на 2 и 3):<br>3(x + 1) = 2(x − 1) → 3x + 3 = 2x − 2<br>3x − 2x = −2 − 3 → <span class="ans">x₁ = −5</span><br>Проверка: <span class="fr"><span>−5 + 1</span><span>2</span></span> = −2 и <span class="fr"><span>−5 − 1</span><span>3</span></span> = −2 ✓</div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">16. Решете уравнението 3(x + 2) − 3x = 6.</div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> безброй много корени</div>
+      <div class="reveal hidden" data-k="s">3x + 6 − 3x = 6 → 0x + 6 = 6 → 0x = 0<br>Всяко число е корен → <span class="ans">безброй много корени</span>.</div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">17. Решете уравнението 4(x − 1) = 4x + 5.</div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> няма корени</div>
+      <div class="reveal hidden" data-k="s">4x − 4 = 4x + 5 → 4x − 4x = 5 + 4 → 0x = 9<br>Няма число, което по 0 да дава 9 → уравнението <span class="ans">няма корени</span>.</div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">18. Сборът на три последователни естествени числа е 48. Намерете числата.</div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> 15, 16 и 17</div>
+      <div class="reveal hidden" data-k="s">Нека най-малкото число е x. Следващите са x + 1 и x + 2.<br>x + (x + 1) + (x + 2) = 48 → 3x + 3 = 48 → 3x = 45 → x = 15.<br>Числата са <span class="ans">15, 16 и 17</span>. Проверка: 15 + 16 + 17 = 48 ✓</div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">19. Майка е 3 пъти по-възрастна от сина си. Заедно са на 52 години. На колко години е всеки от тях?</div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> синът – 13 г., майката – 39 г.</div>
+      <div class="reveal hidden" data-k="s">Нека синът е на x години. Тогава майката е на 3x години.<br>x + 3x = 52 → 4x = 52 → x = 13.<br>Синът е на <span class="ans">13 години</span>, а майката – на 3 · 13 = <span class="ans">39 години</span>.</div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">20. Химикалка струва с 1,20 € по-малко от тетрадка. Заедно струват 4,40 €. Колко струва всяка от тях?</div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> тетрадка – 2,80 €, химикалка – 1,60 €</div>
+      <div class="reveal hidden" data-k="s">Нека тетрадката струва x €. Тогава химикалката струва (x − 1,20) €.<br>x + (x − 1,20) = 4,40 → 2x = 4,40 + 1,20 → 2x = 5,60 → x = 2,80.<br>Тетрадката струва <span class="ans">2,80 €</span>, а химикалката – 2,80 − 1,20 = <span class="ans">1,60 €</span>.</div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">21. Решете уравнението 6x + 5 = 2x − 11.</div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> x = −4</div>
+      <div class="reveal hidden" data-k="s">6x − 2x = −11 − 5 → 4x = −16 → <span class="ans">x₁ = −4</span><br>Проверка: 6 · (−4) + 5 = −19 и 2 · (−4) − 11 = −19 ✓</div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">22. Решете уравнението 9 − 4x = 3x − 12.</div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> x = 3</div>
+      <div class="reveal hidden" data-k="s">−4x − 3x = −12 − 9 → −7x = −21 → <span class="ans">x₁ = 3</span><br>Проверка: 9 − 12 = −3 и 9 − 12 = −3 ✓</div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">23. Решете уравнението 3(2x − 1) − 2(x + 4) = 1.</div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> x = 3</div>
+      <div class="reveal hidden" data-k="s">Разкриваме скобите (внимаваме със знака пред втората скоба):<br>6x − 3 − 2x − 8 = 1 → 4x − 11 = 1 → 4x = 12 → <span class="ans">x₁ = 3</span><br>Проверка: 3 · 5 − 2 · 7 = 15 − 14 = 1 ✓</div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">24. Решете уравнението 5(x − 2) = 3(x + 4).</div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> x = 11</div>
+      <div class="reveal hidden" data-k="s">5x − 10 = 3x + 12 → 5x − 3x = 12 + 10 → 2x = 22 → <span class="ans">x₁ = 11</span><br>Проверка: 5 · 9 = 45 и 3 · 15 = 45 ✓</div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">25. Решете уравнението <span class="fr"><span>2x</span><span>5</span></span> = 4.</div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> x = 10</div>
+      <div class="reveal hidden" data-k="s">Умножаваме двете страни с 5: 2x = 20 → <span class="ans">x₁ = 10</span><br>Проверка: <span class="fr"><span>2 · 10</span><span>5</span></span> = <span class="fr"><span>20</span><span>5</span></span> = 4 ✓</div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">26. Решете уравнението <span class="fr"><span>x</span><span>2</span></span> + <span class="fr"><span>x</span><span>3</span></span> = 10.</div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> x = 12</div>
+      <div class="reveal hidden" data-k="s">Умножаваме двете страни с 6 (НОК на 2 и 3):<br>3x + 2x = 60 → 5x = 60 → <span class="ans">x₁ = 12</span><br>Проверка: 6 + 4 = 10 ✓</div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">27. Решете уравнението <span class="fr"><span>2x − 1</span><span>3</span></span> − <span class="fr"><span>x + 2</span><span>4</span></span> = 1.</div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> x = 4,4</div>
+      <div class="reveal hidden" data-k="s">Умножаваме двете страни с 12 (НОК на 3 и 4):<br>4(2x − 1) − 3(x + 2) = 12 → 8x − 4 − 3x − 6 = 12<br>5x − 10 = 12 → 5x = 22 → <span class="ans">x₁ = 4,4</span><br>Проверка: <span class="fr"><span>8,8 − 1</span><span>3</span></span> − <span class="fr"><span>4,4 + 2</span><span>4</span></span> = 2,6 − 1,6 = 1 ✓</div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">28. Решете уравнението 1,5x − 0,5 = 0,5x + 2,5.</div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> x = 3</div>
+      <div class="reveal hidden" data-k="s">1,5x − 0,5x = 2,5 + 0,5 → 1 · x = 3 → <span class="ans">x₁ = 3</span><br>Проверка: 4,5 − 0,5 = 4 и 1,5 + 2,5 = 4 ✓</div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">29. Решете уравнението 7x − 2(3x + 1) = x − 2.</div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> безброй много корени</div>
+      <div class="reveal hidden" data-k="s">7x − 6x − 2 = x − 2 → x − 2 = x − 2 → x − x = −2 + 2 → 0x = 0<br>Всяко число е корен → <span class="ans">безброй много корени</span>.</div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">30. Решете уравнението 2(3 − x) + 2x = 4.</div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> няма корени</div>
+      <div class="reveal hidden" data-k="s">6 − 2x + 2x = 4 → 0x + 6 = 4 → 0x = −2<br>Няма число, което по 0 да дава −2 → уравнението <span class="ans">няма корени</span>.</div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">31. При какво m коренът на уравнението 2x + m = 10 е числото 3?</div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> m = 4</div>
+      <div class="reveal hidden" data-k="s">Щом 3 е корен, заместваме x = 3 и получаваме вярно равенство:<br>2 · 3 + m = 10 → 6 + m = 10 → <span class="ans">m = 4</span></div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">32. Ако едно число увеличим 5 пъти и от резултата извадим 7, получаваме 38. Кое е числото?</div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> 9</div>
+      <div class="reveal hidden" data-k="s">Нека числото е x. Тогава 5x − 7 = 38 → 5x = 45 → x = 9.<br>Числото е <span class="ans">9</span>. Проверка: 5 · 9 − 7 = 38 ✓</div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">33. Периметърът на правоъгълник е 30 cm, а дължината му е с 3 cm по-голяма от ширината. Намерете страните.</div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> 6 cm и 9 cm</div>
+      <div class="reveal hidden" data-k="s">Нека ширината е x cm. Тогава дължината е (x + 3) cm.<br>2(x + x + 3) = 30 → 2x + 3 = 15 → 2x = 12 → x = 6.<br>Страните са <span class="ans">6 cm и 9 cm</span>. Проверка: 2(6 + 9) = 30 ✓</div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">34. В един клас има 28 ученици. Момичетата са с 4 повече от момчетата. Колко са момчетата и колко момичетата?</div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> 12 момчета и 16 момичета</div>
+      <div class="reveal hidden" data-k="s">Нека момчетата са x. Тогава момичетата са x + 4.<br>x + (x + 4) = 28 → 2x = 24 → x = 12.<br>Момчетата са <span class="ans">12</span>, а момичетата – <span class="ans">16</span>.</div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">35. Иван прочел книга от 180 страници за 3 дни. Втория ден прочел с 20 страници повече от първия, а третия – 2 пъти повече, отколкото първия. По колко страници е прочел всеки ден?</div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> 40, 60 и 80 страници</div>
+      <div class="reveal hidden" data-k="s">Нека първия ден е прочел x страници. Втория ден – (x + 20), третия – 2x.<br>x + (x + 20) + 2x = 180 → 4x + 20 = 180 → 4x = 160 → x = 40.<br>Отговор: <span class="ans">40, 60 и 80 страници</span>. Проверка: 40 + 60 + 80 = 180 ✓</div>
+    </div>
+  </section>
+
+</div>
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <div class="sf-logo" aria-hidden="true">∑</div>
+        <div class="sf-brand-text">
+          <div class="sf-name">Мат Зона</div>
+          <div class="sf-tagline">Образователен портал по математика</div>
+        </div>
+      </div>
+      <ul class="sf-links" aria-label="Навигация във футъра">
+        <li><a href="../index.html">Начало</a></li>
+        <li><a href="../7-klas/index.html">7. клас</a></li>
+        <li><a href="../8-klas/index.html">8. клас</a></li>
+        <li><a href="../9-klas/index.html">9. клас</a></li>
+        <li><a href="../11-klas/index.html">11. клас</a></li>
+      </ul>
+    </div>
+    <div class="sf-copy">© 2026 Даниела Петрова · Учебни материали с образователна цел</div>
+  </div>
+</footer>
+
+<script>
+  // ---- Тест ----
+  const quizQs = document.querySelectorAll('[data-quiz]');
+  const scoreEl = document.getElementById('score');
+  let score = 0;
+  function updateScore(){ scoreEl.textContent = 'Верни отговори: ' + score + ' / ' + quizQs.length; }
+  quizQs.forEach(q => {
+    q.querySelectorAll('.opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (q.dataset.done) return;
+        q.dataset.done = '1';
+        const correct = btn.hasAttribute('data-ok');
+        if (correct) score++;
+        q.querySelectorAll('.opt').forEach(b => {
+          b.disabled = true;
+          if (b.hasAttribute('data-ok')) b.classList.add('ok');
+        });
+        if (!correct) btn.classList.add('bad');
+        const fb = q.querySelector('.fb');
+        fb.innerHTML = (correct ? '<b style="color:var(--green)">Вярно!</b> ' : '<b style="color:var(--red)">Грешно.</b> ') + fb.dataset.text;
+        fb.classList.remove('hidden');
+        updateScore();
+      });
+    });
+    const fb = q.querySelector('.fb'); fb.dataset.text = fb.innerHTML;
+  });
+  document.getElementById('resetQuiz').addEventListener('click', () => {
+    score = 0;
+    quizQs.forEach(q => {
+      delete q.dataset.done;
+      q.querySelectorAll('.opt').forEach(b => { b.disabled = false; b.classList.remove('ok','bad'); });
+      const fb = q.querySelector('.fb'); fb.classList.add('hidden'); fb.innerHTML = fb.dataset.text;
+    });
+    updateScore();
+  });
+
+  // ---- Вярно или грешно ----
+  document.querySelectorAll('[data-tf]').forEach(q => {
+    const fb = q.querySelector('.fb'); const text = fb.innerHTML;
+    q.querySelectorAll('.opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const ok = btn.dataset.v === q.dataset.tf;
+        q.querySelectorAll('.opt').forEach(b => b.classList.remove('ok','bad'));
+        btn.classList.add(ok ? 'ok' : 'bad');
+        fb.innerHTML = (ok ? '<b style="color:var(--green)">Правилно!</b> ' : '<b style="color:var(--red)">Не е правилно.</b> ') + text;
+        fb.classList.remove('hidden');
+      });
+    });
+  });
+
+  // ---- Упражнение: покажи/скрий ----
+  const labels = { a:['Покажи отговора','Скрий отговора'], s:['Покажи решението','Скрий решението'] };
+  function setState(task, key, show){
+    const box = task.querySelector('[data-k="'+key+'"]');
+    const btn = task.querySelector('[data-t="'+key+'"]');
+    box.classList.toggle('hidden', !show);
+    btn.textContent = labels[key][show ? 1 : 0];
+  }
+  document.querySelectorAll('.ex').forEach(task => {
+    task.querySelectorAll('[data-t]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.t;
+        const box = task.querySelector('[data-k="'+key+'"]');
+        setState(task, key, box.classList.contains('hidden'));
+      });
+    });
+  });
+  document.getElementById('showAll').addEventListener('click', () => {
+    document.querySelectorAll('.ex').forEach(t => { setState(t,'a',true); setState(t,'s',true); });
+  });
+  document.getElementById('hideAll').addEventListener('click', () => {
+    document.querySelectorAll('.ex').forEach(t => { setState(t,'a',false); setState(t,'s',false); });
+  });
+</script>
+<script src="../urok.js?v=20261129" defer></script>
+<script src="../totop.js?v=20261126m" defer></script>
+</body>
+</html>
