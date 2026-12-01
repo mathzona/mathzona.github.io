@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Еквивалентни уравнения (упражнение) – урок за 7 клас</title>
+<style>
+  :root{
+    --green:#283593; --green-l:#e8eaf6; --green-m:#9fa8da;
+    --ink:#1f2933; --muted:#5f6b76; --card:#ffffff; --bg:#f4f7f4;
+    --red:#c62828; --red-l:#ffebee; --blue:#1565c0; --blue-l:#e3f2fd;
+    --amber:#f9a825; --amber-l:#fff8e1;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:17px}
+  main{padding:20px 16px 60px}
+  section{margin-top:34px;scroll-margin-top:70px}
+  h2{color:var(--green);border-bottom:3px solid var(--green-m);padding-bottom:6px;font-size:25px}
+  h3{margin:0 0 8px;font-size:19px}
+  .card{background:var(--card);border-radius:14px;padding:18px 20px;margin:14px 0;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+  .def{border-left:6px solid var(--green)}
+  .rule{border-left:6px solid var(--blue);background:var(--blue-l)}
+  .warn{border-left:6px solid var(--amber);background:var(--amber-l)}
+  .m{font-family:"Cambria Math","Times New Roman",serif;font-size:1.08em;white-space:nowrap}
+  .eq{font-family:"Cambria Math","Times New Roman",serif;font-size:1.12em;text-align:center;margin:8px 0}
+  table.cases{border-collapse:collapse;width:100%;margin-top:8px}
+  table.cases td,table.cases th{border:1px solid #cfd8dc;padding:8px 10px;text-align:left;vertical-align:top}
+  table.cases th{background:var(--green-l)}
+  .tag{display:inline-block;background:var(--green);color:#fff;border-radius:8px;padding:1px 10px;font-weight:700;margin-right:6px;font-size:.92em}
+  .steps{margin:8px 0 0;padding-left:0;list-style:none}
+  .steps li{padding:5px 0 5px 14px;border-left:3px solid var(--green-m);margin:4px 0}
+  .ans{display:inline-block;background:var(--green-l);border:1px solid var(--green-m);border-radius:8px;padding:2px 10px;font-weight:700;color:var(--green)}
+  .no{background:var(--red-l);border-color:#ef9a9a;color:var(--red)}
+  main button{font:inherit;cursor:pointer;border:none;border-radius:22px;padding:8px 18px;font-weight:600}
+  .toggle{background:var(--green);color:#fff;margin-top:10px}
+  .toggle:hover{background:#1a237e}
+  .solution{display:none;margin-top:12px;background:#f8f9fd;border:1px dashed var(--green-m);border-radius:10px;padding:12px 16px}
+  .solution.open{display:block}
+  .q{padding:14px 0;border-bottom:1px solid #e3e7ef}
+  .q:last-of-type{border-bottom:none}
+  .opts{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+  .opt{font:inherit;background:#fff;border:1.5px solid #9aa7b8;border-radius:10px;padding:8px 18px;cursor:pointer;color:var(--ink);font-weight:400}
+  .opt:hover{background:var(--green-l)}
+  .opt.ok{background:var(--green-l);border-color:var(--green);color:var(--green);font-weight:700}
+  .opt.bad{background:var(--red-l);border-color:var(--red);color:var(--red)}
+  .opt:disabled{cursor:default}
+  .fb{margin-top:8px;font-size:.95em}
+  .hidden{display:none}
+  .score{font-weight:600;background:var(--green-l);border-radius:10px;padding:10px 14px;margin-top:14px;display:inline-block}
+  .btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+  .ghost{background:#fff;color:var(--green);border:2px solid var(--green)}
+  .all{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 10px}
+  @media (max-width:640px){.m{white-space:normal} table.cases td,table.cases th{padding:6px 7px} .card{padding:14px 14px}}
+  @media print{nav,main button{display:none}.solution{display:block}}
+</style>
+<link rel="stylesheet" href="../footer.css?v=20261126m">
+<link rel="stylesheet" href="../urok.css?v=20261129">
+</head>
+<body>
+
+<div class="bg" id="bg" aria-hidden="true" data-sym='["3x − 2 = −8","⇔","0x = 0","0x = 5","ax = b","a ≠ 0","x = b : a","−4x = 16","x = −4","2x − 3 = 5","x − 7 = −3","4(x + 2) = 4","| · 6","| : 5","5x = 10","x = 2","13x = 13","−3x = 0"]'></div>
+<main class="urok">
+<nav class="snav" aria-label="Главно меню">
+  <a href="../index.html">Начало</a>
+  <a href="index.html">7. клас</a>
+</nav>
+<h1 style="text-align: center;">Еквивалентни уравнения – упражнение</h1>
+<nav class="tnav" aria-label="Съдържание на урока">
+<a href="#teoria">Теория</a><a href="#primeri">Решени задачи</a><a href="#test">Тест</a><a href="#zadachi">Упражнение</a>
+</nav>
+
+<!-- ============ ТЕОРИЯ ============ -->
+<section id="teoria">
+  <h2>1. Кратка теория</h2>
+
+  <div class="card def">
+    <h3>Корен на уравнение</h3>
+    Число, което при заместване на неизвестното превръща уравнението във <b>вярно числово равенство</b>, се нарича <b>корен</b> (решение) на уравнението.
+    <div class="eq">3x − 2 = −8, &nbsp; x = −2: &nbsp; 3·(−2) − 2 = −8 &nbsp;✓ &nbsp;⇒&nbsp; −2 е корен</div>
+  </div>
+
+  <div class="card def">
+    <h3>Да решим уравнение</h3>
+    Означава да намерим <b>всички</b> негови корени или да докажем, че то <b>няма</b> корени.
+  </div>
+
+  <div class="card def">
+    <h3>Еквивалентни уравнения</h3>
+    Две уравнения се наричат <b>еквивалентни</b>, ако имат <b>едни и същи корени</b>. Записваме със знака <span class="m">⇔</span>.
+    <ul>
+      <li>Две уравнения, които <b>нямат корени</b>, също са еквивалентни.</li>
+      <li>Две уравнения, на които <b>всяко число</b> е корен, са еквивалентни.</li>
+    </ul>
+  </div>
+
+  <div class="card rule">
+    <h3>Еквивалентни преобразувания</h3>
+    Получаваме уравнение, еквивалентно на даденото, когато:
+    <ol>
+      <li>извършим тъждествени преобразувания в едната страна (разкриваме скоби, правим приведение);</li>
+      <li>прибавим или извадим едно и също число (израз) от двете страни – т.е. <b>пренесем</b> събираемо от едната страна в другата с <b>противоположен знак</b>;</li>
+      <li>умножим или разделим двете страни с едно и също число, <b>различно от 0</b>.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Уравнението ax = b – три случая</h3>
+    <table class="cases">
+      <tr><th>Случай</th><th>Корени</th><th>Пример</th></tr>
+      <tr><td><span class="m">a ≠ 0</span></td><td>един корен <span class="m">x = b : a</span></td><td><span class="m">−4x = 16 ⇒ x = −4</span></td></tr>
+      <tr><td><span class="m">a = 0, b = 0</span></td><td>всяко число е корен</td><td><span class="m">0x = 0</span></td></tr>
+      <tr><td><span class="m">a = 0, b ≠ 0</span></td><td>няма корени</td><td><span class="m">0x = 18</span></td></tr>
+    </table>
+  </div>
+
+  <div class="card warn">
+    <h3>Как проверяваме дали две уравнения са еквивалентни?</h3>
+    <ul>
+      <li><b>Начин 1:</b> решаваме двете уравнения и сравняваме корените им;</li>
+      <li><b>Начин 2:</b> с еквивалентни преобразувания получаваме от едното уравнение другото;</li>
+      <li><b>Начин 3:</b> преобразуваме и двете уравнения до едно и също уравнение.</li>
+    </ul>
+    <b>Внимание:</b> умножаването на двете страни с 0 <u>не е</u> еквивалентно преобразувание.
+  </div>
+</section>
+
+<!-- ============ РЕШЕНИ ЗАДАЧИ ============ -->
+<section id="primeri">
+  <h2>2. Подробно решени задачи</h2>
+
+  <div class="card">
+    <h3><span class="tag">Задача 1</span>Вярно ли е, че:</h3>
+    а) <span class="m">7x = 0 ⇔ 0 = −3x</span>; &nbsp; б) <span class="m">0x = 0 ⇔ 5x = 5x</span>; &nbsp; в) <span class="m">0x = 13 ⇔ −13x = 13</span>; &nbsp; г) <span class="m">−10 = 0x ⇔ 29x = 29x</span>?
+    <ul class="steps">
+      <li>а) <span class="m">7x = 0 ⇒ x = 0</span>; <span class="m">0 = −3x ⇒ x = 0</span>. Еднакви корени → <span class="ans">Да</span></li>
+      <li>б) И двете уравнения се удовлетворяват от всяко число → <span class="ans">Да</span></li>
+      <li>в) <span class="m">0x = 13</span> няма корени, а <span class="m">−13x = 13 ⇒ x = −1</span> → <span class="ans no">Не</span></li>
+      <li>г) <span class="m">−10 = 0x</span> няма корени, а <span class="m">29x = 29x</span> има за корен всяко число → <span class="ans no">Не</span></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3><span class="tag">Задача 2</span>Кое от уравненията е еквивалентно на <span class="m">−5x + 2 = −5x − 3</span>?</h3>
+    А) <span class="m">9x + 1 = 9x + 1</span> &nbsp; Б) <span class="m">10x = −10x + 10</span> &nbsp; В) <span class="m">2x = 2x + 2</span> &nbsp; Г) <span class="m">5x + 13 = −5x + 18</span>
+    <ul class="steps">
+      <li>Даденото: <span class="m">−5x + 5x = −3 − 2 ⇒ 0x = −5</span> – <b>няма корени</b>.</li>
+      <li>А) <span class="m">0x = 0</span> – всяко число е корен.</li>
+      <li>Б) <span class="m">20x = 10 ⇒ x = 1/2</span>.</li>
+      <li>В) <span class="m">2x − 2x = 2 ⇒ 0x = 2</span> – няма корени.</li>
+      <li>Г) <span class="m">10x = 5 ⇒ x = 1/2</span>.</li>
+      <li>Отговор: <span class="ans">В</span></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3><span class="tag">Задача 3</span>Проверете еквивалентни ли са уравненията.</h3>
+    а) <span class="m">−2x + 5x + x = 8</span> и <span class="m">−21x + 5x = x − 34</span>
+    <ul class="steps">
+      <li>Първото: <span class="m">4x = 8 ⇒ x = 2</span>.</li>
+      <li>Второто: <span class="m">−16x − x = −34 ⇒ −17x = −34 ⇒ x = 2</span>.</li>
+      <li>Еднакви корени → <span class="ans">еквивалентни</span></li>
+    </ul>
+    б) <span class="m">4x − 7x + x = −2x + 3</span> и <span class="m">−2(x + 3) + 5x = 3(x − 2)</span>
+    <ul class="steps">
+      <li>Първото: <span class="m">−2x = −2x + 3 ⇒ 0x = 3</span> – няма корени.</li>
+      <li>Второто: <span class="m">−2x − 6 + 5x = 3x − 6 ⇒ 3x − 6 = 3x − 6 ⇒ 0x = 0</span> – всяко число е корен.</li>
+      <li>→ <span class="ans no">не са еквивалентни</span></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3><span class="tag">Задача 4</span>Проверете еквивалентни ли са <span class="m">2 − (x − 2(3x − 2)) = −2(4x − 5,5)</span> и <span class="m">(x − 1)² − x² = −1</span>.</h3>
+    <ul class="steps">
+      <li>Разкриваме вътрешните скоби: <span class="m">x − 2(3x − 2) = x − 6x + 4 = −5x + 4</span>.</li>
+      <li>Лявата страна: <span class="m">2 − (−5x + 4) = 2 + 5x − 4 = 5x − 2</span>; дясната: <span class="m">−8x + 11</span>.</li>
+      <li><span class="m">5x − 2 = −8x + 11 ⇒ 13x = 13 ⇒ x = 1</span>.</li>
+      <li>Второто: <span class="m">x² − 2x + 1 − x² = −1 ⇒ −2x = −2 ⇒ x = 1</span>.</li>
+      <li>И двете имат единствен корен 1 → <span class="ans">еквивалентни</span></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3><span class="tag">Задача 5</span>Три доказателства (Петър, Иван и Стоян)</h3>
+    За уравненията <span class="m">(1) −12x − 8 + 8x = 15 − 4x − 5</span> и <span class="m">(2) −4(x + 2) = −2(2x − 5)</span> правилни ли са обосновките?
+    <ul class="steps">
+      <li><b>Петър</b> е получил (2) от (1) само с еквивалентни преобразувания: приведение и изнасяне на общ множител (<span class="m">−4x − 8 = −4(x + 2)</span>, <span class="m">−4x + 10 = −2(2x − 5)</span>). Това е <b>начин 2</b> → правилно.</li>
+      <li><b>Иван</b> е преобразувал и двете уравнения до <span class="m">−4x − 8 = −4x + 10</span>. Това е <b>начин 3</b> → правилно.</li>
+      <li><b>Стоян</b> е решил двете уравнения: и двете водят до <span class="m">0x = 18</span>, т.е. нямат корени, следователно са еквивалентни. Това е <b>начин 1</b> → правилно.</li>
+      <li>Отговор: <span class="ans">и трите обосновки са верни</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ ТЕСТ ============ -->
+<section id="test">
+  <h2>3. Кратък тест</h2>
+  <div class="card">
+    <p style="margin-top:0">Избери отговор – веднага ще видиш дали е верен.</p>
+    <div class="q" data-quiz>
+      <div>1. Кое число е корен на уравнението 3x − 2 = −8?</div>
+      <div class="opts"><button class="opt">2</button><button class="opt" data-ok>−2</button><button class="opt">10/3</button><button class="opt">−10/3</button></div>
+      <div class="fb hidden">3·(−2) − 2 = −8 – вярно равенство.</div>
+    </div>
+    <div class="q" data-quiz>
+      <div>2. Колко корена има уравнението 0x = 5?</div>
+      <div class="opts"><button class="opt">един</button><button class="opt">два</button><button class="opt">всяко число е корен</button><button class="opt" data-ok>няма корени</button></div>
+      <div class="fb hidden">0·x е 0 за всяко x, а 0 ≠ 5.</div>
+    </div>
+    <div class="q" data-quiz>
+      <div>3. Кое уравнение е еквивалентно на 2x − 3 = 5?</div>
+      <div class="opts"><button class="opt">x − 7 = 3</button><button class="opt" data-ok>x − 7 = −3</button><button class="opt">x = −4</button><button class="opt">2x = 2</button></div>
+      <div class="fb hidden">2x = 8, x = 4; уравнението x − 7 = −3 също има корен 4.</div>
+    </div>
+    <div class="q" data-quiz>
+      <div>4. Уравненията 0x = 7 и 0x = −3 са:</div>
+      <div class="opts"><button class="opt" data-ok>еквивалентни</button><button class="opt">нееквивалентни</button></div>
+      <div class="fb hidden">И двете нямат корени, затова са еквивалентни.</div>
+    </div>
+    <div class="q" data-quiz>
+      <div>5. Кое преобразувание НЕ е еквивалентно?</div>
+      <div class="opts"><button class="opt">пренасяне на събираемо с противоположен знак</button><button class="opt">деление на двете страни с 5</button><button class="opt" data-ok>умножение на двете страни с 0</button><button class="opt">разкриване на скоби</button></div>
+      <div class="fb hidden">Умножението с 0 дава 0 = 0 и „губи“ информацията за корените.</div>
+    </div>
+    <div class="q" data-quiz>
+      <div>6. Уравнението 4(x + 2) = 4 е еквивалентно на:</div>
+      <div class="opts"><button class="opt">4(x + 1) = 8</button><button class="opt">13 − 7x = 6x</button><button class="opt" data-ok>2(2x − 3) − (3x − 7) = 0</button><button class="opt">0x = 4</button></div>
+      <div class="fb hidden">4(x + 2) = 4 ⇒ x = −1, а 2(2x − 3) − (3x − 7) = 0 ⇒ x + 1 = 0 ⇒ x = −1.</div>
+    </div>
+    <div class="q" data-quiz>
+      <div>7. Уравнението 3(2x − 1) + 6 = 6(x + 2) − 9 има:</div>
+      <div class="opts"><button class="opt">корен x = 0</button><button class="opt">корен x = 1</button><button class="opt" data-ok>всяко число за корен</button><button class="opt">няма корени</button></div>
+      <div class="fb hidden">6x + 3 = 6x + 3 ⇒ 0x = 0.</div>
+    </div>
+    <div class="score" id="score">Верни отговори: 0 / 7</div>
+    <div><button class="ghost" id="resetQuiz">Започни отначало</button></div>
+  </div>
+</section>
+
+<!-- ============ ЗАДАЧИ ЗА УПРАЖНЕНИЕ ============ -->
+<section id="zadachi">
+  <h2>4. Задачи за упражнение</h2>
+  <div class="all">
+    <button class="ghost" onclick="toggleAll(true)">Покажи всички решения</button>
+    <button class="ghost" onclick="toggleAll(false)">Скрий всички решения</button>
+  </div>
+
+  <div class="card">
+    <h3><span class="tag">1</span>Проверете дали числото −2 е корен на всяко от уравненията.</h3>
+    а) <span class="m">3x − 2 = −8</span>; &nbsp; б) <span class="m">−5x + 2 = 13x − 38</span>; &nbsp; в) <span class="m">2(5x + 6) = 8</span>
+    <br><button class="toggle">Покажи решението</button>
+    <div class="solution">
+      а) <span class="m">3·(−2) − 2 = −6 − 2 = −8</span> – вярно → <span class="ans">да</span><br>
+      б) Лява страна: <span class="m">−5·(−2) + 2 = 12</span>; дясна: <span class="m">13·(−2) − 38 = −64</span>; <span class="m">12 ≠ −64</span> → <span class="ans no">не</span><br>
+      в) <span class="m">2(5·(−2) + 6) = 2·(−4) = −8 ≠ 8</span> → <span class="ans no">не</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><span class="tag">2</span>Открийте липсващото число в (2), така че уравненията да са еквивалентни.</h3>
+    а) <span class="m">(1) 2x − 3 = 5</span> и <span class="m">(2) x − 7 = □</span>; &nbsp; б) <span class="m">(1) 3y − 5 = −(4 − 3y)</span> и <span class="m">(2) (4,2 − 4,2)y = □</span>
+    <br><button class="toggle">Покажи решението</button>
+    <div class="solution">
+      а) <span class="m">2x = 8 ⇒ x = 4</span>. За да има (2) същия корен: <span class="m">□ = 4 − 7 = −3</span> → <span class="ans">□ = −3</span><br>
+      б) <span class="m">3y − 5 = −4 + 3y ⇒ 0y = 1</span> – няма корени. Уравнение (2) е <span class="m">0y = □</span>; то няма корени при всяко <span class="m">□ ≠ 0</span> → <span class="ans">всяко число, различно от 0 (напр. 1)</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><span class="tag">3</span>Свържете всяко уравнение с еквивалентното му.</h3>
+    <table class="cases">
+      <tr><td>А) <span class="m">3x − 5x − 2x = 16</span></td><td>(1) <span class="m">−22x = 0</span></td></tr>
+      <tr><td>Б) <span class="m">2(3x − 5) = 2x − 9</span></td><td>(2) <span class="m">0x = −20</span></td></tr>
+      <tr><td>В) <span class="m">3(2x − 1) + 6 = 6(x + 2) − 9</span></td><td>(3) <span class="m">−4x = −1</span></td></tr>
+      <tr><td>Г) <span class="m">3(3x − 2) + 30x = −2(9x + 3)</span></td><td>(4) <span class="m">−x = 4</span></td></tr>
+      <tr><td>Д) <span class="m">−6x + 1 + 15x = 3(3x − 1) − 1,2·15</span></td><td>(5) <span class="m">0x = 0</span></td></tr>
+    </table>
+    <button class="toggle">Покажи решението</button>
+    <div class="solution">
+      А) <span class="m">−4x = 16 ⇒ x = −4</span>; (4) <span class="m">x = −4</span> → <b>А – 4</b><br>
+      Б) <span class="m">6x − 10 = 2x − 9 ⇒ 4x = 1 ⇒ x = 1/4</span>; (3) <span class="m">x = 1/4</span> → <b>Б – 3</b><br>
+      В) <span class="m">6x − 3 + 6 = 6x + 12 − 9 ⇒ 6x + 3 = 6x + 3 ⇒ 0x = 0</span> → <b>В – 5</b><br>
+      Г) <span class="m">9x − 6 + 30x = −18x − 6 ⇒ 57x = 0 ⇒ x = 0</span>; (1) <span class="m">x = 0</span> → <b>Г – 1</b><br>
+      Д) <span class="m">9x + 1 = 9x − 3 − 18 ⇒ 9x + 1 = 9x − 21 ⇒ 0x = −22</span> – няма корени; (2) също няма → <b>Д – 2</b>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><span class="tag">4</span>Кое от уравненията е еквивалентно на <span class="m">20(0,3x − 1) + 1 = −4x + 5(x − 1,8)</span>?</h3>
+    А) <span class="m">−2x = 0</span> &nbsp; Б) <span class="m">x − 2 = 0</span> &nbsp; В) <span class="m">19x = 19x</span> &nbsp; Г) <span class="m">0x = 19</span>
+    <br><button class="toggle">Покажи решението</button>
+    <div class="solution">
+      <span class="m">6x − 20 + 1 = −4x + 5x − 9 ⇒ 6x − 19 = x − 9 ⇒ 5x = 10 ⇒ x = 2</span>.<br>
+      А) <span class="m">x = 0</span>; Б) <span class="m">x = 2</span>; В) всяко число; Г) няма корени → <span class="ans">Б</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><span class="tag">5</span>Напишете по две уравнения, еквивалентни на а) <span class="m">x + 3 = 0</span>; б) <span class="m">5x + 15 = −10</span>.</h3>
+    <button class="toggle">Покажи решението</button>
+    <div class="solution">
+      а) Коренът е <span class="m">x = −3</span>. Например: <span class="m">x = −3</span> (пренасяме 3), <span class="m">2x + 6 = 0</span> (умножаваме по 2), <span class="m">x + 5 = 2</span> (прибавяме 2).<br>
+      б) <span class="m">5x = −25</span> (пренасяме 15), <span class="m">x + 3 = −2</span> (делим на 5), <span class="m">x = −5</span>.<br>
+      <i>Приемат се всички уравнения с единствен корен съответно −3 и −5.</i>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><span class="tag">6</span>Проверете дали 3 е корен на всяко уравнение. Кои от уравненията са еквивалентни?</h3>
+    а) <span class="m">−3x − 3 = −12</span>; &nbsp; б) <span class="m">−5x + 2 = 13x − 4</span>; &nbsp; в) <span class="m">|−x + 3| = 0</span>
+    <br><button class="toggle">Покажи решението</button>
+    <div class="solution">
+      а) <span class="m">−9 − 3 = −12</span> → да. Решаваме: <span class="m">−3x = −9 ⇒ x = 3</span> – единствен корен.<br>
+      б) <span class="m">−15 + 2 = −13</span>, <span class="m">39 − 4 = 35</span> → не. Решаваме: <span class="m">−18x = −6 ⇒ x = 1/3</span>.<br>
+      в) <span class="m">|−3 + 3| = 0</span> → да. Модулът е 0 само при <span class="m">−x + 3 = 0 ⇒ x = 3</span> – единствен корен.<br>
+      Еквивалентни са <span class="ans">а) и в)</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><span class="tag">7</span>Кое от уравненията е еквивалентно на <span class="m">−5x + 13 = −2x + 13</span>?</h3>
+    А) <span class="m">3x + 1 = 3x + 1</span> &nbsp; Б) <span class="m">−7x = 7x + 14</span> &nbsp; В) <span class="m">4x = 4x + 3</span> &nbsp; Г) <span class="m">21x + 8 = 8</span>
+    <br><button class="toggle">Покажи решението</button>
+    <div class="solution">
+      <span class="m">−5x + 2x = 13 − 13 ⇒ −3x = 0 ⇒ x = 0</span>.<br>
+      А) всяко число; Б) <span class="m">−14x = 14 ⇒ x = −1</span>; В) <span class="m">0x = 3</span> – няма; Г) <span class="m">21x = 0 ⇒ x = 0</span> → <span class="ans">Г</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><span class="tag">8</span>Проверете еквивалентни ли са <span class="m">(3x − 5)·2 − (−x + 8) = 7x + 2</span> и <span class="m">6x = 0</span>.</h3>
+    <button class="toggle">Покажи решението</button>
+    <div class="solution">
+      <span class="m">6x − 10 + x − 8 = 7x + 2 ⇒ 7x − 18 = 7x + 2 ⇒ 0x = 20</span> – няма корени.<br>
+      <span class="m">6x = 0 ⇒ x = 0</span> – един корен → <span class="ans no">не са еквивалентни</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><span class="tag">9</span>Свържете всяко уравнение с еквивалентното му.</h3>
+    <table class="cases">
+      <tr><td>А) <span class="m">2x + 1 − (x − 3) = x + 4</span></td><td>(1) <span class="m">x − 4 = x − 4</span></td></tr>
+      <tr><td>Б) <span class="m">(1/5)(10x − 5) = −2x + 3</span></td><td>(2) <span class="m">−5x = 25</span></td></tr>
+      <tr><td>В) <span class="m">4(x − 3) − (3 − x) = 8x</span></td><td>(3) <span class="m">−x + 1 = 0</span></td></tr>
+      <tr><td>Г) <span class="m">15x + 10 = 12 + 9x</span></td><td>(4) <span class="m">0x = 16</span></td></tr>
+      <tr><td>Д) <span class="m">2(5 − x) = 2(1 − x) + 24</span></td><td>(5) <span class="m">−3x + 3 = 2</span></td></tr>
+    </table>
+    <button class="toggle">Покажи решението</button>
+    <div class="solution">
+      А) <span class="m">2x + 1 − x + 3 = x + 4 ⇒ x + 4 = x + 4</span> – всяко число; (1) също → <b>А – 1</b><br>
+      Б) <span class="m">2x − 1 = −2x + 3 ⇒ 4x = 4 ⇒ x = 1</span>; (3) <span class="m">x = 1</span> → <b>Б – 3</b><br>
+      В) <span class="m">4x − 12 − 3 + x = 8x ⇒ −3x = 15 ⇒ x = −5</span>; (2) <span class="m">x = −5</span> → <b>В – 2</b><br>
+      Г) <span class="m">6x = 2 ⇒ x = 1/3</span>; (5) <span class="m">−3x = −1 ⇒ x = 1/3</span> → <b>Г – 5</b><br>
+      Д) <span class="m">10 − 2x = 26 − 2x ⇒ 0x = 16</span> – няма корени; (4) също → <b>Д – 4</b>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><span class="tag">10</span>Кое от уравненията е еквивалентно на <span class="m">40(x − 1) + 2x = 37x − 9 − 5(−x + 0,2)</span>?</h3>
+    А) <span class="m">30x = 0</span> &nbsp; Б) <span class="m">0x = 30</span> &nbsp; В) <span class="m">42x = 42x</span> &nbsp; Г) <span class="m">−3x = −150</span>
+    <br><button class="toggle">Покажи решението</button>
+    <div class="solution">
+      <span class="m">40x − 40 + 2x = 37x − 9 + 5x − 1 ⇒ 42x − 40 = 42x − 10 ⇒ 0x = 30</span> – няма корени.<br>
+      А) <span class="m">x = 0</span>; Б) няма корени; В) всяко число; Г) <span class="m">x = 50</span> → <span class="ans">Б</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><span class="tag">11</span>За 5 минути: запишете двойките еквивалентни уравнения.</h3>
+    (1) <span class="m">13 − 7x = 6x</span> &nbsp; (2) <span class="m">2(2x − 3) − (3x − 7) = 0</span> &nbsp; (3) <span class="m">4(x + 2) = 4</span> &nbsp; (4) <span class="m">4(x + 1) = 8</span>
+    <br><button class="toggle">Покажи решението</button>
+    <div class="solution">
+      (1) <span class="m">13 = 13x ⇒ x = 1</span>; &nbsp; (2) <span class="m">4x − 6 − 3x + 7 = 0 ⇒ x + 1 = 0 ⇒ x = −1</span>;<br>
+      (3) <span class="m">x + 2 = 1 ⇒ x = −1</span>; &nbsp; (4) <span class="m">x + 1 = 2 ⇒ x = 1</span>.<br>
+      Двойки: <span class="ans">(1) и (4)</span> &nbsp; <span class="ans">(2) и (3)</span>
+    </div>
+  </div>
+
+  <h3 style="margin-top:28px;color:var(--green)">Още задачи</h3>
+
+  <div class="card">
+    <h3><span class="tag">12</span>Решете уравненията.</h3>
+    а) <span class="m">3(x − 4) − 2(x + 1) = 5</span>; &nbsp; б) <span class="m">7 − 2(3 − x) = 2x + 1</span>; &nbsp; в) <span class="m">5(x + 2) − 3x = 2(x + 4)</span>
+    <br><button class="toggle">Покажи решението</button>
+    <div class="solution">
+      а) <span class="m">3x − 12 − 2x − 2 = 5 ⇒ x − 14 = 5 ⇒ x = 19</span> → <span class="ans">x = 19</span><br>
+      б) <span class="m">7 − 6 + 2x = 2x + 1 ⇒ 2x + 1 = 2x + 1 ⇒ 0x = 0</span> → <span class="ans">всяко число е корен</span><br>
+      в) <span class="m">5x + 10 − 3x = 2x + 8 ⇒ 2x + 10 = 2x + 8 ⇒ 0x = −2</span> → <span class="ans no">няма корени</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><span class="tag">13</span>Проверете еквивалентни ли са <span class="m">(x + 2)² − x² = 8</span> и <span class="m">3x − 1 = 2</span>.</h3>
+    <button class="toggle">Покажи решението</button>
+    <div class="solution">
+      <span class="m">x² + 4x + 4 − x² = 8 ⇒ 4x = 4 ⇒ x = 1</span>.<br>
+      <span class="m">3x = 3 ⇒ x = 1</span>.<br>
+      И двете имат единствен корен 1 → <span class="ans">еквивалентни</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><span class="tag">14</span>При каква стойност на <span class="m">a</span> уравненията <span class="m">2x + 5 = 11</span> и <span class="m">ax − 6 = 0</span> са еквивалентни?</h3>
+    <button class="toggle">Покажи решението</button>
+    <div class="solution">
+      <span class="m">2x = 6 ⇒ x = 3</span>. За да са еквивалентни, 3 трябва да е единственият корен и на второто уравнение:<br>
+      <span class="m">a·3 − 6 = 0 ⇒ a = 2</span>. Тогава <span class="m">2x − 6 = 0 ⇒ x = 3</span> ✓ → <span class="ans">a = 2</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><span class="tag">15</span>Намерете <span class="m">m</span>, ако числото 4 е корен на уравнението <span class="m">3x − m = 2x + 1</span>.</h3>
+    <button class="toggle">Покажи решението</button>
+    <div class="solution">
+      Заместваме <span class="m">x = 4</span>: <span class="m">12 − m = 8 + 1 ⇒ 12 − m = 9 ⇒ m = 3</span> → <span class="ans">m = 3</span><br>
+      Проверка: <span class="m">3x − 3 = 2x + 1 ⇒ x = 4</span> ✓
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><span class="tag">16</span>Дадено е уравнението <span class="m">(a − 3)x = a + 1</span>. При какво <span class="m">a</span>: а) уравнението няма корени; б) числото 2 е корен?</h3>
+    <button class="toggle">Покажи решението</button>
+    <div class="solution">
+      а) Уравнение от вида <span class="m">0x = b</span>, <span class="m">b ≠ 0</span>, няма корени. При <span class="m">a = 3</span>: <span class="m">0x = 4</span> → <span class="ans">a = 3</span><br>
+      б) <span class="m">(a − 3)·2 = a + 1 ⇒ 2a − 6 = a + 1 ⇒ a = 7</span> → <span class="ans">a = 7</span> (проверка: <span class="m">4x = 8 ⇒ x = 2</span> ✓)
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><span class="tag">17</span>Проверете еквивалентни ли са <span class="m">x/2 − (x − 1)/3 = 1</span> и <span class="m">x + 2 = 6</span>.</h3>
+    <button class="toggle">Покажи решението</button>
+    <div class="solution">
+      Умножаваме двете страни на първото уравнение с 6 (число, различно от 0 – еквивалентно преобразувание):<br>
+      <span class="m">3x − 2(x − 1) = 6 ⇒ 3x − 2x + 2 = 6 ⇒ x = 4</span>.<br>
+      <span class="m">x + 2 = 6 ⇒ x = 4</span> → <span class="ans">еквивалентни</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><span class="tag">18</span>Открийте грешката.</h3>
+    Ученик решава уравнението <span class="m">2(x − 3) = 3(x − 3)</span> така: „Деля двете страни на <span class="m">(x − 3)</span> и получавам <span class="m">2 = 3</span>. Следователно уравнението няма корени.“ Прав ли е?
+    <br><button class="toggle">Покажи решението</button>
+    <div class="solution">
+      <b>Не е прав.</b> Деленето е еквивалентно преобразувание само с число, <b>различно от 0</b>, а изразът <span class="m">x − 3</span> е равен на 0 при <span class="m">x = 3</span>. Така ученикът е „загубил“ корен.<br>
+      Вярно решение: <span class="m">2x − 6 = 3x − 9 ⇒ −x = −3 ⇒ x = 3</span> → <span class="ans">x = 3</span><br>
+      Проверка: <span class="m">2·0 = 3·0</span> ✓
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><span class="tag">19</span>Проверете еквивалентни ли са <span class="m">0,5(4x − 2) − x = x − 1</span> и <span class="m">2(x + 3) = 2x + 6</span>.</h3>
+    <button class="toggle">Покажи решението</button>
+    <div class="solution">
+      <span class="m">2x − 1 − x = x − 1 ⇒ x − 1 = x − 1 ⇒ 0x = 0</span> – всяко число е корен.<br>
+      <span class="m">2x + 6 = 2x + 6 ⇒ 0x = 0</span> – всяко число е корен → <span class="ans">еквивалентни</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><span class="tag">20</span>Кое от уравненията е еквивалентно на <span class="m">(2x − 1)² − 4x(x − 2) = 9</span>?</h3>
+    А) <span class="m">4x = 9</span> &nbsp; Б) <span class="m">x + 1 = 3</span> &nbsp; В) <span class="m">0x = 8</span> &nbsp; Г) <span class="m">2x = −4</span>
+    <br><button class="toggle">Покажи решението</button>
+    <div class="solution">
+      <span class="m">4x² − 4x + 1 − 4x² + 8x = 9 ⇒ 4x + 1 = 9 ⇒ 4x = 8 ⇒ x = 2</span>.<br>
+      А) <span class="m">x = 9/4</span>; Б) <span class="m">x = 2</span>; В) няма корени; Г) <span class="m">x = −2</span> → <span class="ans">Б</span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <div class="sf-logo" aria-hidden="true">∑</div>
+        <div class="sf-brand-text">
+          <div class="sf-name">Мат Зона</div>
+          <div class="sf-tagline">Образователен портал по математика</div>
+        </div>
+      </div>
+      <ul class="sf-links" aria-label="Навигация във футъра">
+        <li><a href="../index.html">Начало</a></li>
+        <li><a href="../7-klas/index.html">7. клас</a></li>
+        <li><a href="../8-klas/index.html">8. клас</a></li>
+        <li><a href="../9-klas/index.html">9. клас</a></li>
+        <li><a href="../11-klas/index.html">11. клас</a></li>
+      </ul>
+    </div>
+    <div class="sf-copy">© 2026 Даниела Петрова · Учебни материали с образователна цел</div>
+  </div>
+</footer>
+
+<script>
+  // Покажи / скрий решение
+  document.querySelectorAll('.toggle').forEach(function(b){
+    if(!b.nextElementSibling || !b.nextElementSibling.classList.contains('solution')) return;
+    b.addEventListener('click', function(){
+      var s = b.nextElementSibling, open = s.classList.toggle('open');
+      b.textContent = open ? 'Скрий решението' : 'Покажи решението';
+    });
+  });
+  function toggleAll(show){
+    document.querySelectorAll('.solution').forEach(function(s){
+      s.classList.toggle('open', show);
+      var b = s.previousElementSibling;
+      if(b && b.classList.contains('toggle')) b.textContent = show ? 'Скрий решението' : 'Покажи решението';
+    });
+  }
+
+  // ---- Тест ----
+  const quizQs = document.querySelectorAll('[data-quiz]');
+  const scoreEl = document.getElementById('score');
+  let score = 0;
+  function updateScore(){ scoreEl.textContent = 'Верни отговори: ' + score + ' / ' + quizQs.length; }
+  quizQs.forEach(q => {
+    const fb = q.querySelector('.fb'); fb.dataset.text = fb.innerHTML;
+    q.querySelectorAll('.opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (q.dataset.done) return;
+        q.dataset.done = '1';
+        const correct = btn.hasAttribute('data-ok');
+        if (correct) score++;
+        q.querySelectorAll('.opt').forEach(b => {
+          b.disabled = true;
+          if (b.hasAttribute('data-ok')) b.classList.add('ok');
+        });
+        if (!correct) btn.classList.add('bad');
+        fb.innerHTML = (correct ? '<b style="color:var(--green)">Вярно!</b> ' : '<b style="color:var(--red)">Грешно.</b> ') + fb.dataset.text;
+        fb.classList.remove('hidden');
+        updateScore();
+      });
+    });
+  });
+  document.getElementById('resetQuiz').addEventListener('click', () => {
+    score = 0;
+    quizQs.forEach(q => {
+      delete q.dataset.done;
+      q.querySelectorAll('.opt').forEach(b => { b.disabled = false; b.classList.remove('ok','bad'); });
+      const fb = q.querySelector('.fb'); fb.classList.add('hidden'); fb.innerHTML = fb.dataset.text;
+    });
+    updateScore();
+  });
+</script>
+<script src="../urok.js?v=20261129" defer></script>
+<script src="../totop.js?v=20261126m" defer></script>
+</body>
+</html>
