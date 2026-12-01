@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Уравнението (ax + b)(cx + d) = 0 – урок за 7 клас</title>
+<style>
+  :root{
+    --green:#2f4f7f; --green-d:#1f3557; --green-l:#eef1f6;
+    --yellow:#fbf3d5; --yellow-b:#e6d38f;
+    --blue:#e3eef8; --blue-b:#9cc0e0;
+    --red:#c0392b; --ink:#23302a; --muted:#5d6b63;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#f6f8f5;line-height:1.6;font-size:18px}
+  main{padding:20px 16px 60px}
+  section{background:#fff;border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,.06);padding:22px 24px;margin:22px 0}
+  h2{color:var(--green-d);margin-top:0;border-bottom:3px solid var(--green-l);padding-bottom:6px}
+  h3{color:var(--green-d);margin-bottom:6px}
+  .m{font-family:"Cambria Math","Times New Roman",serif;font-style:italic;white-space:nowrap}
+  .m b{font-style:normal}
+  .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-style:normal;margin:0 2px;line-height:1.1}
+  .fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+  .fr>span{font-size:.85em}
+  .rule{background:var(--green-l);border-left:6px solid var(--green);border-radius:10px;padding:14px 18px;margin:14px 0}
+  .note{background:var(--blue);border:1px solid var(--blue-b);border-radius:10px;padding:12px 16px;margin:14px 0}
+  .warn{background:#fdecea;border:1px solid #f1b0a8;border-radius:10px;padding:12px 16px;margin:14px 0}
+  .scheme{display:flex;flex-direction:column;align-items:center;margin:18px 0;gap:6px}
+  .scheme .box{background:var(--yellow);border:1px solid var(--yellow-b);border-radius:8px;padding:6px 16px}
+  .scheme .row{display:flex;gap:18px;align-items:center;flex-wrap:wrap;justify-content:center}
+  .scheme .arrow{font-size:1.4rem;color:var(--green-d)}
+  .ex{background:var(--yellow);border:1px solid var(--yellow-b);border-radius:12px;padding:14px 18px;margin:16px 0}
+  .ex .t{font-weight:700;color:var(--green-d)}
+  .steps{margin:8px 0 0;padding-left:0;list-style:none}
+  .steps li{padding:2px 0}
+  .ans{display:inline-block;background:#fff;border:2px solid var(--green);border-radius:8px;padding:2px 10px;font-weight:600;margin-top:6px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+  .card{border:1px solid #dde5d8;border-radius:12px;padding:14px 16px;background:#fcfdfb}
+  .card .q{font-weight:600}
+  .btn{cursor:pointer;border:none;border-radius:8px;padding:7px 14px;font-size:.95rem;font-weight:600;background:var(--green);color:#fff;margin-top:10px}
+  .btn:hover{background:var(--green-d)}
+  .btn.sec{background:#7a8b80}
+  .sol{display:none;margin-top:10px;padding:10px 14px;border-left:4px solid var(--green);background:var(--green-l);border-radius:6px}
+  .sol.show{display:block}
+  .group-title{margin:26px 0 8px;font-size:1.15rem;color:var(--green-d);font-weight:700}
+  /* тест */
+  .tq{padding:14px 0;border-bottom:1px solid #dde3ea}
+  .tq:last-of-type{border-bottom:none}
+  .opts{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+  .opt{font-family:inherit;font-size:1em;background:#fff;border:1.5px solid #9aa7b8;border-radius:10px;padding:8px 18px;cursor:pointer;color:var(--ink)}
+  .opt:hover{background:#f2f5f9}
+  .opt.ok{background:#e8f4ec;border-color:#3f8a55;color:#3f8a55;font-weight:700}
+  .opt.bad{background:#fbeaea;border-color:var(--red);color:var(--red)}
+  .opt:disabled{cursor:default}
+  .hidden{display:none}
+  .fb{margin-top:8px;font-size:.95em}
+  .score{font-weight:600;background:#e9eef5;border-radius:10px;padding:10px 14px;margin-top:14px;display:inline-block}
+  table.match{border-collapse:collapse;margin:10px 0}
+  table.match td{border:1px solid #bbb;padding:6px 12px}
+  @media (max-width:640px){.m{white-space:normal}}
+  @media print{nav,.btn{display:none}.sol{display:block}}
+</style>
+<link rel="stylesheet" href="../footer.css?v=20261126m">
+<link rel="stylesheet" href="../urok.css?v=20261129">
+</head>
+<body>
+
+<div class="bg" id="bg" aria-hidden="true" data-sym='["(ax + b)(cx + d) = 0", "A · B = 0", "A = 0 или B = 0", "x₁ = −b/a", "x₂ = −d/c", "x(ax + b) = 0", "a² − b² = (a − b)(a + b)", "x² + 1 > 0", "x² ≥ 0", "(x + 1)(x − 2) = 0", "x₁ = −1", "x₂ = 2", "x² − 25 = 0", "(x − 5)(x + 5) = 0", "5x² = x", "x(5x − 1) = 0", "(x + 1)(x² + 7) = 0", "x = 0"]'></div>
+<main class="urok">
+<nav class="snav" aria-label="Главно меню">
+  <a href="../index.html">Начало</a>
+  <a href="index.html">7. клас</a>
+</nav>
+<h1 style="text-align: center;">Уравнението <span class="m">(ax + b)(cx + d) = 0</span></h1>
+<nav class="tnav" aria-label="Съдържание на урока">
+<a href="#teoria">Теория</a><a href="#primeri">Решени задачи</a><a href="#test">Тест</a><a href="#vqrno">Вярно или грешно</a><a href="#zadachi">Упражнение</a>
+</nav>
+
+
+<!-- ===================== ТЕОРИЯ ===================== -->
+<section id="teoria">
+  <h2>Теория</h2>
+
+  <h3>Кога едно произведение е равно на 0?</h3>
+  <p>Ако умножим няколко числа и поне едно от тях е 0, резултатът е 0. Например <span class="m">5 · 0 · (−3) = 0</span>.
+  Обратно: ако произведението е 0, поне един от множителите е 0.</p>
+
+  <div class="rule">
+    <b>Правило.</b> Произведението на рационални числа е равно на 0 тогава и само тогава, когато <b>поне един</b> от множителите е равен на 0.
+  </div>
+
+  <div class="scheme">
+    <div class="box m">A · B = 0</div>
+    <div class="arrow">⇕</div>
+    <div class="row"><div class="box m">A = 0</div><b>или</b><div class="box m">B = 0</div></div>
+  </div>
+
+  <h3>Уравнението (ax + b)(cx + d) = 0</h3>
+  <p>Лявата страна е произведение на два множителя. Затова уравнението се разпада на две по-прости, линейни уравнения:</p>
+  <div class="scheme">
+    <div class="box m">(ax + b) · (cx + d) = 0</div>
+    <div class="arrow">⇕</div>
+    <div class="row"><div class="box m">ax + b = 0</div><b>или</b><div class="box m">cx + d = 0</div></div>
+  </div>
+
+  <div class="rule">
+    Уравнението <span class="m">(ax + b)(cx + d) = 0</span>, където <span class="m">a ≠ 0</span> и <span class="m">c ≠ 0</span>, има корени
+    <span class="m">x<sub>1</sub> = −<span class="fr"><span>b</span><span>a</span></span></span> и
+    <span class="m">x<sub>2</sub> = −<span class="fr"><span>d</span><span>c</span></span></span>.
+  </div>
+
+  <div class="note">Ако двата корена се окажат равни (например <span class="m">x<sub>1</sub> = x<sub>2</sub> = 9</span>), казваме, че двата корена съвпадат.</div>
+
+  <h3>Как да получим произведение в лявата страна?</h3>
+  <p>Често уравнението не е дадено като произведение. Тогава първо прехвърляме всичко вляво (вдясно да остане 0) и <b>разлагаме на множители</b>:</p>
+  <ol>
+    <li><b>Изнасяне на общ множител пред скоби</b>:
+      <div class="scheme">
+        <div class="box m">ax² + bx = 0, a ≠ 0</div><div class="arrow">⇕</div>
+        <div class="box m">x(ax + b) = 0</div><div class="arrow">⇕</div>
+        <div class="row"><div class="box m">x<sub>1</sub> = 0</div><b>или</b><div class="box m">x<sub>2</sub> = −<span class="fr"><span>b</span><span>a</span></span></div></div>
+      </div>
+    </li>
+    <li><b>Групиране</b>, а след това изнасяне на общ множител (двучлен) пред скоби. Пример: <span class="m">x³ + x² + 7x + 7 = x²(x + 1) + 7(x + 1) = (x + 1)(x² + 7)</span>.</li>
+    <li><b>Формулата за разлика на квадрати</b>: <span class="m">a² − b² = (a − b)(a + b)</span>.</li>
+  </ol>
+
+  <div class="note">
+    <b>Множител, който никога не е 0.</b> Тъй като <span class="m">x² ≥ 0</span> за всяко <span class="m">x</span>, изрази като
+    <span class="m">x² + 1</span>, <span class="m">x² + 7</span>, <span class="m">2x² + 6</span> са винаги положителни. Такъв множител <b>не дава корен</b> и можем да го „пропуснем“.
+  </div>
+
+  <div class="warn">
+    <b>Честа грешка:</b> никога не делим двете страни на <span class="m">x</span> (или на израз с <span class="m">x</span>)! Например при <span class="m">5x² = x</span>, ако разделим на <span class="m">x</span>, губим корена <span class="m">x = 0</span>. Правилно е да прехвърлим и да изнесем общ множител.
+  </div>
+</section>
+
+<!-- ===================== РЕШЕНИ ПРИМЕРИ ===================== -->
+<section id="primeri">
+  <h2>Решени примери</h2>
+
+  <div class="ex">
+    <div class="t">Пример 1. Решете уравнението <span class="m">(x + 1)(x − 2) = 0</span>.</div>
+    <ul class="steps">
+      <li>Произведението е 0, когато поне един от множителите е 0:</li>
+      <li class="m">x + 1 = 0 &nbsp;&nbsp;или&nbsp;&nbsp; x − 2 = 0</li>
+      <li class="m">x<sub>1</sub> = −1 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; x<sub>2</sub> = 2</li>
+    </ul>
+    <div class="ans">Отг.: <span class="m">x<sub>1</sub> = −1, x<sub>2</sub> = 2</span></div>
+  </div>
+
+  <div class="ex">
+    <div class="t">Пример 2. Решете уравнението <span class="m">−3x(5 − 2x) = 0</span>.</div>
+    <ul class="steps">
+      <li class="m">−3x = 0 &nbsp;&nbsp;или&nbsp;&nbsp; 5 − 2x = 0</li>
+      <li class="m">x<sub>1</sub> = 0 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; −2x = −5</li>
+      <li class="m">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; x<sub>2</sub> = 2,5</li>
+    </ul>
+    <div class="ans">Отг.: <span class="m">x<sub>1</sub> = 0, x<sub>2</sub> = 2,5</span></div>
+  </div>
+
+  <div class="ex">
+    <div class="t">Пример 3. Решете уравнението <span class="m">−2x² + 6x = 0</span>.</div>
+    <ul class="steps">
+      <li>Изнасяме общия множител <span class="m">−2x</span> пред скоби:</li>
+      <li class="m">−2x(x − 3) = 0</li>
+      <li class="m">−2x = 0 &nbsp;&nbsp;или&nbsp;&nbsp; x − 3 = 0</li>
+      <li class="m">x<sub>1</sub> = 0 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; x<sub>2</sub> = 3</li>
+    </ul>
+    <div class="ans">Отг.: <span class="m">x<sub>1</sub> = 0, x<sub>2</sub> = 3</span></div>
+  </div>
+
+  <div class="ex">
+    <div class="t">Пример 4. Решете уравнението <span class="m">(x − 1)² = 19x − 19</span>.</div>
+    <ul class="steps">
+      <li>Изнасяме 19 вдясно: <span class="m">(x − 1)² = 19(x − 1)</span></li>
+      <li>Прехвърляме вляво: <span class="m">(x − 1)² − 19(x − 1) = 0</span></li>
+      <li>Изнасяме общия множител <span class="m">(x − 1)</span>: <span class="m">(x − 1)(x − 1 − 19) = 0</span>, т.е. <span class="m">(x − 1)(x − 20) = 0</span></li>
+      <li class="m">x − 1 = 0 &nbsp;&nbsp;или&nbsp;&nbsp; x − 20 = 0</li>
+      <li class="m">x<sub>1</sub> = 1 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; x<sub>2</sub> = 20</li>
+    </ul>
+    <div class="ans">Отг.: <span class="m">x<sub>1</sub> = 1, x<sub>2</sub> = 20</span></div>
+    <div class="note" style="margin-bottom:0">Не делим на <span class="m">(x − 1)</span>! Така бихме изгубили корена <span class="m">x = 1</span>.</div>
+  </div>
+
+  <div class="ex">
+    <div class="t">Пример 5. Решете уравнението <span class="m">(x + 23)(x − 0,5)(x² + <span class="fr"><span>1</span><span>4</span></span>) = 0</span>.</div>
+    <ul class="steps">
+      <li>Тъй като <span class="m">x² ≥ 0</span> за всяко <span class="m">x</span>, то <span class="m">x² + <span class="fr"><span>1</span><span>4</span></span> &gt; 0</span> – този множител никога не е 0. Следователно:</li>
+      <li class="m">(x + 23)(x − 0,5) = 0</li>
+      <li class="m">x + 23 = 0 &nbsp;&nbsp;или&nbsp;&nbsp; x − 0,5 = 0</li>
+      <li class="m">x<sub>1</sub> = −23 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; x<sub>2</sub> = 0,5</li>
+    </ul>
+    <div class="ans">Отг.: <span class="m">x<sub>1</sub> = −23, x<sub>2</sub> = 0,5</span></div>
+  </div>
+
+  <div class="ex">
+    <div class="t">Пример 6. Решете уравнението <span class="m">x³ + x² + 7x + 7 = 0</span>.</div>
+    <ul class="steps">
+      <li>Групираме: <span class="m">(x³ + x²) + (7x + 7) = 0</span></li>
+      <li class="m">x²(x + 1) + 7(x + 1) = 0</li>
+      <li class="m">(x + 1)(x² + 7) = 0</li>
+      <li>Тъй като <span class="m">x² + 7 &gt; 0</span> за всяко <span class="m">x</span>, то <span class="m">x + 1 = 0</span>, т.е. <span class="m">x = −1</span>.</li>
+    </ul>
+    <div class="ans">Отг.: <span class="m">x = −1</span></div>
+  </div>
+
+  <div class="ex">
+    <div class="t">Пример 7. Решете уравнението <span class="m">(x + 3)² − 4x² = 0</span>.</div>
+    <ul class="steps">
+      <li>Записваме <span class="m">4x² = (2x)²</span> и прилагаме <span class="m">a² − b² = (a − b)(a + b)</span>:</li>
+      <li class="m">(x + 3)² − (2x)² = 0</li>
+      <li class="m">(x + 3 − 2x)(x + 3 + 2x) = 0</li>
+      <li class="m">(3 − x)(3x + 3) = 0 &nbsp;⇔&nbsp; 3(3 − x)(x + 1) = 0</li>
+      <li class="m">3 − x = 0 &nbsp;&nbsp;или&nbsp;&nbsp; x + 1 = 0</li>
+      <li class="m">x<sub>1</sub> = 3 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; x<sub>2</sub> = −1</li>
+    </ul>
+    <div class="ans">Отг.: <span class="m">x<sub>1</sub> = 3, x<sub>2</sub> = −1</span></div>
+  </div>
+
+  <div class="ex">
+    <div class="t">Пример 8. Решете уравнението <span class="m">2x² − x = 4 − 8x</span>.</div>
+    <ul class="steps">
+      <li>Разлагаме двете страни: <span class="m">x(2x − 1) = −4(2x − 1)</span></li>
+      <li>Прехвърляме вляво: <span class="m">x(2x − 1) + 4(2x − 1) = 0</span></li>
+      <li>Изнасяме общия множител: <span class="m">(2x − 1)(x + 4) = 0</span></li>
+      <li class="m">2x − 1 = 0 &nbsp;&nbsp;или&nbsp;&nbsp; x + 4 = 0</li>
+      <li class="m">x<sub>1</sub> = <span class="fr"><span>1</span><span>2</span></span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; x<sub>2</sub> = −4</li>
+    </ul>
+    <div class="ans">Отг.: <span class="m">x<sub>1</sub> = <span class="fr"><span>1</span><span>2</span></span>, x<sub>2</sub> = −4</span></div>
+  </div>
+</section>
+
+<!-- ===================== ТЕСТ ===================== -->
+<section id="test">
+  <h2>Кратък тест</h2>
+  <p style="margin-top:0">Избери отговор – веднага ще видиш дали е верен.</p>
+    <div class="tq" data-quiz>
+      <div>1. Произведението на няколко числа е равно на 0, когато:</div>
+      <div class="opts"><button class="opt">всички множители са 0</button><button class="opt" data-ok>поне един от множителите е 0</button><button class="opt">нито един множител не е 0</button><button class="opt">множителите са отрицателни</button></div>
+      <div class="fb hidden">Произведението е 0 тогава и само тогава, когато поне един множител е 0.</div>
+    </div>
+    <div class="tq" data-quiz>
+      <div>2. Корените на уравнението (x − 4)(x + 6) = 0 са:</div>
+      <div class="opts"><button class="opt">4 и 6</button><button class="opt">−4 и 6</button><button class="opt" data-ok>4 и −6</button><button class="opt">−4 и −6</button></div>
+      <div class="fb hidden">x − 4 = 0 → x = 4; x + 6 = 0 → x = −6.</div>
+    </div>
+    <div class="tq" data-quiz>
+      <div>3. Корените на уравнението (−x + 9)(18 − 2x) = 0 са:</div>
+      <div class="opts"><button class="opt" data-ok>x₁ = x₂ = 9</button><button class="opt">−9 и 9</button><button class="opt">9 и 18</button><button class="opt">0 и 9</button></div>
+      <div class="fb hidden">И двата множителя дават x = 9 – корените съвпадат.</div>
+    </div>
+    <div class="tq" data-quiz>
+      <div>4. Произведението на корените на уравнението −32x(64 − 2x) = 0 е:</div>
+      <div class="opts"><button class="opt">−32²</button><button class="opt">−1</button><button class="opt" data-ok>0</button><button class="opt">32²</button></div>
+      <div class="fb hidden">Корените са 0 и 32; 0 · 32 = 0.</div>
+    </div>
+    <div class="tq" data-quiz>
+      <div>5. Уравнението (x² + 2018)(x − 3) = 0 има:</div>
+      <div class="opts"><button class="opt">нито един корен</button><button class="opt" data-ok>един корен: x = 3</button><button class="opt">два корена: 3 и −2018</button><button class="opt">безброй много корени</button></div>
+      <div class="fb hidden">x² + 2018 &gt; 0 за всяко x, затова единственият корен е x = 3.</div>
+    </div>
+    <div class="tq" data-quiz>
+      <div>6. Корените на уравнението 5x² = x са:</div>
+      <div class="opts"><button class="opt">само x = <span class="fr"><span>1</span><span>5</span></span></button><button class="opt" data-ok>x₁ = 0, x₂ = <span class="fr"><span>1</span><span>5</span></span></button><button class="opt">x₁ = 0, x₂ = 5</button><button class="opt">само x = 0</button></div>
+      <div class="fb hidden">5x² − x = 0 → x(5x − 1) = 0. Ако разделим на x, губим корена 0.</div>
+    </div>
+    <div class="tq" data-quiz>
+      <div>7. Корените на уравнението x² − 7x = 0 са:</div>
+      <div class="opts"><button class="opt">0 и −7</button><button class="opt" data-ok>0 и 7</button><button class="opt">7 и −7</button><button class="opt">само 7</button></div>
+      <div class="fb hidden">x(x − 7) = 0.</div>
+    </div>
+    <div class="tq" data-quiz>
+      <div>8. Корените на уравнението x² − 25 = 0 са:</div>
+      <div class="opts"><button class="opt">само 5</button><button class="opt" data-ok>5 и −5</button><button class="opt">25 и −25</button><button class="opt">0 и 25</button></div>
+      <div class="fb hidden">(x − 5)(x + 5) = 0.</div>
+    </div>
+    <div class="tq" data-quiz>
+      <div>9. Коренът на уравнението (7x − 1)² − 49x² = 0 е:</div>
+      <div class="opts"><button class="opt"><span class="fr"><span>1</span><span>7</span></span></button><button class="opt" data-ok><span class="fr"><span>1</span><span>14</span></span></button><button class="opt">−<span class="fr"><span>1</span><span>14</span></span></button><button class="opt">0</button></div>
+      <div class="fb hidden">(7x − 1 − 7x)(7x − 1 + 7x) = 0 → −1 · (14x − 1) = 0 → x = <span class="fr"><span>1</span><span>14</span></span>.</div>
+    </div>
+    <div class="tq" data-quiz>
+      <div>10. Средноаритметичното на корените на уравнението 3x(6 − 2x)(6 + x) = 0 е:</div>
+      <div class="opts"><button class="opt">−1,5</button><button class="opt" data-ok>−1</button><button class="opt">0</button><button class="opt">4,5</button></div>
+      <div class="fb hidden">Корените са 0, 3 и −6; (0 + 3 − 6) : 3 = −1.</div>
+    </div>
+  <div class="score" id="score">Верни отговори: 0 / 10</div>
+  <div><button class="btn sec" id="resetQuiz">Започни отначало</button></div>
+</section>
+
+<!-- ===================== ВЯРНО ИЛИ ГРЕШНО ===================== -->
+<section id="vqrno">
+  <h2>Вярно или грешно</h2>
+    <div class="tq" data-tf="1">
+      <div>1. Уравнението (ax + b)(cx + d) = 0, където a ≠ 0 и c ≠ 0, има корени x₁ = −<span class="fr"><span>b</span><span>a</span></span> и x₂ = −<span class="fr"><span>d</span><span>c</span></span>.</div>
+      <div class="opts"><button class="opt" data-v="1">Вярно</button><button class="opt" data-v="0">Грешно</button></div>
+      <div class="fb hidden">Вярно – всеки множител дава по един корен.</div>
+    </div>
+    <div class="tq" data-tf="0">
+      <div>2. Уравнението x(x − 5) = 0 има само един корен: x = 5.</div>
+      <div class="opts"><button class="opt" data-v="1">Вярно</button><button class="opt" data-v="0">Грешно</button></div>
+      <div class="fb hidden">Грешно – x = 0 също е корен. Корените са 0 и 5.</div>
+    </div>
+    <div class="tq" data-tf="1">
+      <div>3. Уравнението (x² + 1)(x − 7) = 0 има един корен.</div>
+      <div class="opts"><button class="opt" data-v="1">Вярно</button><button class="opt" data-v="0">Грешно</button></div>
+      <div class="fb hidden">Вярно – x² + 1 &gt; 0 за всяко x, затова коренът е само x = 7.</div>
+    </div>
+    <div class="tq" data-tf="0">
+      <div>4. При решаване на 27x² = −27x можем да разделим двете страни на x.</div>
+      <div class="opts"><button class="opt" data-v="1">Вярно</button><button class="opt" data-v="0">Грешно</button></div>
+      <div class="fb hidden">Грешно – така губим корена x = 0. Правилно: 27x(x + 1) = 0, корени 0 и −1.</div>
+    </div>
+    <div class="tq" data-tf="1">
+      <div>5. Числото −2 е корен на уравнението (7x + 14)(2x − 6) = 0.</div>
+      <div class="opts"><button class="opt" data-v="1">Вярно</button><button class="opt" data-v="0">Грешно</button></div>
+      <div class="fb hidden">Вярно – 7 · (−2) + 14 = 0.</div>
+    </div>
+    <div class="tq" data-tf="0">
+      <div>6. Уравнението x² − 4 = 0 има корен само x = 2.</div>
+      <div class="opts"><button class="opt" data-v="1">Вярно</button><button class="opt" data-v="0">Грешно</button></div>
+      <div class="fb hidden">Грешно – (x − 2)(x + 2) = 0, корените са 2 и −2.</div>
+    </div>
+</section>
+
+<!-- ===================== ЗАДАЧИ ===================== -->
+<section id="zadachi">
+  <h2>Задачи за упражнение</h2>
+  <p>Решете задачите в тетрадката си, а после проверете решението с бутона.</p>
+  <button class="btn sec" onclick="toggleAll(true)">Покажи всички решения</button>
+  <button class="btn sec" onclick="toggleAll(false)">Скрий всички решения</button>
+
+  <div class="group-title">Група 1. Уравнения от вида (ax + b)(cx + d) = 0</div>
+  <div class="grid">
+    <div class="card"><div class="q">1) <span class="m">(x + 1)(x − 5) = 0</span></div><button class="btn" onclick="tg(this)">Покажи решението</button>
+      <div class="sol"><span class="m">x + 1 = 0</span> или <span class="m">x − 5 = 0</span><br><b>Отг.:</b> <span class="m">x<sub>1</sub> = −1, x<sub>2</sub> = 5</span></div></div>
+
+    <div class="card"><div class="q">2) <span class="m">(7x + 14)(2x − 6) = 0</span></div><button class="btn" onclick="tg(this)">Покажи решението</button>
+      <div class="sol"><span class="m">7x + 14 = 0 ⇒ 7x = −14 ⇒ x = −2</span><br><span class="m">2x − 6 = 0 ⇒ 2x = 6 ⇒ x = 3</span><br><b>Отг.:</b> <span class="m">x<sub>1</sub> = −2, x<sub>2</sub> = 3</span></div></div>
+
+    <div class="card"><div class="q">3) <span class="m">(−x + 4)(5 − 2x) = 0</span></div><button class="btn" onclick="tg(this)">Покажи решението</button>
+      <div class="sol"><span class="m">−x + 4 = 0 ⇒ x = 4</span><br><span class="m">5 − 2x = 0 ⇒ −2x = −5 ⇒ x = 2,5</span><br><b>Отг.:</b> <span class="m">x<sub>1</sub> = 4, x<sub>2</sub> = 2,5</span></div></div>
+
+    <div class="card"><div class="q">4) <span class="m">x(x − 5) = 0</span></div><button class="btn" onclick="tg(this)">Покажи решението</button>
+      <div class="sol"><span class="m">x = 0</span> или <span class="m">x − 5 = 0</span><br><b>Отг.:</b> <span class="m">x<sub>1</sub> = 0, x<sub>2</sub> = 5</span></div></div>
+
+    <div class="card"><div class="q">5) <span class="m">7x(2x − 6) = 0</span></div><button class="btn" onclick="tg(this)">Покажи решението</button>
+      <div class="sol"><span class="m">7x = 0 ⇒ x = 0</span><br><span class="m">2x − 6 = 0 ⇒ x = 3</span><br><b>Отг.:</b> <span class="m">x<sub>1</sub> = 0, x<sub>2</sub> = 3</span></div></div>
+
+    <div class="card"><div class="q">6) <span class="m">(x + 4)(x − 9) = 0</span></div><button class="btn" onclick="tg(this)">Покажи решението</button>
+      <div class="sol"><span class="m">x + 4 = 0</span> или <span class="m">x − 9 = 0</span><br><b>Отг.:</b> <span class="m">x<sub>1</sub> = −4, x<sub>2</sub> = 9</span></div></div>
+
+    <div class="card"><div class="q">7) <span class="m">(3x + 15)(5x − 6) = 0</span></div><button class="btn" onclick="tg(this)">Покажи решението</button>
+      <div class="sol"><span class="m">3x + 15 = 0 ⇒ 3x = −15 ⇒ x = −5</span><br><span class="m">5x − 6 = 0 ⇒ 5x = 6 ⇒ x = 1,2</span><br><b>Отг.:</b> <span class="m">x<sub>1</sub> = −5, x<sub>2</sub> = 1,2</span></div></div>
+
+    <div class="card"><div class="q">8) <span class="m">(−x + 8)(9 − 2x) = 0</span></div><button class="btn" onclick="tg(this)">Покажи решението</button>
+      <div class="sol"><span class="m">−x + 8 = 0 ⇒ x = 8</span><br><span class="m">9 − 2x = 0 ⇒ −2x = −9 ⇒ x = 4,5</span><br><b>Отг.:</b> <span class="m">x<sub>1</sub> = 8, x<sub>2</sub> = 4,5</span></div></div>
+
+    <div class="card"><div class="q">9) <span class="m">x(x − 3,25) = 0</span></div><button class="btn" onclick="tg(this)">Покажи решението</button>
+      <div class="sol"><span class="m">x = 0</span> или <span class="m">x − 3,25 = 0</span><br><b>Отг.:</b> <span class="m">x<sub>1</sub> = 0, x<sub>2</sub> = 3,25</span></div></div>
+
+    <div class="card"><div class="q">10) <span class="m">7x(6x + 42) = 0</span></div><button class="btn" onclick="tg(this)">Покажи решението</button>
+      <div class="sol"><span class="m">7x = 0 ⇒ x = 0</span><br><span class="m">6x + 42 = 0 ⇒ 6x = −42 ⇒ x = −7</span><br><b>Отг.:</b> <span class="m">x<sub>1</sub> = 0, x<sub>2</sub> = −7</span></div></div>
+
+    <div class="card"><div class="q">11) <span class="m">−5x(3 − 2x) = 0</span></div><button class="btn" onclick="tg(this)">Покажи решението</button>
+      <div class="sol"><span class="m">−5x = 0 ⇒ x = 0</span><br><span class="m">3 − 2x = 0 ⇒ −2x = −3 ⇒ x = 1,5</span><br><b>Отг.:</b> <span class="m">x<sub>1</sub> = 0, x<sub>2</sub> = 1,5</span></div></div>
+
+    <div class="card"><div class="q">12) Сборът на корените на <span class="m">(−x + 9)(18 − 2x) = 0</span> е: А) −18 &nbsp;Б) 0 &nbsp;В) 9 &nbsp;Г) 18</div><button class="btn" onclick="tg(this)">Покажи решението</button>
+      <div class="sol"><span class="m">−x + 9 = 0 ⇒ x<sub>1</sub> = 9</span><br><span class="m">18 − 2x = 0 ⇒ −2x = −18 ⇒ x<sub>2</sub> = 9</span><br>Двата корена съвпадат: <span class="m">x<sub>1</sub> + x<sub>2</sub> = 9 + 9 = 18</span>.<br><b>Отг.:</b> Г) 18</div></div>
+  </div>
+
+  <div class="group-title">Група 2. Изнасяне на общ множител</div>
+  <div class="grid">
+    <div class="card"><div class="q">13) <span class="m">3x² + x = 0</span></div><button class="btn" onclick="tg(this)">Покажи решението</button>
+      <div class="sol"><span class="m">x(3x + 1) = 0</span><br><span class="m">x = 0</span> или <span class="m">3x + 1 = 0 ⇒ x = −<span class="fr"><span>1</span><span>3</span></span></span><br><b>Отг.:</b> <span class="m">x<sub>1</sub> = 0, x<sub>2</sub> = −<span class="fr"><span>1</span><span>3</span></span></span></div></div>
+
+    <div class="card"><div class="q">14) <span class="m">5x − 9x² = 0</span></div><button class="btn" onclick="tg(this)">Покажи решението</button>
+      <div class="sol"><span class="m">x(5 − 9x) = 0</span><br><span class="m">x = 0</span> или <span class="m">5 − 9x = 0 ⇒ x = <span class="fr"><span>5</span><span>9</span></span></span><br><b>Отг.:</b> <span class="m">x<sub>1</sub> = 0, x<sub>2</sub> = <span class="fr"><span>5</span><span>9</span></span></span></div></div>
+
+    <div class="card"><div class="q">15) <span class="m">x² + 0,06x = 0</span></div><button class="btn" onclick="tg(this)">Покажи решението</button>
+      <div class="sol"><span class="m">x(x + 0,06) = 0</span><br><b>Отг.:</b> <span class="m">x<sub>1</sub> = 0, x<sub>2</sub> = −0,06</span></div></div>
+
+    <div class="card"><div class="q">16) <span class="m">5x² = x</span></div><button class="btn" onclick="tg(this)">Покажи решението</button>
+      <div class="sol"><span class="m">5x² − x = 0 ⇒ x(5x − 1) = 0</span><br><span class="m">x = 0</span> или <span class="m">5x − 1 = 0 ⇒ x = <span class="fr"><span>1</span><span>5</span></span></span><br><b>Отг.:</b> <span class="m">x<sub>1</sub> = 0, x<sub>2</sub> = <span class="fr"><span>1</span><span>5</span></span></span></div></div>
+
+    <div class="card"><div class="q">17) <span class="m">27x² = −27x</span></div><button class="btn" onclick="tg(this)">Покажи решението</button>
+      <div class="sol"><span class="m">27x² + 27x = 0 ⇒ 27x(x + 1) = 0</span><br><span class="m">x = 0</span> или <span class="m">x + 1 = 0</span><br><b>Отг.:</b> <span class="m">x<sub>1</sub> = 0, x<sub>2</sub> = −1</span></div></div>
+
+    <div class="card"><div class="q">18) <span class="m">x − 7 = (x − 7)²</span></div><button class="btn" onclick="tg(this)">Покажи решението</button>
+      <div class="sol"><span class="m">(x − 7)² − (x − 7) = 0</span><br><span class="m">(x − 7)(x − 7 − 1) = 0 ⇒ (x − 7)(x − 8) = 0</span><br><b>Отг.:</b> <span class="m">x<sub>1</sub> = 7, x<sub>2</sub> = 8</span></div></div>
+
+    <div class="card"><div class="q">19) <span class="m">x² − 5x = 0</span></div><button class="btn" onclick="tg(this)">Покажи решението</button>
+      <div class="sol"><span class="m">x(x − 5) = 0</span><br><b>Отг.:</b> <span class="m">x<sub>1</sub> = 0, x<sub>2</sub> = 5</span></div></div>
+
+    <div class="card"><div class="q">20) <span class="m">4x² + 25x = 0</span></div><button class="btn" onclick="tg(this)">Покажи решението</button>
+      <div class="sol"><span class="m">x(4x + 25) = 0</span><br><span class="m">4x + 25 = 0 ⇒ x = −<span class="fr"><span>25</span><span>4</span></span> = −6,25</span><br><b>Отг.:</b> <span class="m">x<sub>1</sub> = 0, x<sub>2</sub> = −6,25</span></div></div>
+
+    <div class="card"><div class="q">21) <span class="m">3(x + 5) − x(x + 5) = 0</span></div><button class="btn" onclick="tg(this)">Покажи решението</button>
+      <div class="sol">Общ множител <span class="m">(x + 5)</span>: <span class="m">(x + 5)(3 − x) = 0</span><br><b>Отг.:</b> <span class="m">x<sub>1</sub> = −5, x<sub>2</sub> = 3</span></div></div>
+  </div>
+
+  <div class="group-title">Група 3. Множител, който винаги е положителен</div>
+  <div class="grid">
+    <div class="card"><div class="q">22) <span class="m">(x² + 1)(x − 7) = 0</span></div><button class="btn" onclick="tg(this)">Покажи решението</button>
+      <div class="sol"><span class="m">x² + 1 &gt; 0</span> за всяко <span class="m">x</span> ⇒ <span class="m">x − 7 = 0</span><br><b>Отг.:</b> <span class="m">x = 7</span></div></div>
+
+    <div class="card"><div class="q">23) <span class="m">(7x + 14)(2x² + 6) = 0</span></div><button class="btn" onclick="tg(this)">Покажи решението</button>
+      <div class="sol"><span class="m">2x² + 6 &gt; 0</span> за всяко <span class="m">x</span> ⇒ <span class="m">7x + 14 = 0</span><br><b>Отг.:</b> <span class="m">x = −2</span></div></div>
+
+    <div class="card"><div class="q">24) <span class="m">(x² + 1)(x + 2) = 0</span></div><button class="btn" onclick="tg(this)">Покажи решението</button>
+      <div class="sol"><span class="m">x² + 1 &gt; 0</span> ⇒ <span class="m">x + 2 = 0</span><br><b>Отг.:</b> <span class="m">x = −2</span></div></div>
+
+    <div class="card"><div class="q">25) <span class="m">(6x + 1)(2x² + 1) = 0</span></div><button class="btn" onclick="tg(this)">Покажи решението</button>
+      <div class="sol"><span class="m">2x² + 1 &gt; 0</span> ⇒ <span class="m">6x + 1 = 0</span><br><b>Отг.:</b> <span class="m">x = −<span class="fr"><span>1</span><span>6</span></span></span></div></div>
+
+    <div class="card"><div class="q">26) <span class="m">x(−x − 5)(3 + x²) = 0</span></div><button class="btn" onclick="tg(this)">Покажи решението</button>
+      <div class="sol"><span class="m">3 + x² &gt; 0</span> ⇒ <span class="m">x = 0</span> или <span class="m">−x − 5 = 0 ⇒ x = −5</span><br><b>Отг.:</b> <span class="m">x<sub>1</sub> = 0, x<sub>2</sub> = −5</span></div></div>
+
+    <div class="card"><div class="q">27) <span class="m">−4x(1 − x)(x² + 0,001) = 0</span></div><button class="btn" onclick="tg(this)">Покажи решението</button>
+      <div class="sol"><span class="m">x² + 0,001 &gt; 0</span> ⇒ <span class="m">−4x = 0</span> или <span class="m">1 − x = 0</span><br><b>Отг.:</b> <span class="m">x<sub>1</sub> = 0, x<sub>2</sub> = 1</span></div></div>
+
+    <div class="card"><div class="q">28) Средноаритметичното на корените на <span class="m">3x(6 − 2x)(6 + x) = 0</span> е: А) −1,5 &nbsp;Б) −1 &nbsp;В) 0 &nbsp;Г) 4,5</div><button class="btn" onclick="tg(this)">Покажи решението</button>
+      <div class="sol"><span class="m">3x = 0 ⇒ x = 0</span>; <span class="m">6 − 2x = 0 ⇒ x = 3</span>; <span class="m">6 + x = 0 ⇒ x = −6</span><br>Средноаритметично: <span class="m">(0 + 3 − 6) : 3 = −3 : 3 = −1</span><br><b>Отг.:</b> Б) −1</div></div>
+  </div>
+
+  <div class="group-title">Група 4. Разлика на квадрати a² − b² = (a − b)(a + b)</div>
+  <div class="grid">
+    <div class="card"><div class="q">29) <span class="m">x² − 25 = 0</span></div><button class="btn" onclick="tg(this)">Покажи решението</button>
+      <div class="sol"><span class="m">(x − 5)(x + 5) = 0</span><br><b>Отг.:</b> <span class="m">x<sub>1</sub> = 5, x<sub>2</sub> = −5</span></div></div>
+
+    <div class="card"><div class="q">30) <span class="m">64 − x² = 0</span></div><button class="btn" onclick="tg(this)">Покажи решението</button>
+      <div class="sol"><span class="m">(8 − x)(8 + x) = 0</span><br><b>Отг.:</b> <span class="m">x<sub>1</sub> = 8, x<sub>2</sub> = −8</span></div></div>
+
+    <div class="card"><div class="q">31) <span class="m">49x² − 1 = 0</span></div><button class="btn" onclick="tg(this)">Покажи решението</button>
+      <div class="sol"><span class="m">(7x)² − 1² = 0 ⇒ (7x − 1)(7x + 1) = 0</span><br><b>Отг.:</b> <span class="m">x<sub>1</sub> = <span class="fr"><span>1</span><span>7</span></span>, x<sub>2</sub> = −<span class="fr"><span>1</span><span>7</span></span></span></div></div>
+
+    <div class="card"><div class="q">32) <span class="m">4x² − (x − 5)² = 0</span></div><button class="btn" onclick="tg(this)">Покажи решението</button>
+      <div class="sol"><span class="m">(2x)² − (x − 5)² = 0</span><br><span class="m">(2x − x + 5)(2x + x − 5) = 0</span><br><span class="m">(x + 5)(3x − 5) = 0</span><br><b>Отг.:</b> <span class="m">x<sub>1</sub> = −5, x<sub>2</sub> = <span class="fr"><span>5</span><span>3</span></span></span></div></div>
+
+    <div class="card"><div class="q">33) <span class="m">(2x + 3)² − (4x − 1)² = 0</span></div><button class="btn" onclick="tg(this)">Покажи решението</button>
+      <div class="sol"><span class="m">(2x + 3 − 4x + 1)(2x + 3 + 4x − 1) = 0</span><br><span class="m">(4 − 2x)(6x + 2) = 0</span><br><span class="m">4 − 2x = 0 ⇒ x = 2</span>; <span class="m">6x + 2 = 0 ⇒ x = −<span class="fr"><span>1</span><span>3</span></span></span><br><b>Отг.:</b> <span class="m">x<sub>1</sub> = 2, x<sub>2</sub> = −<span class="fr"><span>1</span><span>3</span></span></span></div></div>
+
+    <div class="card"><div class="q">34) <span class="m">x² − 4 = 0</span></div><button class="btn" onclick="tg(this)">Покажи решението</button>
+      <div class="sol"><span class="m">(x − 2)(x + 2) = 0</span><br><b>Отг.:</b> <span class="m">x<sub>1</sub> = 2, x<sub>2</sub> = −2</span></div></div>
+
+    <div class="card"><div class="q">35) <span class="m">81 − x² = 0</span></div><button class="btn" onclick="tg(this)">Покажи решението</button>
+      <div class="sol"><span class="m">(9 − x)(9 + x) = 0</span><br><b>Отг.:</b> <span class="m">x<sub>1</sub> = 9, x<sub>2</sub> = −9</span></div></div>
+
+    <div class="card"><div class="q">36) <span class="m">36x² − 1 = 0</span></div><button class="btn" onclick="tg(this)">Покажи решението</button>
+      <div class="sol"><span class="m">(6x − 1)(6x + 1) = 0</span><br><b>Отг.:</b> <span class="m">x<sub>1</sub> = <span class="fr"><span>1</span><span>6</span></span>, x<sub>2</sub> = −<span class="fr"><span>1</span><span>6</span></span></span></div></div>
+
+    <div class="card"><div class="q">37) <span class="m">(x + 7)² − x² = 0</span></div><button class="btn" onclick="tg(this)">Покажи решението</button>
+      <div class="sol"><span class="m">(x + 7 − x)(x + 7 + x) = 0</span><br><span class="m">7(2x + 7) = 0</span> – първият множител е 7 ≠ 0<br><span class="m">2x + 7 = 0 ⇒ x = −3,5</span><br><b>Отг.:</b> <span class="m">x = −3,5</span></div></div>
+  </div>
+
+  <div class="group-title">Група 5. Съпоставяне</div>
+  <div class="card">
+    <div class="q">38) За всяко от уравненията А), Б), В) и Г) намерете номера, срещу който са дадени корените му.</div>
+    <table class="match">
+      <tr><td>А) <span class="m">(x + 5)(7x − 21) = 0</span></td><td>(1) <span class="m">x = <span class="fr"><span>1</span><span>14</span></span></span></td></tr>
+      <tr><td>Б) <span class="m">x² − 7x = 0</span></td><td>(2) <span class="m">x<sub>1</sub> = −2018</span> или <span class="m">x<sub>2</sub> = 3</span></td></tr>
+      <tr><td>В) <span class="m">(x² + 2018)(x − 3) = 0</span></td><td>(3) <span class="m">x<sub>1</sub> = 0</span> или <span class="m">x<sub>2</sub> = 7</span></td></tr>
+      <tr><td>Г) <span class="m">(7x − 1)² − 49x² = 0</span></td><td>(4) <span class="m">x = 3</span></td></tr>
+      <tr><td></td><td>(5) <span class="m">x<sub>1</sub> = 0</span> или <span class="m">x<sub>2</sub> = <span class="fr"><span>1</span><span>7</span></span></span></td></tr>
+      <tr><td></td><td>(6) <span class="m">x<sub>1</sub> = −5</span> или <span class="m">x<sub>2</sub> = 3</span></td></tr>
+    </table>
+    <button class="btn" onclick="tg(this)">Покажи решението</button>
+    <div class="sol">
+      А) <span class="m">x + 5 = 0</span> или <span class="m">7x − 21 = 0</span> ⇒ <span class="m">−5</span> и <span class="m">3</span> → <b>(6)</b><br>
+      Б) <span class="m">x(x − 7) = 0</span> ⇒ <span class="m">0</span> и <span class="m">7</span> → <b>(3)</b><br>
+      В) <span class="m">x² + 2018 &gt; 0</span> ⇒ само <span class="m">x = 3</span> → <b>(4)</b><br>
+      Г) <span class="m">(7x − 1 − 7x)(7x − 1 + 7x) = 0 ⇒ −1 · (14x − 1) = 0 ⇒ x = <span class="fr"><span>1</span><span>14</span></span></span> → <b>(1)</b><br>
+      <b>Отг.:</b> А – 6, Б – 3, В – 4, Г – 1
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <div class="sf-logo" aria-hidden="true">∑</div>
+        <div class="sf-brand-text">
+          <div class="sf-name">Мат Зона</div>
+          <div class="sf-tagline">Образователен портал по математика</div>
+        </div>
+      </div>
+      <ul class="sf-links" aria-label="Навигация във футъра">
+        <li><a href="../index.html">Начало</a></li>
+        <li><a href="../7-klas/index.html">7. клас</a></li>
+        <li><a href="../8-klas/index.html">8. клас</a></li>
+        <li><a href="../9-klas/index.html">9. клас</a></li>
+        <li><a href="../11-klas/index.html">11. клас</a></li>
+      </ul>
+    </div>
+    <div class="sf-copy">© 2026 Даниела Петрова · Учебни материали с образователна цел</div>
+  </div>
+</footer>
+
+<script>
+  function tg(btn){
+    const s = btn.nextElementSibling;
+    s.classList.toggle('show');
+    btn.textContent = s.classList.contains('show') ? 'Скрий решението' : 'Покажи решението';
+  }
+  function toggleAll(show){
+    document.querySelectorAll('#zadachi .sol').forEach(s=>s.classList.toggle('show',show));
+    document.querySelectorAll('#zadachi .card .btn').forEach(b=>b.textContent = show ? 'Скрий решението' : 'Покажи решението');
+  }
+
+  // ---- Тест ----
+  const quizQs = document.querySelectorAll('[data-quiz]');
+  const scoreEl = document.getElementById('score');
+  let score = 0;
+  function updateScore(){ scoreEl.textContent = 'Верни отговори: ' + score + ' / ' + quizQs.length; }
+  quizQs.forEach(q => {
+    const fb = q.querySelector('.fb'); fb.dataset.text = fb.innerHTML;
+    q.querySelectorAll('.opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (q.dataset.done) return;
+        q.dataset.done = '1';
+        const correct = btn.hasAttribute('data-ok');
+        if (correct) score++;
+        q.querySelectorAll('.opt').forEach(b => {
+          b.disabled = true;
+          if (b.hasAttribute('data-ok')) b.classList.add('ok');
+        });
+        if (!correct) btn.classList.add('bad');
+        fb.innerHTML = (correct ? '<b style="color:#3f8a55">Вярно!</b> ' : '<b style="color:var(--red)">Грешно.</b> ') + fb.dataset.text;
+        fb.classList.remove('hidden');
+        updateScore();
+      });
+    });
+  });
+  document.getElementById('resetQuiz').addEventListener('click', () => {
+    score = 0;
+    quizQs.forEach(q => {
+      delete q.dataset.done;
+      q.querySelectorAll('.opt').forEach(b => { b.disabled = false; b.classList.remove('ok','bad'); });
+      const fb = q.querySelector('.fb'); fb.classList.add('hidden'); fb.innerHTML = fb.dataset.text;
+    });
+    updateScore();
+  });
+
+  // ---- Вярно или грешно ----
+  document.querySelectorAll('[data-tf]').forEach(q => {
+    const fb = q.querySelector('.fb'); const text = fb.innerHTML;
+    q.querySelectorAll('.opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const ok = btn.dataset.v === q.dataset.tf;
+        q.querySelectorAll('.opt').forEach(b => b.classList.remove('ok','bad'));
+        btn.classList.add(ok ? 'ok' : 'bad');
+        fb.innerHTML = (ok ? '<b style="color:#3f8a55">Правилно!</b> ' : '<b style="color:var(--red)">Не е правилно.</b> ') + text;
+        fb.classList.remove('hidden');
+      });
+    });
+  });
+</script>
+<script src="../urok.js?v=20261129" defer></script>
+<script src="../totop.js?v=20261126m" defer></script>
+</body>
+</html>
