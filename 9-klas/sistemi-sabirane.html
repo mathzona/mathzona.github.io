@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Решаване на системи линейни уравнения чрез събиране – урок за 9 клас</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#2f5f9e; --blue-dark:#24497a; --line:#d6dde6; --bg:#f3f5f8; --card:#ffffff;
+    --soft:#eef2f7; --green:#3f8a55; --green-bg:#e8f4ec; --red:#b8433a; --red-bg:#fbeaea; --text:#2b2f36;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:"Merriweather",Georgia,"Times New Roman",serif;line-height:1.65;font-size:17px}
+  .wrap{padding:24px 18px 60px}
+  h1{font-size:2.1em;color:var(--blue);text-align:center;margin:.2em 0 .6em;line-height:1.25}
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 26px;margin-bottom:24px;scroll-margin-top:70px}
+  h2{font-size:1.45em;margin:0 0 16px;padding-bottom:8px;border-bottom:2px solid var(--blue-dark)}
+  h3{color:var(--blue);font-size:1.15em;margin:22px 0 8px}
+  .note{background:var(--soft);border-left:5px solid var(--blue-dark);border-radius:6px;padding:12px 16px;margin:12px 0}
+  .note.green{border-left-color:var(--green);background:var(--green-bg)}
+  .note.red{border-left-color:var(--red);background:var(--red-bg)}
+  table{width:100%;border-collapse:collapse;margin:12px 0}
+  th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:middle}
+  th{background:#e9eef5}
+  /* математика */
+  .sys{display:inline-flex;flex-direction:column;border-left:2px solid #333;padding:2px 0 2px 8px;margin:4px 6px;vertical-align:middle;white-space:nowrap;line-height:1.9}
+  .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.9em;line-height:1.25;margin:0 2px}
+  .fr>span:first-child{border-bottom:1px solid currentColor;padding:0 3px}
+  .fr>span:last-child{padding:0 3px}
+  .eq{display:inline-block;margin:0 6px;font-weight:700;color:var(--blue-dark)}
+  .math-line{margin:8px 0;overflow-x:auto;padding:2px 0}
+  .ans{font-weight:700;color:var(--green)}
+  .step{margin:6px 0}
+  .task{border-top:1px solid var(--line);padding:14px 0}
+  .task:first-of-type{border-top:none}
+  .task-title{font-weight:700}
+  /* бутони */
+  .btn{font-family:"Merriweather",Georgia,serif;font-size:.95em;background:#fff;color:var(--blue);border:1.5px solid #9aa7b8;border-radius:10px;padding:8px 18px;cursor:pointer;margin:6px 8px 6px 0}
+  .btn:hover{background:#eef3fa}
+  .hidden{display:none}
+  .reveal{margin-top:8px;border-left:5px solid var(--green);background:var(--soft);border-radius:6px;padding:10px 16px}
+  /* тест */
+  .q{padding:14px 0;border-bottom:1px solid var(--line)}
+  .q:last-of-type{border-bottom:none}
+  .opts{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+  .opt{font-family:"Merriweather",Georgia,serif;font-size:1em;background:#fff;border:1.5px solid #9aa7b8;border-radius:10px;padding:8px 18px;cursor:pointer;color:var(--text)}
+  .opt:hover{background:#f2f5f9}
+  .opt.ok{background:var(--green-bg);border-color:var(--green);color:var(--green);font-weight:700}
+  .opt.bad{background:var(--red-bg);border-color:var(--red);color:var(--red)}
+  .opt:disabled{cursor:default}
+  .fb{margin-top:8px;font-size:.95em}
+  .score{font-family:"Roboto",Arial,sans-serif;font-weight:500;background:#e9eef5;border-radius:10px;padding:10px 14px;margin-top:14px;display:inline-block}
+  @media (max-width:640px){
+    body{font-size:15.5px} section{padding:16px 14px} h1{font-size:1.6em}
+    th,td{padding:6px 7px}
+  }
+</style>
+<link rel="stylesheet" href="../footer.css?v=20261126m">
+<link rel="stylesheet" href="../urok.css?v=20261129">
+</head>
+<body>
+<div class="bg" id="bg" aria-hidden="true" data-sym='["ax + by = c", "3x + 5y = 2", "2x − 5y = 18", "5x = 20", "(x; y)", "(4; −2)", "НОК(3; 2) = 6", "/·(−2)", "0 = 0", "0 = 5", "x + y = 10", "x − y = 4", "2x = 14", "u = x + y", "v = x − y", "−3y + 3y = 0", "4x + 3y = 1", "⇔"]'></div>
+<div class="wrap urok">
+<nav class="snav" aria-label="Главно меню">
+  <a href="../index.html">Начало</a>
+  <a href="index.html">9. клас</a>
+</nav>
+<h1 style="text-align: center;">Решаване на системи линейни уравнения чрез събиране</h1>
+<nav class="tnav" aria-label="Съдържание на урока">
+<a href="#teoria">Теория</a><a href="#resheni">Решени задачи</a><a href="#test">Тест</a><a href="#vqrno">Вярно или грешно</a><a href="#uprajnenie">Упражнение</a>
+</nav>
+
+  <!-- ===================== 1. ТЕОРИЯ ===================== -->
+  <section id="teoria">
+    <h2>1. Накратко от теорията</h2>
+
+    <div class="note">
+      Решаването чрез <b>заместване</b> понякога е неудобно – при изразяване на едно неизвестно се получават дроби или ирационални изрази. Методът <b>чрез събиране</b> е по-рационален, когато коефициентите са удобни.
+    </div>
+
+    <div class="note">
+      <b>Теорема.</b> Ако към едното уравнение на система прибавим другото, умножено с произволно, различно от 0 число, то полученото уравнение и кое да е уравнение на дадената система образуват система, <b>еквивалентна</b> на дадената.
+    </div>
+
+    <div class="note green">
+      <b>Идеята:</b> при събирането на двете уравнения едно от неизвестните да се <b>елиминира</b> (да изчезне). За целта коефициентите пред него трябва да са <b>противоположни числа</b>.<br>
+      Пример: <span class="sys"><span>3x + 5y = 2</span><span>2x − 5y = 18</span></span> → събираме: 5x = 20 → x = 4 → 3·4 + 5y = 2 → y = −2. Решение: <span class="ans">(4; −2)</span>
+    </div>
+
+    <h3>Алгоритъм</h3>
+    <table>
+      <tr><th style="width:50%">Действие</th><th>Пример</th></tr>
+      <tr><td><b>1.</b> Привеждаме системата в основен вид ax + by = c (махаме скоби и знаменатели).</td>
+          <td><span class="sys"><span><span class="fr"><span>x</span><span>3</span></span> + <span class="fr"><span>y</span><span>4</span></span> = <span class="fr"><span>1</span><span>12</span></span> &nbsp;/·12</span><span>5x − 2y = 7</span></span> <span class="eq">⇔</span> <span class="sys"><span>4x + 3y = 1</span><span>5x − 2y = 7</span></span></td></tr>
+      <tr><td><b>2.</b> Избираме неизвестно за елиминиране. Намираме НОК на коефициентите пред него и умножаваме уравненията така, че коефициентите да станат противоположни.</td>
+          <td>За y: НОК(3; 2) = 6 → умножаваме с 2 и с 3:<br><span class="sys"><span>8x + 6y = 2</span><span>15x − 6y = 21</span></span></td></tr>
+      <tr><td><b>3.</b> Събираме двете уравнения.</td><td>23x = 23</td></tr>
+      <tr><td><b>4.</b> Решаваме уравнението с едно неизвестно.</td><td>x = 1</td></tr>
+      <tr><td><b>5.</b> Заместваме в едно от уравненията и намираме другото неизвестно.</td><td>4·1 + 3y = 1 → y = −1</td></tr>
+      <tr><td><b>6.</b> Записваме решението като наредена двойка.</td><td><span class="ans">(1; −1)</span></td></tr>
+    </table>
+
+    <div class="note red">
+      <b>Внимание – специални случаи.</b> Ако след събирането изчезнат <i>и двете</i> неизвестни:<br>
+      • получим <b>0 = число ≠ 0</b> → системата е <b>несъвместима</b> (няма решение, правите са успоредни);<br>
+      • получим <b>0 = 0</b> → системата е <b>неопределена</b> (безброй много решения, правите съвпадат).
+    </div>
+
+    <h3>Метод чрез полагане (въвеждане на нови неизвестни)</h3>
+    <div class="note">
+      Ако в двете уравнения многократно се повтарят едни и същи изрази с x и y, ги заменяме с нови неизвестни (напр. u и v), решаваме по-простата система за u и v и след това се връщаме в полагането, за да намерим x и y.
+    </div>
+
+    <div class="note green">
+      <b>Запомнете!</b> Решаването чрез <b>събиране</b> се извършва, като умножаваме уравненията с подходящо число така, че коефициентите пред едното неизвестно да станат противоположни числа с модул, равен на най-малкото общо кратно на първоначалните коефициенти.
+    </div>
+  </section>
+
+  <!-- ===================== 2. РЕШЕНИ ЗАДАЧИ ===================== -->
+  <section id="resheni">
+    <h2>2. Решени задачи</h2>
+
+    <div class="task">
+      <div class="task-title">Задача 1. Решете системата: <span class="sys"><span>4x − 7y = −1</span><span>5x + 7y = −17</span></span></div>
+      <div class="step">Коефициентите пред y са −7 и 7 – противоположни. Събираме уравненията:</div>
+      <div class="math-line">4x − 7y + 5x + 7y = −1 + (−17) &nbsp;→&nbsp; 9x = −18 &nbsp;→&nbsp; x = −2</div>
+      <div class="step">Заместваме в първото: 4·(−2) − 7y = −1 → −8 − 7y = −1 → −7y = 7 → y = −1.</div>
+      <div class="step">Решение: <span class="ans">(−2; −1)</span></div>
+    </div>
+
+    <div class="task">
+      <div class="task-title">Задача 2. Решете системата: <span class="sys"><span>12x + 7y = 5</span><span>16x + 9y = 7</span></span></div>
+      <div class="step">Елиминираме x. НОК(12; 16) = 48. Тъй като 48 : 12 = 4 и 48 : 16 = 3, умножаваме първото уравнение с (−4), а второто с 3:</div>
+      <div class="math-line"><span class="sys"><span>−48x − 28y = −20</span><span>48x + 27y = 21</span></span> → събираме: −y = 1 → y = −1</div>
+      <div class="step">Заместваме: 12x + 7·(−1) = 5 → 12x = 12 → x = 1.</div>
+      <div class="step">Решение: <span class="ans">(1; −1)</span></div>
+    </div>
+
+    <div class="task">
+      <div class="task-title">Задача 3. Решете системата: <span class="sys"><span>14x + 8y = 10</span><span>21x + 12y = 15</span></span></div>
+      <div class="step">Делим първото уравнение на 2, а второто на 3:</div>
+      <div class="math-line"><span class="sys"><span>7x + 4y = 5</span><span>7x + 4y = 5</span></span></div>
+      <div class="step">Умножаваме първото с (−1) и събираме: 0·x + 0·y = 0, т.е. <b>0 = 0</b>.</div>
+      <div class="step">Двете уравнения са еднакви → системата е <span class="ans">неопределена</span> (безброй много решения). Решенията са двойките <span class="ans">(x; <span class="fr"><span>5 − 7x</span><span>4</span></span>)</span>, x ∈ ℝ.</div>
+    </div>
+
+    <div class="task">
+      <div class="task-title">Задача 4. Решете системата: <span class="sys"><span>(x − 1)(y + 3) − x(y + 1) = 2</span><span>4x − 3y = 13</span></span></div>
+      <div class="step">Разкриваме скобите в първото уравнение:</div>
+      <div class="math-line">xy + 3x − y − 3 − xy − x = 2 &nbsp;→&nbsp; 2x − y = 5</div>
+      <div class="math-line"><span class="sys"><span>2x − y = 5 &nbsp;/·(−2)</span><span>4x − 3y = 13</span></span> <span class="eq">⇔</span> <span class="sys"><span>−4x + 2y = −10</span><span>4x − 3y = 13</span></span> → събираме: −y = 3 → y = −3</div>
+      <div class="step">Заместваме: 2x − (−3) = 5 → 2x = 2 → x = 1.</div>
+      <div class="step">Решение: <span class="ans">(1; −3)</span></div>
+    </div>
+
+    <div class="task">
+      <div class="task-title">Задача 5. Решете системата: <span class="sys"><span><span class="fr"><span>x</span><span>2</span></span> − <span class="fr"><span>y</span><span>3</span></span> = <span class="fr"><span>5</span><span>6</span></span></span><span>(x − 3)² + 2y = x² − 5</span></span></div>
+      <div class="step">Първото уравнение умножаваме с 6: 3x − 2y = 5.</div>
+      <div class="step">Второто: x² − 6x + 9 + 2y = x² − 5 → −6x + 2y = −14 → (делим на −2) 3x − y = 7.</div>
+      <div class="math-line"><span class="sys"><span>3x − 2y = 5 &nbsp;/·(−1)</span><span>3x − y = 7</span></span> <span class="eq">⇔</span> <span class="sys"><span>−3x + 2y = −5</span><span>3x − y = 7</span></span> → събираме: y = 2</div>
+      <div class="step">Заместваме: 3x − 2 = 7 → x = 3.</div>
+      <div class="step">Решение: <span class="ans">(3; 2)</span></div>
+    </div>
+
+    <div class="task">
+      <div class="task-title">Задача 6. Решете системата: <span class="sys"><span>(x + y)² − x(2y + x + 3) = y(y − 5) + 25</span><span>3x + 2y = 10</span></span></div>
+      <div class="step">Разкриваме скобите в първото уравнение:</div>
+      <div class="math-line">x² + 2xy + y² − 2xy − x² − 3x = y² − 5y + 25 &nbsp;→&nbsp; y² − 3x = y² − 5y + 25 &nbsp;→&nbsp; −3x + 5y = 25</div>
+      <div class="math-line"><span class="sys"><span>−3x + 5y = 25</span><span>3x + 2y = 10</span></span> → коефициентите пред x са противоположни; събираме: 7y = 35 → y = 5</div>
+      <div class="step">Заместваме: 3x + 10 = 10 → x = 0.</div>
+      <div class="step">Решение: <span class="ans">(0; 5)</span></div>
+    </div>
+
+    <div class="task">
+      <div class="task-title">Задача 7 (полагане). Решете системата: <span class="sys"><span>2·<span class="fr"><span>x + y − 2</span><span>5</span></span> + 3·<span class="fr"><span>3x − y + 2</span><span>2</span></span> = 13</span><span>3·<span class="fr"><span>x + y − 2</span><span>5</span></span> − <span class="fr"><span>3x − y + 2</span><span>2</span></span> = 3</span></span></div>
+      <div class="step">Изразите <span class="fr"><span>x + y − 2</span><span>5</span></span> и <span class="fr"><span>3x − y + 2</span><span>2</span></span> се повтарят. Полагаме u = <span class="fr"><span>x + y − 2</span><span>5</span></span>, v = <span class="fr"><span>3x − y + 2</span><span>2</span></span>:</div>
+      <div class="math-line"><span class="sys"><span>2u + 3v = 13</span><span>3u − v = 3 &nbsp;/·3</span></span> <span class="eq">⇔</span> <span class="sys"><span>2u + 3v = 13</span><span>9u − 3v = 9</span></span> → събираме: 11u = 22 → u = 2, v = 3u − 3 = 3</div>
+      <div class="step">Връщаме се в полагането:</div>
+      <div class="math-line"><span class="sys"><span><span class="fr"><span>x + y − 2</span><span>5</span></span> = 2</span><span><span class="fr"><span>3x − y + 2</span><span>2</span></span> = 3</span></span> <span class="eq">⇔</span> <span class="sys"><span>x + y = 12</span><span>3x − y = 4</span></span> → събираме: 4x = 16 → x = 4, y = 8</div>
+      <div class="step">Решение: <span class="ans">(4; 8)</span></div>
+    </div>
+
+    <div class="task">
+      <div class="task-title">Задача 8 (полагане). Решете системата: <span class="sys"><span>3(x + y − 2) + <span class="fr"><span>x − y</span><span>4</span></span> = 1</span><span>2(x + y − 2) − 3·<span class="fr"><span>x − y</span><span>4</span></span> = −3</span></span></div>
+      <div class="step">Полагаме u = x + y − 2, v = <span class="fr"><span>x − y</span><span>4</span></span>:</div>
+      <div class="math-line"><span class="sys"><span>3u + v = 1 &nbsp;/·3</span><span>2u − 3v = −3</span></span> <span class="eq">⇔</span> <span class="sys"><span>9u + 3v = 3</span><span>2u − 3v = −3</span></span> → събираме: 11u = 0 → u = 0, v = 1</div>
+      <div class="step">Връщаме се: x + y − 2 = 0 и <span class="fr"><span>x − y</span><span>4</span></span> = 1, т.е.</div>
+      <div class="math-line"><span class="sys"><span>x + y = 2</span><span>x − y = 4</span></span> → събираме: 2x = 6 → x = 3, y = −1</div>
+      <div class="step">Решение: <span class="ans">(3; −1)</span></div>
+    </div>
+  </section>
+
+  <!-- ===================== 3. ТЕСТ ===================== -->
+  <section id="test">
+    <h2>3. Кратък тест</h2>
+    <p style="margin-top:0">Избери отговор – веднага ще видиш дали е верен.</p>
+
+    <div class="q" data-quiz>
+      <div>1. Какво получаваме, ако съберем уравненията на системата <span class="sys"><span>2x + 3y = 7</span><span>4x − 3y = 5</span></span>?</div>
+      <div class="opts">
+        <button class="opt">6x = 2</button><button class="opt" data-ok>6x = 12</button><button class="opt">6y = 12</button><button class="opt">2x = 12</button>
+      </div>
+      <div class="fb hidden">−3y и 3y се унищожават: 2x + 4x = 7 + 5 → 6x = 12.</div>
+    </div>
+
+    <div class="q" data-quiz>
+      <div>2. С кое число трябва да умножим второто уравнение на <span class="sys"><span>3x + 4y = 10</span><span>x + 2y = 4</span></span>, за да елиминираме y при събиране?</div>
+      <div class="opts">
+        <button class="opt">2</button><button class="opt" data-ok>−2</button><button class="opt">4</button><button class="opt">−3</button>
+      </div>
+      <div class="fb hidden">Трябва 2y да стане −4y, противоположно на 4y → умножаваме с −2.</div>
+    </div>
+
+    <div class="q" data-quiz>
+      <div>3. Решението на системата <span class="sys"><span>x + y = 10</span><span>x − y = 4</span></span> е:</div>
+      <div class="opts">
+        <button class="opt">(6; 4)</button><button class="opt" data-ok>(7; 3)</button><button class="opt">(3; 7)</button><button class="opt">(5; 5)</button>
+      </div>
+      <div class="fb hidden">Събираме: 2x = 14 → x = 7; y = 10 − 7 = 3.</div>
+    </div>
+
+    <div class="q" data-quiz>
+      <div>4. Ако при събиране получим 0 = 9, системата:</div>
+      <div class="opts">
+        <button class="opt">има едно решение</button><button class="opt" data-ok>няма решение</button><button class="opt">има безброй много решения</button><button class="opt">има решение x = 9</button>
+      </div>
+      <div class="fb hidden">0 = 9 е невярно равенство → системата е несъвместима.</div>
+    </div>
+
+    <div class="q" data-quiz>
+      <div>5. НОК на коефициентите пред x в системата <span class="sys"><span>6x + y = 1</span><span>8x − 5y = 3</span></span> е:</div>
+      <div class="opts">
+        <button class="opt">48</button><button class="opt">14</button><button class="opt" data-ok>24</button><button class="opt">2</button>
+      </div>
+      <div class="fb hidden">НОК(6; 8) = 24. Умножаваме първото с 4, а второто с −3.</div>
+    </div>
+
+    <div class="q" data-quiz>
+      <div>6. Системата <span class="sys"><span>2x − y = 3</span><span>−4x + 2y = −6</span></span> е:</div>
+      <div class="opts">
+        <button class="opt">определена</button><button class="opt">несъвместима</button><button class="opt" data-ok>неопределена</button>
+      </div>
+      <div class="fb hidden">Първото ·2 и събираме: 0 = 0 → безброй много решения.</div>
+    </div>
+
+    <div class="q" data-quiz>
+      <div>7. В системата <span class="sys"><span><span class="fr"><span>x + y</span><span>2</span></span> + 3(x − y) = 5</span><span><span class="fr"><span>x + y</span><span>2</span></span> − (x − y) = 1</span></span> е удобно полагането:</div>
+      <div class="opts">
+        <button class="opt">u = x, v = y</button><button class="opt" data-ok>u = <span class="fr"><span>x + y</span><span>2</span></span>, v = x − y</button><button class="opt">u = x + y, v = 3</button>
+      </div>
+      <div class="fb hidden">Полагаме изразите, които се повтарят в двете уравнения.</div>
+    </div>
+
+    <div class="q" data-quiz>
+      <div>8. Решението на системата <span class="sys"><span>5x + 2y = 9</span><span>3x − 2y = 7</span></span> е:</div>
+      <div class="opts">
+        <button class="opt" data-ok>(2; −0,5)</button><button class="opt">(2; 0,5)</button><button class="opt">(1; 2)</button><button class="opt">(−2; 0,5)</button>
+      </div>
+      <div class="fb hidden">Събираме: 8x = 16 → x = 2; 10 + 2y = 9 → y = −0,5.</div>
+    </div>
+
+    <div class="score" id="score">Верни отговори: 0 / 8</div>
+    <div><button class="btn" id="resetQuiz">Започни отначало</button></div>
+  </section>
+
+  <!-- ===================== 4. ВЯРНО ИЛИ ГРЕШНО ===================== -->
+  <section id="vqrno">
+    <h2>4. Вярно или грешно</h2>
+
+    <div class="q" data-tf="1">
+      <div>1. При метода на събиране целта е коефициентите пред едно неизвестно да станат противоположни числа.</div>
+      <div class="opts"><button class="opt" data-v="1">Вярно</button><button class="opt" data-v="0">Грешно</button></div>
+      <div class="fb hidden">Вярно – тогава при събирането това неизвестно изчезва.</div>
+    </div>
+    <div class="q" data-tf="0">
+      <div>2. Можем да умножим уравнение от системата с 0, за да го опростим.</div>
+      <div class="opts"><button class="opt" data-v="1">Вярно</button><button class="opt" data-v="0">Грешно</button></div>
+      <div class="fb hidden">Грешно – числото трябва да е различно от 0, иначе губим уравнението и системата не е еквивалентна.</div>
+    </div>
+    <div class="q" data-tf="1">
+      <div>3. Системата <span class="sys"><span>x + y = 5</span><span>x + y = 7</span></span> няма решение.</div>
+      <div class="opts"><button class="opt" data-v="1">Вярно</button><button class="opt" data-v="0">Грешно</button></div>
+      <div class="fb hidden">Вярно – получаваме 0 = 2, системата е несъвместима.</div>
+    </div>
+    <div class="q" data-tf="0">
+      <div>4. Ако получим 0 = 0, всяка двойка (x; y) е решение на системата.</div>
+      <div class="opts"><button class="opt" data-v="1">Вярно</button><button class="opt" data-v="0">Грешно</button></div>
+      <div class="fb hidden">Грешно – решения са само двойките, които удовлетворяват уравнението (точките от правата).</div>
+    </div>
+    <div class="q" data-tf="1">
+      <div>5. Преди да приложим метода, е добре да махнем скобите и знаменателите.</div>
+      <div class="opts"><button class="opt" data-v="1">Вярно</button><button class="opt" data-v="0">Грешно</button></div>
+      <div class="fb hidden">Вярно – привеждаме системата в основен вид ax + by = c.</div>
+    </div>
+    <div class="q" data-tf="0">
+      <div>6. Методът чрез събиране и методът чрез заместване дават различни решения на една и съща система.</div>
+      <div class="opts"><button class="opt" data-v="1">Вярно</button><button class="opt" data-v="0">Грешно</button></div>
+      <div class="fb hidden">Грешно – решението е едно и също, различен е само пътят.</div>
+    </div>
+  </section>
+
+  <!-- ===================== 5. УПРАЖНЕНИЕ ===================== -->
+  <section id="uprajnenie">
+    <h2>5. Задачи за упражнение</h2>
+    <p style="margin-top:0;color:#555">Опитай първо сам, после виж отговора или подробното решение.</p>
+    <button class="btn" id="showAll">Покажи всички решения</button>
+    <button class="btn" id="hideAll">Скрий всичко</button>
+
+    <div class="task ex">
+      <div class="task-title">1. <span class="sys"><span>x + y = 17</span><span>x − y = 9</span></span></div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> (13; 4)</div>
+      <div class="reveal hidden" data-k="s">
+        Коефициентите пред y са противоположни. Събираме: 2x = 26 → x = 13.<br>
+        Заместваме: 13 + y = 17 → y = 4. Решение: <span class="ans">(13; 4)</span>
+      </div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">2. <span class="sys"><span>3x + 8y = 7</span><span>5x + 2y = −11</span></span></div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> (−3; 2)</div>
+      <div class="reveal hidden" data-k="s">
+        Елиминираме y: НОК(8; 2) = 8 → умножаваме второто уравнение с (−4):<br>
+        <span class="sys"><span>3x + 8y = 7</span><span>−20x − 8y = 44</span></span> → събираме: −17x = 51 → x = −3.<br>
+        Заместваме: 3·(−3) + 8y = 7 → 8y = 16 → y = 2. Решение: <span class="ans">(−3; 2)</span>
+      </div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">3. <span class="sys"><span>5x − 3y = 12</span><span>6y − 10x = 7</span></span></div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> системата няма решение (несъвместима)</div>
+      <div class="reveal hidden" data-k="s">
+        Подреждаме второто: −10x + 6y = 7. Умножаваме първото с 2:<br>
+        <span class="sys"><span>10x − 6y = 24</span><span>−10x + 6y = 7</span></span> → събираме: 0 = 31 – невярно.<br>
+        Системата е <span class="ans">несъвместима</span> – няма решение (правите са успоредни).
+      </div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">4. <span class="sys"><span>2x + 3y = 23</span><span>3x + 7y = 37</span></span></div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> (10; 1)</div>
+      <div class="reveal hidden" data-k="s">
+        Елиминираме x: НОК(2; 3) = 6 → първото ·3, второто ·(−2):<br>
+        <span class="sys"><span>6x + 9y = 69</span><span>−6x − 14y = −74</span></span> → събираме: −5y = −5 → y = 1.<br>
+        Заместваме: 2x + 3 = 23 → x = 10. Решение: <span class="ans">(10; 1)</span>
+      </div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">5. <span class="sys"><span>(x − 3)(y + 4) − (x + 2)(y − 1) = −10</span><span>(2 + x)(3 − y) + (x + 4)(y + 1) = −2</span></span></div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> (−2; −2)</div>
+      <div class="reveal hidden" data-k="s">
+        Първо уравнение: xy + 4x − 3y − 12 − (xy − x + 2y − 2) = −10 → 5x − 5y − 10 = −10 → x − y = 0.<br>
+        Второ уравнение: 6 − 2y + 3x − xy + xy + x + 4y + 4 = −2 → 4x + 2y + 10 = −2 → 2x + y = −6.<br>
+        <span class="sys"><span>x − y = 0</span><span>2x + y = −6</span></span> → събираме: 3x = −6 → x = −2, y = x = −2.<br>
+        Решение: <span class="ans">(−2; −2)</span>
+      </div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">6. <span class="sys"><span><span class="fr"><span>x</span><span>3</span></span> + <span class="fr"><span>y</span><span>2</span></span> = 5</span><span><span class="fr"><span>x</span><span>2</span></span> + <span class="fr"><span>y</span><span>3</span></span> = 5</span></span></div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> (6; 6)</div>
+      <div class="reveal hidden" data-k="s">
+        Умножаваме двете уравнения с 6: <span class="sys"><span>2x + 3y = 30</span><span>3x + 2y = 30</span></span><br>
+        Събираме: 5x + 5y = 60 → x + y = 12. Изваждаме (първото по −1 и събираме): x − y = 0.<br>
+        <span class="sys"><span>x + y = 12</span><span>x − y = 0</span></span> → 2x = 12 → x = 6, y = 6. Решение: <span class="ans">(6; 6)</span>
+      </div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">7. <span class="sys"><span><span class="fr"><span>x + y</span><span>12</span></span> − <span class="fr"><span>x − y</span><span>4</span></span> = 1</span><span><span class="fr"><span>x − y</span><span>3</span></span> − <span class="fr"><span>x + y</span><span>12</span></span> = −<span class="fr"><span>5</span><span>4</span></span></span></span></div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> (0; 3)</div>
+      <div class="reveal hidden" data-k="s">
+        Полагаме u = x + y, v = x − y и умножаваме двете уравнения с 12:<br>
+        <span class="sys"><span>u − 3v = 12</span><span>4v − u = −15</span></span> → събираме: v = −3; u = 12 + 3v = 3.<br>
+        Връщаме се: <span class="sys"><span>x + y = 3</span><span>x − y = −3</span></span> → 2x = 0 → x = 0, y = 3.<br>
+        Решение: <span class="ans">(0; 3)</span>
+      </div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">8. <span class="sys"><span>√27·x + √2·y = 4√6</span><span>√3·x + √8·y = 3√6</span></span></div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> (√2; √3)</div>
+      <div class="reveal hidden" data-k="s">
+        Опростяваме корените: √27 = 3√3, √8 = 2√2:<br>
+        <span class="sys"><span>3√3·x + √2·y = 4√6 &nbsp;/·(−2)</span><span>√3·x + 2√2·y = 3√6</span></span> <span class="eq">⇔</span>
+        <span class="sys"><span>−6√3·x − 2√2·y = −8√6</span><span>√3·x + 2√2·y = 3√6</span></span><br>
+        Събираме: −5√3·x = −5√6 → x = <span class="fr"><span>√6</span><span>√3</span></span> = √2.<br>
+        Заместваме в първото: 3√3·√2 + √2·y = 4√6 → 3√6 + √2·y = 4√6 → √2·y = √6 → y = √3.<br>
+        Решение: <span class="ans">(√2; √3)</span>
+      </div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">9. <span class="sys"><span>(2x − 2)(3x + 5) = 6x² − 6y</span><span>(4 − 3y)(3y + 2) = −9y² − 4x</span></span></div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> системата няма решение (несъвместима)</div>
+      <div class="reveal hidden" data-k="s">
+        Първо: 6x² + 10x − 6x − 10 = 6x² − 6y → 4x − 10 = −6y → 4x + 6y = 10 → 2x + 3y = 5.<br>
+        Второ: 12y + 8 − 9y² − 6y = −9y² − 4x → 6y + 8 = −4x → 4x + 6y = −8 → 2x + 3y = −4.<br>
+        <span class="sys"><span>2x + 3y = 5 &nbsp;/·(−1)</span><span>2x + 3y = −4</span></span> → събираме: 0 = −9 – невярно.<br>
+        Системата е <span class="ans">несъвместима</span> – няма решение.
+      </div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">10. Сборът на две числа е 3. Ако увеличим едното три пъти, а другото – шест пъти, сборът на новите числа ще бъде 16. Намерете числата.</div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> <span class="fr"><span>2</span><span>3</span></span> и <span class="fr"><span>7</span><span>3</span></span></div>
+      <div class="reveal hidden" data-k="s">
+        Нека числата са x (увеличаваме го 3 пъти) и y (увеличаваме го 6 пъти).<br>
+        <span class="sys"><span>x + y = 3 &nbsp;/·(−3)</span><span>3x + 6y = 16</span></span> <span class="eq">⇔</span>
+        <span class="sys"><span>−3x − 3y = −9</span><span>3x + 6y = 16</span></span> → събираме: 3y = 7 → y = <span class="fr"><span>7</span><span>3</span></span>.<br>
+        x = 3 − <span class="fr"><span>7</span><span>3</span></span> = <span class="fr"><span>2</span><span>3</span></span>.
+        Проверка: 3·<span class="fr"><span>2</span><span>3</span></span> + 6·<span class="fr"><span>7</span><span>3</span></span> = 2 + 14 = 16 ✓<br>
+        Числата са <span class="ans"><span class="fr"><span>2</span><span>3</span></span> и <span class="fr"><span>7</span><span>3</span></span></span>.
+      </div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">11. Средната основа на трапец е 6 cm, а отсечката, заключена между средите на диагоналите, е равна на 1 cm. Намерете основите на трапеца.</div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> 7 cm и 5 cm</div>
+      <div class="reveal hidden" data-k="s">
+        Нека основите са a и b (a &gt; b). Знаем, че средната основа е <span class="fr"><span>a + b</span><span>2</span></span>, а отсечката между средите на диагоналите е <span class="fr"><span>a − b</span><span>2</span></span>.<br>
+        <span class="sys"><span><span class="fr"><span>a + b</span><span>2</span></span> = 6</span><span><span class="fr"><span>a − b</span><span>2</span></span> = 1</span></span> <span class="eq">⇔</span>
+        <span class="sys"><span>a + b = 12</span><span>a − b = 2</span></span> → събираме: 2a = 14 → a = 7, b = 5.<br>
+        Основите са <span class="ans">7 cm и 5 cm</span>.
+      </div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">12. <span class="sys"><span>2x + y = 11</span><span>3x − y = 4</span></span></div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> (3; 5)</div>
+      <div class="reveal hidden" data-k="s">
+        Коефициентите пред y са противоположни (1 и −1). Събираме: 5x = 15 → x = 3.<br>
+        Заместваме в първото: 2·3 + y = 11 → y = 5. Решение: <span class="ans">(3; 5)</span>
+      </div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">13. <span class="sys"><span>4x + 5y = 3</span><span>2x − 3y = 7</span></span></div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> (2; −1)</div>
+      <div class="reveal hidden" data-k="s">
+        Елиминираме x: умножаваме второто уравнение с (−2):<br>
+        <span class="sys"><span>4x + 5y = 3</span><span>−4x + 6y = −14</span></span> → събираме: 11y = −11 → y = −1.<br>
+        Заместваме: 2x − 3·(−1) = 7 → 2x = 4 → x = 2. Решение: <span class="ans">(2; −1)</span>
+      </div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">14. <span class="sys"><span>7x + 4y = 2</span><span>5x + 6y = 14</span></span></div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> (−2; 4)</div>
+      <div class="reveal hidden" data-k="s">
+        Елиминираме y: НОК(4; 6) = 12 → първото ·3, второто ·(−2):<br>
+        <span class="sys"><span>21x + 12y = 6</span><span>−10x − 12y = −28</span></span> → събираме: 11x = −22 → x = −2.<br>
+        Заместваме: 7·(−2) + 4y = 2 → 4y = 16 → y = 4. Решение: <span class="ans">(−2; 4)</span>
+      </div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">15. <span class="sys"><span>3x − 2y = 4</span><span>−6x + 4y = −8</span></span></div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> безброй много решения (неопределена)</div>
+      <div class="reveal hidden" data-k="s">
+        Умножаваме първото уравнение с 2:<br>
+        <span class="sys"><span>6x − 4y = 8</span><span>−6x + 4y = −8</span></span> → събираме: 0 = 0.<br>
+        Системата е <span class="ans">неопределена</span>. Решенията са двойките <span class="ans">(x; <span class="fr"><span>3x − 4</span><span>2</span></span>)</span>, x ∈ ℝ.
+      </div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">16. <span class="sys"><span><span class="fr"><span>x</span><span>4</span></span> + <span class="fr"><span>y</span><span>6</span></span> = 2</span><span><span class="fr"><span>x</span><span>2</span></span> − <span class="fr"><span>y</span><span>3</span></span> = 0</span></span></div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> (4; 6)</div>
+      <div class="reveal hidden" data-k="s">
+        Първото умножаваме с 12, а второто с 6: <span class="sys"><span>3x + 2y = 24</span><span>3x − 2y = 0</span></span><br>
+        Събираме: 6x = 24 → x = 4. Заместваме: 12 + 2y = 24 → y = 6.<br>
+        Решение: <span class="ans">(4; 6)</span>
+      </div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">17. <span class="sys"><span>(x + 2)(y − 1) − (x − 1)(y + 2) = 6</span><span>2(x − y) + 3y = 5</span></span></div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> (1; 3)</div>
+      <div class="reveal hidden" data-k="s">
+        Първо: xy − x + 2y − 2 − (xy + 2x − y − 2) = 6 → −3x + 3y = 6 → −x + y = 2.<br>
+        Второ: 2x − 2y + 3y = 5 → 2x + y = 5.<br>
+        <span class="sys"><span>−x + y = 2 &nbsp;/·(−1)</span><span>2x + y = 5</span></span> <span class="eq">⇔</span> <span class="sys"><span>x − y = −2</span><span>2x + y = 5</span></span> → събираме: 3x = 3 → x = 1.<br>
+        Заместваме: 2·1 + y = 5 → y = 3. Решение: <span class="ans">(1; 3)</span>
+      </div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">18. <span class="sys"><span>0,2x + 0,5y = 1,6</span><span>0,3x − 0,5y = −0,1</span></span></div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> (3; 2)</div>
+      <div class="reveal hidden" data-k="s">
+        Коефициентите пред y са противоположни. Събираме: 0,5x = 1,5 → x = 3.<br>
+        Заместваме: 0,2·3 + 0,5y = 1,6 → 0,5y = 1 → y = 2.<br>
+        <i>(Може първо да умножим двете уравнения с 10, за да махнем десетичните дроби.)</i> Решение: <span class="ans">(3; 2)</span>
+      </div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">19. <span class="sys"><span><span class="fr"><span>x + y</span><span>3</span></span> + <span class="fr"><span>x − y</span><span>2</span></span> = 5</span><span><span class="fr"><span>x + y</span><span>6</span></span> − <span class="fr"><span>x − y</span><span>4</span></span> = −<span class="fr"><span>1</span><span>2</span></span></span></span></div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> (6; 0)</div>
+      <div class="reveal hidden" data-k="s">
+        Полагаме u = x + y, v = x − y. Първото умножаваме с 6, второто с 12:<br>
+        <span class="sys"><span>2u + 3v = 30</span><span>2u − 3v = −6</span></span> → събираме: 4u = 24 → u = 6; 3v = 30 − 12 = 18 → v = 6.<br>
+        Връщаме се: <span class="sys"><span>x + y = 6</span><span>x − y = 6</span></span> → 2x = 12 → x = 6, y = 0.<br>
+        Решение: <span class="ans">(6; 0)</span>
+      </div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">20. <span class="sys"><span>4x − 6y = 5</span><span>6x − 9y = 7</span></span></div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> системата няма решение (несъвместима)</div>
+      <div class="reveal hidden" data-k="s">
+        Елиминираме x: НОК(4; 6) = 12 → първото ·3, второто ·(−2):<br>
+        <span class="sys"><span>12x − 18y = 15</span><span>−12x + 18y = −14</span></span> → събираме: 0 = 1 – невярно.<br>
+        Системата е <span class="ans">несъвместима</span> – няма решение.
+      </div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">21. Сборът на две числа е 45, а разликата им е 13. Намерете числата.</div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> 29 и 16</div>
+      <div class="reveal hidden" data-k="s">
+        Нека числата са x и y (x &gt; y).<br>
+        <span class="sys"><span>x + y = 45</span><span>x − y = 13</span></span> → събираме: 2x = 58 → x = 29; y = 45 − 29 = 16.<br>
+        Числата са <span class="ans">29 и 16</span>.
+      </div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">22. 3 тетрадки и 2 химикалки струват 7,40 €, а 2 тетрадки и 3 химикалки струват 6,60 €. Колко струва една тетрадка и колко една химикалка?</div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> тетрадка – 1,80 €, химикалка – 1,00 €</div>
+      <div class="reveal hidden" data-k="s">
+        Нека тетрадката струва t €, а химикалката – h €.<br>
+        <span class="sys"><span>3t + 2h = 7,40 &nbsp;/·3</span><span>2t + 3h = 6,60 &nbsp;/·(−2)</span></span> <span class="eq">⇔</span>
+        <span class="sys"><span>9t + 6h = 22,20</span><span>−4t − 6h = −13,20</span></span> → събираме: 5t = 9 → t = 1,80.<br>
+        Заместваме: 3·1,80 + 2h = 7,40 → 2h = 2 → h = 1.<br>
+        Тетрадката струва <span class="ans">1,80 €</span>, а химикалката – <span class="ans">1,00 €</span>.
+      </div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">23. Периметърът на правоъгълник е 34 cm, а едната му страна е с 5 cm по-дълга от другата. Намерете страните му.</div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> 11 cm и 6 cm</div>
+      <div class="reveal hidden" data-k="s">
+        Нека страните са a и b (a &gt; b). От 2(a + b) = 34 следва a + b = 17.<br>
+        <span class="sys"><span>a + b = 17</span><span>a − b = 5</span></span> → събираме: 2a = 22 → a = 11; b = 17 − 11 = 6.<br>
+        Страните са <span class="ans">11 cm и 6 cm</span>.
+      </div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">24. В двор има кокошки и зайци – общо 20 глави и 56 крака. Колко са кокошките и колко зайците?</div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> 12 кокошки и 8 зайци</div>
+      <div class="reveal hidden" data-k="s">
+        Нека кокошките са x, а зайците – y. Кокошката има 2 крака, заекът – 4.<br>
+        <span class="sys"><span>x + y = 20 &nbsp;/·(−2)</span><span>2x + 4y = 56</span></span> <span class="eq">⇔</span>
+        <span class="sys"><span>−2x − 2y = −40</span><span>2x + 4y = 56</span></span> → събираме: 2y = 16 → y = 8; x = 20 − 8 = 12.<br>
+        Проверка: 12·2 + 8·4 = 24 + 32 = 56 ✓. Отговор: <span class="ans">12 кокошки и 8 зайци</span>.
+      </div>
+    </div>
+
+    <div class="task ex">
+      <div class="task-title">25. Сборът на цифрите на двуцифрено число е 9. Ако разменим цифрите му, полученото число е с 27 по-голямо от първоначалното. Намерете числото.</div>
+      <button class="btn" data-t="a">Покажи отговора</button><button class="btn" data-t="s">Покажи решението</button>
+      <div class="reveal hidden" data-k="a"><b>Отговор:</b> 36</div>
+      <div class="reveal hidden" data-k="s">
+        Нека цифрата на десетиците е a, а на единиците – b. Числото е 10a + b, а с разменени цифри – 10b + a.<br>
+        Второто условие: (10b + a) − (10a + b) = 27 → 9b − 9a = 27 → b − a = 3.<br>
+        <span class="sys"><span>a + b = 9</span><span>−a + b = 3</span></span> → събираме: 2b = 12 → b = 6; a = 9 − 6 = 3.<br>
+        Проверка: 63 − 36 = 27 ✓. Числото е <span class="ans">36</span>.
+      </div>
+    </div>
+  </section>
+
+</div>
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <div class="sf-logo" aria-hidden="true">∑</div>
+        <div class="sf-brand-text">
+          <div class="sf-name">Мат Зона</div>
+          <div class="sf-tagline">Образователен портал по математика</div>
+        </div>
+      </div>
+      <ul class="sf-links" aria-label="Навигация във футъра">
+        <li><a href="../index.html">Начало</a></li>
+        <li><a href="../8-klas/index.html">8. клас</a></li>
+        <li><a href="../9-klas/index.html">9. клас</a></li>
+        <li><a href="../11-klas/index.html">11. клас</a></li>
+      </ul>
+    </div>
+    <div class="sf-copy">© 2026 Даниела Петрова · Учебни материали с образователна цел</div>
+  </div>
+</footer>
+
+<script>
+  // ---- Тест ----
+  const quizQs = document.querySelectorAll('[data-quiz]');
+  const scoreEl = document.getElementById('score');
+  let score = 0;
+  function updateScore(){ scoreEl.textContent = 'Верни отговори: ' + score + ' / ' + quizQs.length; }
+  quizQs.forEach(q => {
+    q.querySelectorAll('.opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (q.dataset.done) return;
+        q.dataset.done = '1';
+        const correct = btn.hasAttribute('data-ok');
+        if (correct) score++;
+        q.querySelectorAll('.opt').forEach(b => {
+          b.disabled = true;
+          if (b.hasAttribute('data-ok')) b.classList.add('ok');
+        });
+        if (!correct) btn.classList.add('bad');
+        const fb = q.querySelector('.fb');
+        fb.innerHTML = (correct ? '<b style="color:var(--green)">Вярно!</b> ' : '<b style="color:var(--red)">Грешно.</b> ') + fb.dataset.text;
+        fb.classList.remove('hidden');
+        updateScore();
+      });
+    });
+    const fb = q.querySelector('.fb'); fb.dataset.text = fb.innerHTML;
+  });
+  document.getElementById('resetQuiz').addEventListener('click', () => {
+    score = 0;
+    quizQs.forEach(q => {
+      delete q.dataset.done;
+      q.querySelectorAll('.opt').forEach(b => { b.disabled = false; b.classList.remove('ok','bad'); });
+      const fb = q.querySelector('.fb'); fb.classList.add('hidden'); fb.innerHTML = fb.dataset.text;
+    });
+    updateScore();
+  });
+
+  // ---- Вярно или грешно ----
+  document.querySelectorAll('[data-tf]').forEach(q => {
+    const fb = q.querySelector('.fb'); const text = fb.innerHTML;
+    q.querySelectorAll('.opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const ok = btn.dataset.v === q.dataset.tf;
+        q.querySelectorAll('.opt').forEach(b => b.classList.remove('ok','bad'));
+        btn.classList.add(ok ? 'ok' : 'bad');
+        fb.innerHTML = (ok ? '<b style="color:var(--green)">Правилно!</b> ' : '<b style="color:var(--red)">Не е правилно.</b> ') + text;
+        fb.classList.remove('hidden');
+      });
+    });
+  });
+
+  // ---- Упражнение: покажи/скрий ----
+  const labels = { a:['Покажи отговора','Скрий отговора'], s:['Покажи решението','Скрий решението'] };
+  function setState(task, key, show){
+    const box = task.querySelector('[data-k="'+key+'"]');
+    const btn = task.querySelector('[data-t="'+key+'"]');
+    box.classList.toggle('hidden', !show);
+    btn.textContent = labels[key][show ? 1 : 0];
+  }
+  document.querySelectorAll('.ex').forEach(task => {
+    task.querySelectorAll('[data-t]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.t;
+        const box = task.querySelector('[data-k="'+key+'"]');
+        setState(task, key, box.classList.contains('hidden'));
+      });
+    });
+  });
+  document.getElementById('showAll').addEventListener('click', () => {
+    document.querySelectorAll('.ex').forEach(t => { setState(t,'a',true); setState(t,'s',true); });
+  });
+  document.getElementById('hideAll').addEventListener('click', () => {
+    document.querySelectorAll('.ex').forEach(t => { setState(t,'a',false); setState(t,'s',false); });
+  });
+</script>
+<script src="../urok.js?v=20261129" defer></script>
+<script src="../totop.js?v=20261126m" defer></script>
+</body>
+</html>
