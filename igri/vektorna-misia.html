@@ -76,6 +76,8 @@ button{font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlig
 input.nm{width:100%;max-width:320px;font:inherit;font-size:17px;padding:12px;border-radius:10px;border:2px solid var(--line);background:#070b24;color:var(--ink);margin:4px 0 10px}
 .err{color:var(--bad);font-weight:700;margin:-4px 0 8px}
 input.nm.bad{border-color:var(--bad)}
+.key{margin-top:12px;padding:10px 12px;border:2px dashed var(--ok);border-radius:10px;background:#0f2a2a;line-height:1.8}
+.key small{color:var(--mute);font-size:14px}
 @media (max-width:480px){main{padding:8px}.panel{padding:12px}.st button{width:40px}.st input{width:54px}.vec{min-width:0;width:100%;padding:0}}
 </style>
 <link rel="stylesheet" href="../footer.css?v=20261126m">
@@ -124,6 +126,7 @@ input.nm.bad{border-color:var(--bad)}
    <button class="btn alt" id="hint">💡 Подсказка</button>
   </div>
   <div class="msg hidden" id="msg" role="status"></div>
+  <div class="key hidden" id="key"></div>
   <div class="acts hidden" id="after">
    <button class="btn" id="retry">Опитай пак</button>
    <button class="btn alt hidden" id="showsol">Покажи решението</button>
@@ -316,6 +319,13 @@ function startGame(){G.name=$('nm').value.trim();
   if(!G.name){$('nmerr').classList.remove('hidden');$('nm').classList.add('bad');$('nm').focus();return}
   $('nmerr').classList.add('hidden');$('nm').classList.remove('bad');G.i=0;G.score=[];show('game');loadMission()}
 function show(id){['intro','game','end'].forEach(s=>$(s).classList.toggle('hidden',s!==id));window.scrollTo(0,0)}
+// Режим за учителя: отваря се с …/vektorna-misia.html?otgovori – показва верния отговор на всяка мисия.
+const TEACH=new URLSearchParams(location.search).has('otgovori');
+function answer(m){
+  if(m.type==='combo')return `m = ${M(m.sol[0])}, n = ${M(m.sol[1])}`;
+  if(m.sol.length===1)return P(m.sol[0]);
+  return m.sol.map((v,i)=>`${i+1}. ход ${P(v)}`).join(', ');
+}
 function loadMission(){
   G.m=PLAN[G.i]();G.tries=0;G.hint=false;resetTry();
   const m=G.m;
@@ -323,6 +333,7 @@ function loadMission(){
   $('mt').innerHTML=`<b>${m.title}</b>`;$('md').innerHTML=m.desc;
   const c=m.type==='combo';$('lx').textContent=c?'m':'x';$('ly').textContent=c?'n':'y';
   $('hint').disabled=false;
+  if(TEACH){$('key').classList.remove('hidden');$('key').innerHTML=`🔑 <b>Отговор:</b> ${answer(m)}<br><small>${m.why}</small>`}
 }
 function resetTry(){
   const m=G.m;G.pos=[...m.S];G.ang=0;G.trail=[];G.got=new Set();G.used=0;G.reveal=false;G.busy=false;
