@@ -74,6 +74,10 @@ button{font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlig
 .res td{border-bottom:1px solid var(--line);padding:7px 4px;text-align:left}
 .res td:last-child{text-align:right;white-space:nowrap;color:var(--gold)}
 input.nm{width:100%;max-width:320px;font:inherit;font-size:17px;padding:12px;border-radius:10px;border:2px solid var(--line);background:#070b24;color:var(--ink);margin:4px 0 10px}
+.err{color:var(--bad);font-weight:700;margin:-4px 0 8px}
+input.nm.bad{border-color:var(--bad)}
+.key{margin-top:12px;padding:10px 12px;border:2px dashed var(--ok);border-radius:10px;background:#0f2a2a;line-height:1.8}
+.key small{color:var(--mute);font-size:14px}
 @media (max-width:480px){main{padding:8px}.panel{padding:12px}.st button{width:40px}.st input{width:54px}.vec{min-width:0;width:100%;padding:0}}
 </style>
 <link rel="stylesheet" href="../footer.css?v=20261126m">
@@ -96,7 +100,8 @@ input.nm{width:100%;max-width:320px;font:inherit;font-size:17px;padding:12px;bor
   <li>Ако корабът мине през астероид, той се разбива и опитът пропада.</li>
  </ul>
  <label for="nm"><b>Пилот</b></label><br>
- <input class="nm" id="nm" maxlength="20" placeholder="Твоето име (по желание)" autocomplete="off">
+ <input class="nm" id="nm" maxlength="20" placeholder="Твоето име" autocomplete="off" required aria-describedby="nmerr">
+ <p id="nmerr" class="err hidden" role="alert">Напиши името си, за да започнеш мисията.</p>
  <p id="best"></p>
  <div class="mid"><button class="btn" id="start">Към първата мисия</button></div>
 </section>
@@ -121,6 +126,7 @@ input.nm{width:100%;max-width:320px;font:inherit;font-size:17px;padding:12px;bor
    <button class="btn alt" id="hint">💡 Подсказка</button>
   </div>
   <div class="msg hidden" id="msg" role="status"></div>
+  <div class="key hidden" id="key"></div>
   <div class="acts hidden" id="after">
    <button class="btn" id="retry">Опитай пак</button>
    <button class="btn alt hidden" id="showsol">Покажи решението</button>
@@ -309,8 +315,17 @@ function boom(p){$('fx').insertAdjacentHTML('beforeend',`<text class="boom" x="$
 const G={i:0,score:[],m:null,pos:[0,0],ang:0,trail:[],got:new Set(),tries:0,hint:false,used:0,busy:false,reveal:false,name:''};
 const N=PLAN.length;
 function dots(){$('dots').innerHTML=PLAN.map((_,i)=>`<i class="${i<G.i?(G.score[i]?'done':'miss'):i===G.i?'on':''}"></i>`).join('')}
-function startGame(){G.name=$('nm').value.trim();G.i=0;G.score=[];show('game');loadMission()}
+function startGame(){G.name=$('nm').value.trim();
+  if(!G.name){$('nmerr').classList.remove('hidden');$('nm').classList.add('bad');$('nm').focus();return}
+  $('nmerr').classList.add('hidden');$('nm').classList.remove('bad');G.i=0;G.score=[];show('game');loadMission()}
 function show(id){['intro','game','end'].forEach(s=>$(s).classList.toggle('hidden',s!==id));window.scrollTo(0,0)}
+// Режим за учителя: отваря се с …/vektorna-misia.html?otgovori – показва верния отговор на всяка мисия.
+const TEACH=new URLSearchParams(location.search).has('otgovori');
+function answer(m){
+  if(m.type==='combo')return `m = ${M(m.sol[0])}, n = ${M(m.sol[1])}`;
+  if(m.sol.length===1)return P(m.sol[0]);
+  return m.sol.map((v,i)=>`${i+1}. ход ${P(v)}`).join(', ');
+}
 function loadMission(){
   G.m=PLAN[G.i]();G.tries=0;G.hint=false;resetTry();
   const m=G.m;
@@ -318,6 +333,7 @@ function loadMission(){
   $('mt').innerHTML=`<b>${m.title}</b>`;$('md').innerHTML=m.desc;
   const c=m.type==='combo';$('lx').textContent=c?'m':'x';$('ly').textContent=c?'n':'y';
   $('hint').disabled=false;
+  if(TEACH){$('key').classList.remove('hidden');$('key').innerHTML=`🔑 <b>Отговор:</b> ${answer(m)}<br><small>${m.why}</small>`}
 }
 function resetTry(){
   const m=G.m;G.pos=[...m.S];G.ang=0;G.trail=[];G.got=new Set();G.used=0;G.reveal=false;G.busy=false;
@@ -391,7 +407,7 @@ async function showSol(){
 function finish(){
   show('end');const tot=G.score.reduce((a,b)=>a+b,0),max=3*N;
   $('medal').textContent=tot>=26?'🏆':tot>=18?'🥈':tot>=10?'🥉':'🚀';
-  $('et').textContent=`${G.name?G.name+', с':'С'}ъбра ${tot} от ${max} звезди!`;
+  $('et').textContent=`${G.name}, събра ${tot} от ${max} звезди!`;
   const best=+(localStorage.getItem('vm-best')||0);
   if(tot>best)try{localStorage.setItem('vm-best',tot)}catch(e){}
   $('es').textContent=tot>=26?'Отличен пилот – векторите нямат тайни за теб!':tot>=18?'Много добре! Още малко и ставаш командир.':tot>=10?'Добро начало. Прегледай урока и опитай пак.':'Прочети урока „Координати на вектор“ и опитай отново – ще се получи!';
@@ -406,6 +422,8 @@ $('retry').onclick=()=>{resetTry();$('hint').disabled=G.hint;if(G.hint)say('💡
 $('showsol').onclick=showSol;
 $('next').onclick=()=>{G.i++;if(G.i>=N)finish();else{loadMission();window.scrollTo({top:0,behavior:reduce?'auto':'smooth'})}};
 $('start').onclick=startGame;
+$('nm').addEventListener('keydown',e=>{if(e.key==='Enter')startGame()});
+$('nm').addEventListener('input',()=>{if($('nm').value.trim()){$('nmerr').classList.add('hidden');$('nm').classList.remove('bad')}});
 $('again').onclick=()=>{show('intro');bestUI()};
 function bestUI(){const b=localStorage.getItem('vm-best');$('best').textContent=b?`Твоят най-добър резултат: ${b} от ${3*N} ⭐`:''}
 bestUI();
