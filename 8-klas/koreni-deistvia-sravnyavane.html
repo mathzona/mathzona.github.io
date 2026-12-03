@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Действия с квадратни корени. Сравняване – урок за 8 клас</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>∑</text></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+  :root{
+    --main:#4a5bc4; --main-light:#e8ebfa; --accent:#f2c230; --ok:#2e9e5b; --bad:#d64545;
+    --text:#222; --muted:#666; --card:#fff; --bg:#f4f6fc;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  h1{color:var(--main);margin:10px 0 6px;font-size:1.9rem}
+  main{padding:20px 16px 60px}
+  section{background:var(--card);border-radius:14px;padding:22px 24px;margin:22px 0;box-shadow:0 3px 12px rgba(0,0,0,.06)}
+  h2{color:var(--main);margin-top:0;border-bottom:3px solid var(--main-light);padding-bottom:8px}
+  h3{color:var(--main);margin:22px 0 8px}
+  .rule{background:var(--main-light);border-left:5px solid var(--main);border-radius:8px;padding:12px 16px;margin:12px 0}
+  .rule b{color:var(--main)}
+  .warn{background:#fff6d6;border-left:5px solid var(--accent);border-radius:8px;padding:12px 16px;margin:12px 0}
+  .bad-rule{background:#fde8e8;border-left:5px solid var(--bad);border-radius:8px;padding:12px 16px;margin:12px 0}
+  .task{border:1px solid #dde2f5;border-radius:12px;padding:14px 18px;margin:16px 0}
+  .task-title{font-weight:700;color:var(--main);font-size:1.08rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px 18px;margin:8px 0}
+  .sol{background:#f8f9fe;border-radius:8px;padding:10px 14px;margin-top:10px}
+  .sol p{margin:6px 0}
+  .btn{background:var(--main);color:#fff;border:none;border-radius:20px;padding:7px 16px;font-size:.92rem;cursor:pointer;margin-top:8px}
+  .btn:hover{background:#3949a8}
+  .btn.secondary{background:#fff;color:var(--main);border:2px solid var(--main)}
+  .hidden{display:none}
+  .note{color:var(--muted);font-size:.93rem}
+  /* тест */
+  .q{border:1px solid #dde2f5;border-radius:12px;padding:14px 18px;margin:14px 0}
+  .q-text{font-weight:600;margin-bottom:8px}
+  .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+  .opt{border:2px solid #d5daf0;background:#fff;border-radius:10px;padding:8px 10px;cursor:pointer;text-align:left;font-size:1rem}
+  .opt:hover{border-color:var(--main)}
+  .opt.correct{border-color:var(--ok);background:#e3f6ea}
+  .opt.wrong{border-color:var(--bad);background:#fde8e8}
+  .opt:disabled{cursor:default}
+  .fb{margin-top:8px;font-size:.95rem}
+  #score{font-size:1.15rem;font-weight:700;text-align:center;margin-top:14px;padding:12px;border-radius:10px;background:var(--main-light);color:var(--main)}
+  table.cmp{border-collapse:collapse;margin:10px 0;width:100%}
+  table.cmp td,table.cmp th{border:1px solid #dde2f5;padding:8px 10px;text-align:center}
+  table.cmp th{background:var(--main-light);color:var(--main)}
+  .katex-display{overflow-x:auto;overflow-y:hidden}
+</style>
+<link rel="stylesheet" href="../footer.css?v=20261126m">
+<link rel="stylesheet" href="../urok.css?v=20261129">
+</head>
+<body>
+<div class="bg" id="bg" aria-hidden="true" data-sym='["√(a²b) = a√b", "a√b = √(a²b)", "√45 = 3√5", "5√2 = √50", "−2√3 = −√12", "2√3 + 3√3 = 5√3", "√27 − 2√3 = √3", "√50 + √8 = 7√2", "a > b ≥ 0", "√a > √b", "√20 > √19", "3√6 > 7", "−√a < −√b", "1 < √2 < 2", "√2 ≈ 1,41", "√5 ≈ 2,24", "√(a²b) = |a|√b", "6 < √40 < 7"]'></div>
+<main class="urok">
+<nav class="snav" aria-label="Главно меню">
+  <a href="../index.html">Начало</a>
+  <a href="index.html">8. клас</a>
+</nav>
+<h1 style="text-align: center;">Действия с квадратни корени. Сравняване на ирационални числа, записани с квадратен корен</h1>
+<nav class="tnav" aria-label="Съдържание на урока">
+<a href="#teoria">Теория</a><a href="#resheni">Решени задачи</a><a href="#test">Тест</a><a href="#zadachi">Задачи</a>
+</nav>
+
+<!-- ===================== ТЕОРИЯ ===================== -->
+<section id="teoria">
+  <h2>Теория</h2>
+
+  <h3>Изнасяне и внасяне на множител</h3>
+  <p>Ако \(a \ge 0\) и \(b \ge 0\), то:</p>
+  <div class="rule"><b>Изнасяне</b> на множител пред корена (множителят се коренува):
+  \[\sqrt{a^2 b} = a\sqrt{b}\]
+  Пример: \(\sqrt{45} = \sqrt{9\cdot 5} = \sqrt{3^2\cdot 5} = 3\sqrt{5}\)</div>
+  <div class="rule"><b>Внасяне</b> на множител под корена (множителят се степенува):
+  \[a\sqrt{b} = \sqrt{a^2 b}\]
+  Пример: \(5\sqrt{2} = \sqrt{5^2\cdot 2} = \sqrt{50}\)</div>
+
+  <div class="bad-rule"><b>Внимание!</b> Под корена се внася само положителен множител. Знакът „−“ се оставя пред радикала.
+  <br>Пример: \(-2\sqrt{3} = -\sqrt{2^2\cdot 3} = -\sqrt{12}\)</div>
+
+  <div class="warn"><b>Обобщение.</b> За \(b \ge 0\):
+  \[\sqrt{a^2 b} = |a|\sqrt{b} \quad\text{– изнасяне (множителят се коренува)}\]
+  \[a\sqrt{b} = \begin{cases} \ \ \sqrt{a^2 b}, & a \ge 0 \\ -\sqrt{a^2 b}, & a \le 0 \end{cases} \quad\text{– внасяне (множителят се повдига на втора степен)}\]</div>
+
+  <h3>Събиране и изваждане на подобни радикали</h3>
+  <p>Действието \(\sqrt{2}+\sqrt{3}\) не може да бъде извършено. Но радикалите \(2\sqrt{3}\) и \(3\sqrt{3}\) имат една и съща подкоренна величина, т.е. са <b>подобни</b>. Тогава използваме разпределителното свойство:</p>
+  <div class="rule">\[2\sqrt{3}+3\sqrt{3} = (2+3)\sqrt{3} = 5\sqrt{3}\]
+  Събираме (изваждаме) <b>коефициентите пред корена</b>, а коренът остава същият.</div>
+  <div class="warn"><b>Съвет:</b> Ако радикалите не изглеждат подобни, първо изнеси множител пред корена.
+  <br>Пример: \(\sqrt{27}-2\sqrt{3} = 3\sqrt{3}-2\sqrt{3} = \sqrt{3}\)</div>
+
+  <h3>Сравняване на квадратни корени</h3>
+  <div class="rule"><b>Теорема.</b> Ако \(a > b \ge 0\), то \(\sqrt{a} > \sqrt{b}\).</div>
+  <p class="note"><b>Доказателство.</b> От определението \(\left(\sqrt a\right)^2 = a\), \(\left(\sqrt b\right)^2 = b\), \(\sqrt a > 0\), \(\sqrt b \ge 0\), значи \(\sqrt a+\sqrt b > 0\). Тогава от
+  \(0 < a-b = \left(\sqrt a\right)^2-\left(\sqrt b\right)^2 = \left(\sqrt a+\sqrt b\right)\left(\sqrt a-\sqrt b\right)\) следва, че \(\sqrt a-\sqrt b > 0\), т.е. \(\sqrt a > \sqrt b\).</p>
+  <div class="warn">Каквото е неравенството между подкоренните величини, в същата посока е и неравенството между корените:
+  \[0 < \text{по-малко} < \text{по-голямо} \iff \sqrt{\text{по-малко}} < \sqrt{\text{по-голямо}}\]
+  <b>Как сравняваме:</b> внасяме множителите под корена и сравняваме подкоренните величини.</div>
+  <div class="bad-rule"><b>Внимание при знак „−“!</b> Ако \(\sqrt{a} > \sqrt{b}\), то \(-\sqrt{a} < -\sqrt{b}\) – знакът на неравенството се обръща.</div>
+</section>
+
+<!-- ===================== РЕШЕНИ ЗАДАЧИ ===================== -->
+<section id="resheni">
+  <h2>Решени задачи</h2>
+
+  <div class="task">
+    <div class="task-title">Задача 1. Изнесете множител пред знака на корена.</div>
+    <div class="grid">
+      <div>а) \(\sqrt{45}\)</div><div>б) \(\sqrt{0{,}72}\)</div>
+      <div>в) \(\sqrt{\dfrac{125}{36}}\)</div><div>г) \(\sqrt{(-7)^2\cdot 11}\)</div>
+    </div>
+    <button class="btn" onclick="toggle(this)">Покажи решението</button>
+    <div class="sol hidden">
+      <p>а) \(\sqrt{45} = \sqrt{9\cdot 5} = \sqrt{3^2\cdot 5} = 3\sqrt{5}\)</p>
+      <p>б) \(\sqrt{0{,}72} = \sqrt{\dfrac{72}{100}} = \dfrac{\sqrt{72}}{\sqrt{100}} = \dfrac{\sqrt{36\cdot 2}}{10} = \dfrac{6}{10}\sqrt{2} = 0{,}6\sqrt{2}\)</p>
+      <p>в) \(\sqrt{\dfrac{125}{36}} = \dfrac{\sqrt{25\cdot 5}}{\sqrt{36}} = \dfrac{5\sqrt{5}}{6}\)</p>
+      <p>г) \(\sqrt{(-7)^2\cdot 11} = |-7|\sqrt{11} = 7\sqrt{11}\)</p>
+    </div>
+  </div>
+
+  <div class="task">
+    <div class="task-title">Задача 2. Внесете множител под знака на корена.</div>
+    <div class="grid">
+      <div>а) \(5\sqrt{2}\)</div><div>б) \(\dfrac{2}{3}\sqrt{\dfrac{5}{2}}\)</div>
+      <div>в) \(-2\sqrt{3}\)</div><div>г) \(-5\sqrt{\dfrac{1}{5}}\)</div>
+    </div>
+    <button class="btn" onclick="toggle(this)">Покажи решението</button>
+    <div class="sol hidden">
+      <p>а) \(5\sqrt{2} = \sqrt{5^2\cdot 2} = \sqrt{50}\)</p>
+      <p>б) \(\dfrac{2}{3}\sqrt{\dfrac{5}{2}} = \sqrt{\dfrac{4}{9}\cdot\dfrac{5}{2}} = \sqrt{\dfrac{20}{18}} = \sqrt{\dfrac{10}{9}}\)</p>
+      <p>в) \(-2\sqrt{3} = -\sqrt{2^2\cdot 3} = -\sqrt{12}\) &nbsp;<span class="note">(минусът остава пред корена)</span></p>
+      <p>г) \(-5\sqrt{\dfrac{1}{5}} = -\sqrt{\dfrac{25}{5}} = -\sqrt{5}\)</p>
+    </div>
+  </div>
+
+  <div class="task">
+    <div class="task-title">Задача 3. Извършете действието събиране или изваждане.</div>
+    <div class="grid">
+      <div>а) \(3\sqrt{2}+5\sqrt{2}\)</div><div>б) \(\sqrt{27}-2\sqrt{3}\)</div>
+      <div>в) \(\dfrac{3}{4}\sqrt{48}-\sqrt{75}\)</div><div>г) \(20\sqrt{0{,}02}-\sqrt{8}\)</div>
+    </div>
+    <button class="btn" onclick="toggle(this)">Покажи решението</button>
+    <div class="sol hidden">
+      <p>а) \(3\sqrt{2}+5\sqrt{2} = (3+5)\sqrt{2} = 8\sqrt{2}\)</p>
+      <p>б) \(\sqrt{27}-2\sqrt{3} = \sqrt{9\cdot 3}-2\sqrt{3} = 3\sqrt{3}-2\sqrt{3} = \sqrt{3}\)</p>
+      <p>в) \(\dfrac{3}{4}\sqrt{48}-\sqrt{75} = \dfrac{3}{4}\sqrt{16\cdot 3}-\sqrt{25\cdot 3} = \dfrac{3}{4}\cdot 4\sqrt{3}-5\sqrt{3} = 3\sqrt{3}-5\sqrt{3} = -2\sqrt{3}\)</p>
+      <p>г) \(20\sqrt{0{,}02}-\sqrt{8} = 20\sqrt{\dfrac{2}{100}}-\sqrt{4\cdot 2} = 20\cdot\dfrac{1}{10}\sqrt{2}-2\sqrt{2} = 2\sqrt{2}-2\sqrt{2} = 0\)</p>
+    </div>
+  </div>
+
+  <div class="task">
+    <div class="task-title">Задача 4. Пресметнете стойността на израза \(\dfrac{\sqrt{98}-\sqrt{8}}{5\sqrt{2}}\).</div>
+    <button class="btn" onclick="toggle(this)">Покажи решението</button>
+    <div class="sol hidden">
+      <p>\(\dfrac{\sqrt{98}-\sqrt{8}}{5\sqrt{2}} = \dfrac{\sqrt{49\cdot 2}-\sqrt{4\cdot 2}}{5\sqrt{2}} = \dfrac{7\sqrt{2}-2\sqrt{2}}{5\sqrt{2}} = \dfrac{5\sqrt{2}}{5\sqrt{2}} = 1\)</p>
+    </div>
+  </div>
+
+  <div class="task">
+    <div class="task-title">Задача 5. Сравнете числата.</div>
+    <div class="grid">
+      <div>а) \(2\sqrt{5}\) и \(\sqrt{19}\)</div><div>б) \(3\sqrt{6}\) и \(7\)</div>
+      <div>в) \(\dfrac{1}{3}\sqrt{27}\) и \(-\dfrac{1}{5}\sqrt{125}\)</div>
+      <div>г) \(-2\sqrt{3}\) и \(-3\sqrt{2}\)</div><div>д) \(-\dfrac{1}{2}\sqrt{8}\) и \(-\dfrac{1}{3}\sqrt{27}\)</div>
+    </div>
+    <button class="btn" onclick="toggle(this)">Покажи решението</button>
+    <div class="sol hidden">
+      <p>а) \(2\sqrt{5} = \sqrt{2^2\cdot 5} = \sqrt{20}\). От \(20 > 19 \Rightarrow \sqrt{20} > \sqrt{19} \Rightarrow 2\sqrt{5} > \sqrt{19}\).</p>
+      <p>б) \(3\sqrt{6} = \sqrt{3^2\cdot 6} = \sqrt{54}\), \(7 = \sqrt{7^2} = \sqrt{49}\). От \(54 > 49 \Rightarrow \sqrt{54} > \sqrt{49} \Rightarrow 3\sqrt{6} > 7\).</p>
+      <p>в) Всяко положително число е по-голямо от кое да е отрицателно число, т.е. \(\dfrac{1}{3}\sqrt{27} > -\dfrac{1}{5}\sqrt{125}\).</p>
+      <p>г) Внимаваме със знака „−“ пред корена.
+      <br>\(-2\sqrt{3} = -\sqrt{2^2\cdot 3} = -\sqrt{12}\), &nbsp; \(-3\sqrt{2} = -\sqrt{3^2\cdot 2} = -\sqrt{18}\).
+      <br>От \(12 < 18 \Rightarrow \sqrt{12} < \sqrt{18} \Rightarrow 2\sqrt{3} < 3\sqrt{2} \Rightarrow -2\sqrt{3} > -3\sqrt{2}\).</p>
+      <p>д) \(\dfrac{1}{2}\sqrt{8} = \sqrt{\dfrac{1}{4}\cdot 8} = \sqrt{2}\), &nbsp; \(\dfrac{1}{3}\sqrt{27} = \sqrt{\dfrac{1}{9}\cdot 27} = \sqrt{3}\).
+      <br>От \(2 < 3 \Rightarrow \sqrt{2} < \sqrt{3} \Rightarrow -\sqrt{2} > -\sqrt{3}\), т.е. \(-\dfrac{1}{2}\sqrt{8} > -\dfrac{1}{3}\sqrt{27}\).</p>
+    </div>
+  </div>
+
+  <div class="task">
+    <div class="task-title">Задача 6. Докажете, че:</div>
+    <div class="grid">
+      <div>а) \(1 < \sqrt{2} < 2\)</div><div>б) \(1{,}4 < \sqrt{2} < 1{,}5\)</div><div>в) \(1{,}41 < \sqrt{2} < 1{,}42\)</div>
+    </div>
+    <button class="btn" onclick="toggle(this)">Покажи решението</button>
+    <div class="sol hidden">
+      <p>а) От \(1 < 2 < 4\) следва, че \(\sqrt{1} < \sqrt{2} < \sqrt{4}\). Следователно \(1 < \sqrt{2} < 2\).</p>
+      <p>б) \(1{,}4^2 = 1{,}96\), \(1{,}5^2 = 2{,}25\). От \(1{,}4^2 < 2 < 1{,}5^2\) следва, че \(\sqrt{1{,}4^2} < \sqrt{2} < \sqrt{1{,}5^2}\). Следователно \(1{,}4 < \sqrt{2} < 1{,}5\).</p>
+      <p>в) \(1{,}41^2 = 1{,}9881\), \(1{,}42^2 = 2{,}0164\). От \(1{,}41^2 < 2 < 1{,}42^2\) следва, че \(1{,}41 < \sqrt{2} < 1{,}42\).</p>
+      <p class="note">От тези оценки намираме приближената стойност на \(\sqrt{2}\) с точност до 0,1: \(\sqrt{2} \approx 1{,}4\), и с точност до 0,01: \(\sqrt{2} \approx 1{,}41\).</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ТЕСТ ===================== -->
+<section id="test">
+  <h2>Тест</h2>
+  <p class="note">Избери верния отговор. Веднага ще видиш дали си прав.</p>
+  <div id="quiz">
+
+    <div class="q" data-answer="0">
+      <div class="q-text">1. След изнасяне на множител \(\sqrt{12} = ?\)</div>
+      <div class="opts"><button class="opt">\(2\sqrt{3}\)</button><button class="opt">\(4\sqrt{3}\)</button><button class="opt">\(3\sqrt{2}\)</button><button class="opt">\(6\sqrt{2}\)</button></div>
+      <div class="fb"></div>
+      <div class="hidden expl">\(\sqrt{12} = \sqrt{4\cdot 3} = 2\sqrt{3}\).</div>
+    </div>
+
+    <div class="q" data-answer="2">
+      <div class="q-text">2. След внасяне на множител \(3\sqrt{2} = ?\)</div>
+      <div class="opts"><button class="opt">\(\sqrt{6}\)</button><button class="opt">\(\sqrt{12}\)</button><button class="opt">\(\sqrt{18}\)</button><button class="opt">\(\sqrt{36}\)</button></div>
+      <div class="fb"></div>
+      <div class="hidden expl">\(3\sqrt{2} = \sqrt{3^2\cdot 2} = \sqrt{18}\).</div>
+    </div>
+
+    <div class="q" data-answer="1">
+      <div class="q-text">3. \(-2\sqrt{5} = ?\)</div>
+      <div class="opts"><button class="opt">\(\sqrt{20}\)</button><button class="opt">\(-\sqrt{20}\)</button><button class="opt">\(\sqrt{-20}\)</button><button class="opt">\(-\sqrt{10}\)</button></div>
+      <div class="fb"></div>
+      <div class="hidden expl">Внасяме само положителния множител 2, а минусът остава отпред: \(-2\sqrt{5} = -\sqrt{4\cdot 5} = -\sqrt{20}\).</div>
+    </div>
+
+    <div class="q" data-answer="3">
+      <div class="q-text">4. \(\sqrt{0{,}18} = ?\)</div>
+      <div class="opts"><button class="opt">\(3\sqrt{2}\)</button><button class="opt">\(0{,}9\sqrt{2}\)</button><button class="opt">\(0{,}03\sqrt{2}\)</button><button class="opt">\(0{,}3\sqrt{2}\)</button></div>
+      <div class="fb"></div>
+      <div class="hidden expl">\(\sqrt{0{,}18} = \dfrac{\sqrt{18}}{\sqrt{100}} = \dfrac{3\sqrt{2}}{10} = 0{,}3\sqrt{2}\).</div>
+    </div>
+
+    <div class="q" data-answer="0">
+      <div class="q-text">5. \(\sqrt{50}+\sqrt{8} = ?\)</div>
+      <div class="opts"><button class="opt">\(7\sqrt{2}\)</button><button class="opt">\(\sqrt{58}\)</button><button class="opt">\(9\sqrt{2}\)</button><button class="opt">\(5\sqrt{2}\)</button></div>
+      <div class="fb"></div>
+      <div class="hidden expl">\(\sqrt{50}+\sqrt{8} = 5\sqrt{2}+2\sqrt{2} = 7\sqrt{2}\).</div>
+    </div>
+
+    <div class="q" data-answer="2">
+      <div class="q-text">6. \(4\sqrt{3}-\sqrt{27} = ?\)</div>
+      <div class="opts"><button class="opt">\(3\sqrt{3}\)</button><button class="opt">\(0\)</button><button class="opt">\(\sqrt{3}\)</button><button class="opt">\(4\sqrt{-24}\)</button></div>
+      <div class="fb"></div>
+      <div class="hidden expl">\(4\sqrt{3}-\sqrt{27} = 4\sqrt{3}-3\sqrt{3} = \sqrt{3}\).</div>
+    </div>
+
+    <div class="q" data-answer="0">
+      <div class="q-text">7. Сравнете \(2\sqrt{7}\) и \(5\).</div>
+      <div class="opts"><button class="opt">\(2\sqrt{7} > 5\)</button><button class="opt">\(2\sqrt{7} < 5\)</button><button class="opt">\(2\sqrt{7} = 5\)</button></div>
+      <div class="fb"></div>
+      <div class="hidden expl">\(2\sqrt{7} = \sqrt{28}\), \(5 = \sqrt{25}\). От \(28 > 25\) следва \(2\sqrt{7} > 5\).</div>
+    </div>
+
+    <div class="q" data-answer="1">
+      <div class="q-text">8. Сравнете \(-3\sqrt{2}\) и \(-2\sqrt{3}\).</div>
+      <div class="opts"><button class="opt">\(-3\sqrt{2} > -2\sqrt{3}\)</button><button class="opt">\(-3\sqrt{2} < -2\sqrt{3}\)</button><button class="opt">\(-3\sqrt{2} = -2\sqrt{3}\)</button></div>
+      <div class="fb"></div>
+      <div class="hidden expl">\(3\sqrt{2} = \sqrt{18} > \sqrt{12} = 2\sqrt{3}\). При минус знакът се обръща: \(-3\sqrt{2} < -2\sqrt{3}\).</div>
+    </div>
+
+    <div class="q" data-answer="2">
+      <div class="q-text">9. Между кои две последователни цели числа е \(\sqrt{40}\)?</div>
+      <div class="opts"><button class="opt">4 и 5</button><button class="opt">5 и 6</button><button class="opt">6 и 7</button><button class="opt">19 и 21</button></div>
+      <div class="fb"></div>
+      <div class="hidden expl">\(36 < 40 < 49\), значи \(6 < \sqrt{40} < 7\).</div>
+    </div>
+
+    <div class="q" data-answer="0">
+      <div class="q-text">10. \(\dfrac{\sqrt{75}-\sqrt{12}}{\sqrt{3}} = ?\)</div>
+      <div class="opts"><button class="opt">\(3\)</button><button class="opt">\(\sqrt{3}\)</button><button class="opt">\(7\)</button><button class="opt">\(21\)</button></div>
+      <div class="fb"></div>
+      <div class="hidden expl">\(\dfrac{5\sqrt{3}-2\sqrt{3}}{\sqrt{3}} = \dfrac{3\sqrt{3}}{\sqrt{3}} = 3\).</div>
+    </div>
+
+  </div>
+  <div id="score">Резултат: 0 от 10</div>
+  <div style="text-align:center"><button class="btn secondary" onclick="resetQuiz()">Започни отначало</button></div>
+</section>
+
+<!-- ===================== ЗАДАЧИ ЗА УПРАЖНЕНИЕ ===================== -->
+<section id="zadachi">
+  <h2>Задачи за упражнение</h2>
+  <div style="text-align:right"><button class="btn secondary" onclick="toggleAll(true)">Покажи всички отговори</button> <button class="btn secondary" onclick="toggleAll(false)">Скрий всички</button></div>
+
+  <div class="task practice">
+    <div class="task-title">Задача 7. Кои от дадените равенства са верни?</div>
+    <div class="grid">
+      <div>а) \(\sqrt{45} = 9\sqrt{5}\)</div><div>б) \(-3\sqrt{5} = \sqrt{45}\)</div>
+      <div>в) \(\dfrac{1}{3}\sqrt{3} = 1\)</div><div>г) \(\dfrac{2}{5}\sqrt{75} = \sqrt{12}\)</div>
+    </div>
+    <button class="btn" onclick="toggle(this)">Покажи решението</button>
+    <div class="sol hidden">
+      <p>а) \(\sqrt{45} = \sqrt{9\cdot 5} = 3\sqrt{5} \mathbin{\color{#d64545}{\boldsymbol{\neq}}} 9\sqrt{5}\) – <b>невярно</b>.</p>
+      <p>б) \(-3\sqrt{5} = -\sqrt{45} \mathbin{\color{#d64545}{\boldsymbol{\neq}}} \sqrt{45}\) – <b>невярно</b> (лявата страна е отрицателна, дясната – положителна).</p>
+      <p>в) \(\dfrac{1}{3}\sqrt{3} = \sqrt{\dfrac{1}{9}\cdot 3} = \sqrt{\dfrac{1}{3}} \mathbin{\color{#d64545}{\boldsymbol{\neq}}} 1\) – <b>невярно</b>.</p>
+      <p>г) \(\dfrac{2}{5}\sqrt{75} = \dfrac{2}{5}\cdot 5\sqrt{3} = 2\sqrt{3} = \sqrt{4\cdot 3} = \sqrt{12}\) – <b>вярно</b>.</p>
+    </div>
+  </div>
+
+  <div class="task practice">
+    <div class="task-title">Задача 8. Извършете действието събиране или изваждане.</div>
+    <div class="grid">
+      <div>а) \(\sqrt{72}+\sqrt{18}\)</div><div>б) \(5\sqrt{12}-\sqrt{27}\)</div><div>в) \(5\sqrt{48}-20\sqrt{3}\)</div>
+      <div>г) \(\dfrac{2}{3}\sqrt{27}-\sqrt{3}\)</div><div>д) \(0{,}2\sqrt{200}-0{,}4\sqrt{50}\)</div><div>е) \(\sqrt{300}+\sqrt{48}-7\sqrt{12}\)</div>
+    </div>
+    <button class="btn" onclick="toggle(this)">Покажи решението</button>
+    <div class="sol hidden">
+      <p>а) \(\sqrt{72}+\sqrt{18} = \sqrt{36\cdot 2}+\sqrt{9\cdot 2} = 6\sqrt{2}+3\sqrt{2} = 9\sqrt{2}\)</p>
+      <p>б) \(5\sqrt{12}-\sqrt{27} = 5\cdot 2\sqrt{3}-3\sqrt{3} = 10\sqrt{3}-3\sqrt{3} = 7\sqrt{3}\)</p>
+      <p>в) \(5\sqrt{48}-20\sqrt{3} = 5\cdot 4\sqrt{3}-20\sqrt{3} = 20\sqrt{3}-20\sqrt{3} = 0\)</p>
+      <p>г) \(\dfrac{2}{3}\sqrt{27}-\sqrt{3} = \dfrac{2}{3}\cdot 3\sqrt{3}-\sqrt{3} = 2\sqrt{3}-\sqrt{3} = \sqrt{3}\)</p>
+      <p>д) \(0{,}2\sqrt{200}-0{,}4\sqrt{50} = 0{,}2\cdot 10\sqrt{2}-0{,}4\cdot 5\sqrt{2} = 2\sqrt{2}-2\sqrt{2} = 0\)</p>
+      <p>е) \(\sqrt{300}+\sqrt{48}-7\sqrt{12} = 10\sqrt{3}+4\sqrt{3}-7\cdot 2\sqrt{3} = 14\sqrt{3}-14\sqrt{3} = 0\)</p>
+    </div>
+  </div>
+
+  <div class="task practice">
+    <div class="task-title">Задача 9. Сравнете числата.</div>
+    <div class="grid">
+      <div>а) \(9\) и \(\sqrt{82}\)</div><div>б) \(3\sqrt{7}\) и \(5\)</div><div>в) \(-\sqrt{99}\) и \(-10\)</div>
+    </div>
+    <button class="btn" onclick="toggle(this)">Покажи решението</button>
+    <div class="sol hidden">
+      <p>а) \(9 = \sqrt{81}\). От \(81 < 82 \Rightarrow \sqrt{81} < \sqrt{82} \Rightarrow 9 < \sqrt{82}\).</p>
+      <p>б) \(3\sqrt{7} = \sqrt{63}\), \(5 = \sqrt{25}\). От \(63 > 25 \Rightarrow 3\sqrt{7} > 5\).</p>
+      <p>в) \(-10 = -\sqrt{100}\). От \(99 < 100 \Rightarrow \sqrt{99} < \sqrt{100} \Rightarrow -\sqrt{99} > -10\).</p>
+    </div>
+  </div>
+
+  <div class="task practice">
+    <div class="task-title">Задача 10. Кое е най-голямото от числата \(-3\sqrt{3}\), \(\sqrt{(-3)^2}\), \(-2\sqrt{5}\), \(-2^2\sqrt{2}\)?</div>
+    <button class="btn" onclick="toggle(this)">Покажи решението</button>
+    <div class="sol hidden">
+      <p>\(\sqrt{(-3)^2} = |-3| = 3\) – единственото положително число.</p>
+      <p>Останалите са отрицателни: \(-3\sqrt{3} = -\sqrt{27}\), \(-2\sqrt{5} = -\sqrt{20}\), \(-2^2\sqrt{2} = -4\sqrt{2} = -\sqrt{32}\).</p>
+      <p><b>Най-голямото число е \(\sqrt{(-3)^2} = 3\).</b></p>
+      <p class="note">Подредени: \(-4\sqrt{2} < -3\sqrt{3} < -2\sqrt{5} < 3\).</p>
+    </div>
+  </div>
+
+  <div class="task practice">
+    <div class="task-title">Задача 11. Намерете приближения на числото \(\sqrt{5}\) с точност: а) до 0,1; б) до 0,01.</div>
+    <button class="btn" onclick="toggle(this)">Покажи решението</button>
+    <div class="sol hidden">
+      <p>Първо: \(4 < 5 < 9 \Rightarrow 2 < \sqrt{5} < 3\).</p>
+      <p>а) \(2{,}2^2 = 4{,}84\), \(2{,}3^2 = 5{,}29\). От \(2{,}2^2 < 5 < 2{,}3^2 \Rightarrow 2{,}2 < \sqrt{5} < 2{,}3\). Следователно \(\sqrt{5} \approx 2{,}2\).</p>
+      <p>б) \(2{,}23^2 = 4{,}9729\), \(2{,}24^2 = 5{,}0176\). От \(2{,}23^2 < 5 < 2{,}24^2 \Rightarrow 2{,}23 < \sqrt{5} < 2{,}24\). Следователно \(\sqrt{5} \approx 2{,}23\).</p>
+    </div>
+  </div>
+
+  <div class="task practice">
+    <div class="task-title">Задача 12. Изнесете или внесете множител.</div>
+    <div class="grid">
+      <div>а) изнесете: \(\sqrt{50}\)</div><div>б) изнесете: \(\sqrt{0{,}08}\)</div><div>в) изнесете: \(\sqrt{\dfrac{48}{25}}\)</div>
+      <div>г) внесете: \(3\sqrt{5}\)</div><div>д) внесете: \(-4\sqrt{2}\)</div><div>е) внесете: \(\dfrac{1}{2}\sqrt{12}\)</div>
+    </div>
+    <button class="btn" onclick="toggle(this)">Покажи решението</button>
+    <div class="sol hidden">
+      <p>а) \(\sqrt{50} = \sqrt{25\cdot 2} = 5\sqrt{2}\)</p>
+      <p>б) \(\sqrt{0{,}08} = \dfrac{\sqrt{4\cdot 2}}{\sqrt{100}} = \dfrac{2\sqrt{2}}{10} = 0{,}2\sqrt{2}\)</p>
+      <p>в) \(\sqrt{\dfrac{48}{25}} = \dfrac{\sqrt{16\cdot 3}}{5} = \dfrac{4\sqrt{3}}{5}\)</p>
+      <p>г) \(3\sqrt{5} = \sqrt{9\cdot 5} = \sqrt{45}\)</p>
+      <p>д) \(-4\sqrt{2} = -\sqrt{16\cdot 2} = -\sqrt{32}\)</p>
+      <p>е) \(\dfrac{1}{2}\sqrt{12} = \sqrt{\dfrac{1}{4}\cdot 12} = \sqrt{3}\)</p>
+    </div>
+  </div>
+
+  <div class="task practice">
+    <div class="task-title">Задача 13. Сравнете числата.</div>
+    <div class="grid">
+      <div>а) \(4\sqrt{3}\) и \(3\sqrt{5}\)</div><div>б) \(-5\sqrt{2}\) и \(-4\sqrt{3}\)</div>
+    </div>
+    <button class="btn" onclick="toggle(this)">Покажи решението</button>
+    <div class="sol hidden">
+      <p>а) \(4\sqrt{3} = \sqrt{48}\), \(3\sqrt{5} = \sqrt{45}\). От \(48 > 45 \Rightarrow 4\sqrt{3} > 3\sqrt{5}\).</p>
+      <p>б) \(5\sqrt{2} = \sqrt{50}\), \(4\sqrt{3} = \sqrt{48}\). От \(50 > 48 \Rightarrow 5\sqrt{2} > 4\sqrt{3} \Rightarrow -5\sqrt{2} < -4\sqrt{3}\).</p>
+    </div>
+  </div>
+
+  <div class="task practice">
+    <div class="task-title">Задача 14. Пресметнете стойността на израза \(\dfrac{\sqrt{50}+\sqrt{18}}{4\sqrt{2}}\).</div>
+    <button class="btn" onclick="toggle(this)">Покажи решението</button>
+    <div class="sol hidden">
+      <p>\(\dfrac{\sqrt{50}+\sqrt{18}}{4\sqrt{2}} = \dfrac{5\sqrt{2}+3\sqrt{2}}{4\sqrt{2}} = \dfrac{8\sqrt{2}}{4\sqrt{2}} = 2\)</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <div class="sf-logo" aria-hidden="true">∑</div>
+        <div class="sf-brand-text">
+          <div class="sf-name">Мат Зона</div>
+          <div class="sf-tagline">Образователен портал по математика</div>
+        </div>
+      </div>
+      <ul class="sf-links" aria-label="Навигация във футъра">
+        <li><a href="../index.html">Начало</a></li>
+        <li><a href="../8-klas/index.html">8. клас</a></li>
+        <li><a href="../9-klas/index.html">9. клас</a></li>
+        <li><a href="../11-klas/index.html">11. клас</a></li>
+      </ul>
+    </div>
+    <div class="sf-copy">© 2026 Даниела Петрова · Учебни материали с образователна цел</div>
+  </div>
+</footer>
+
+<script>
+  function toggle(btn){
+    const sol = btn.nextElementSibling;
+    const hidden = sol.classList.toggle('hidden');
+    btn.textContent = hidden ? 'Покажи решението' : 'Скрий решението';
+  }
+  function toggleAll(show){
+    document.querySelectorAll('#zadachi .practice').forEach(t=>{
+      const sol = t.querySelector('.sol'), btn = t.querySelector('.btn');
+      sol.classList.toggle('hidden', !show);
+      btn.textContent = show ? 'Скрий решението' : 'Покажи решението';
+    });
+  }
+
+  let score = 0, answered = 0;
+  const total = document.querySelectorAll('#quiz .q').length;
+  function updateScore(){
+    const s = document.getElementById('score');
+    s.textContent = 'Резултат: ' + score + ' от ' + total +
+      (answered === total ? (score === total ? ' Отлично!' : score >= total*0.7 ? ' Много добре!' : ' – прегледай теорията и опитай пак!') : '');
+  }
+  document.querySelectorAll('#quiz .q').forEach(q=>{
+    const correct = +q.dataset.answer;
+    const opts = q.querySelectorAll('.opt');
+    opts.forEach((o,i)=>{
+      o.addEventListener('click',()=>{
+        opts.forEach(b=>b.disabled = true);
+        opts[correct].classList.add('correct');
+        const fb = q.querySelector('.fb');
+        const expl = q.querySelector('.expl').innerHTML;
+        if(i === correct){ score++; fb.innerHTML = '<span style="color:var(--ok);font-weight:700">Вярно!</span> ' + expl; }
+        else { o.classList.add('wrong'); fb.innerHTML = '<span style="color:var(--bad);font-weight:700">Грешно.</span> ' + expl; }
+        answered++; updateScore();
+      });
+    });
+  });
+  function resetQuiz(){
+    score = 0; answered = 0;
+    document.querySelectorAll('#quiz .opt').forEach(o=>{o.disabled=false;o.classList.remove('correct','wrong');});
+    document.querySelectorAll('#quiz .fb').forEach(f=>f.innerHTML='');
+    updateScore();
+  }
+
+  document.addEventListener('DOMContentLoaded',()=>{
+    renderMathInElement(document.body,{
+      delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],
+      throwOnError:false
+    });
+  });
+</script>
+<script src="../urok.js?v=20261129" defer></script>
+<script src="../totop.js?v=20261126m" defer></script>
+</body>
+</html>
