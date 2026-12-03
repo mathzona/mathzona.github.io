@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Упражнение върху свойствата на квадратния корен – урок за 8 клас</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>∑</text></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+  :root{
+    --main:#4a5bc4; --main-light:#e8ebfa; --accent:#f2c230; --ok:#2e9e5b; --bad:#d64545;
+    --text:#222; --muted:#666; --card:#fff; --bg:#f4f6fc;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  h1{color:var(--main);margin:10px 0 6px;font-size:1.9rem}
+  main{padding:20px 16px 60px}
+  section{background:var(--card);border-radius:14px;padding:22px 24px;margin:22px 0;box-shadow:0 3px 12px rgba(0,0,0,.06)}
+  h2{color:var(--main);margin-top:0;border-bottom:3px solid var(--main-light);padding-bottom:8px}
+  h3{color:var(--main);margin:22px 0 8px}
+  .rule{background:var(--main-light);border-left:5px solid var(--main);border-radius:8px;padding:12px 16px;margin:12px 0}
+  .rule b{color:var(--main)}
+  .warn{background:#fff6d6;border-left:5px solid var(--accent);border-radius:8px;padding:12px 16px;margin:12px 0}
+  .bad-rule{background:#fde8e8;border-left:5px solid var(--bad);border-radius:8px;padding:12px 16px;margin:12px 0}
+  .task{border:1px solid #dde2f5;border-radius:12px;padding:14px 18px;margin:16px 0}
+  .task-title{font-weight:700;color:var(--main);font-size:1.08rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px 18px;margin:8px 0}
+  .sol{background:#f8f9fe;border-radius:8px;padding:10px 14px;margin-top:10px}
+  .sol p{margin:6px 0}
+  .btn{background:var(--main);color:#fff;border:none;border-radius:20px;padding:7px 16px;font-size:.92rem;cursor:pointer;margin-top:8px}
+  .btn:hover{background:#3949a8}
+  .btn.secondary{background:#fff;color:var(--main);border:2px solid var(--main)}
+  .hidden{display:none}
+  .note{color:var(--muted);font-size:.93rem}
+  /* тест */
+  .q{border:1px solid #dde2f5;border-radius:12px;padding:14px 18px;margin:14px 0}
+  .q-text{font-weight:600;margin-bottom:8px}
+  .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+  .opt{border:2px solid #d5daf0;background:#fff;border-radius:10px;padding:8px 10px;cursor:pointer;text-align:left;font-size:1rem}
+  .opt:hover{border-color:var(--main)}
+  .opt.correct{border-color:var(--ok);background:#e3f6ea}
+  .opt.wrong{border-color:var(--bad);background:#fde8e8}
+  .opt:disabled{cursor:default}
+  .fb{margin-top:8px;font-size:.95rem}
+  #score{font-size:1.15rem;font-weight:700;text-align:center;margin-top:14px;padding:12px;border-radius:10px;background:var(--main-light);color:var(--main)}
+  table.cmp{border-collapse:collapse;margin:10px 0;width:100%}
+  table.cmp td,table.cmp th{border:1px solid #dde2f5;padding:8px 10px;text-align:center}
+  table.cmp th{background:var(--main-light);color:var(--main)}
+  .katex-display{overflow-x:auto;overflow-y:hidden}
+</style>
+<link rel="stylesheet" href="../footer.css?v=20261126m">
+<link rel="stylesheet" href="../urok.css?v=20261129">
+</head>
+<body>
+<div class="bg" id="bg" aria-hidden="true" data-sym='["(√a)² = a", "√(a²) = |a|", "√a · √b = √(ab)", "√a / √b = √(a/b)", "√(a²ⁿ) = |a|ⁿ", "√(−21)² = 21", "(−√2)² = 2", "−√4 = −2", "√(9+16) = 5", "√(a+b) ≠ √a + √b", "√2 · √8 = 4", "√125 / √5 = 5", "√(3⁶) = 27", "√((−5)⁶) = 125", "x + 8 ≥ 0", "√0,01 = 0,1", "√(13² − 5²) = 12", "a ≥ 0"]'></div>
+<main class="urok">
+<nav class="snav" aria-label="Главно меню">
+  <a href="../index.html">Начало</a>
+  <a href="index.html">8. клас</a>
+</nav>
+<h1 style="text-align: center;">Упражнение върху свойствата на квадратния корен</h1>
+<nav class="tnav" aria-label="Съдържание на урока">
+<a href="#teoria">Теория</a><a href="#resheni">Решени задачи</a><a href="#test">Тест</a><a href="#zadachi">Задачи</a>
+</nav>
+
+<!-- ===================== ТЕОРИЯ ===================== -->
+<section id="teoria">
+  <h2>Да си припомним</h2>
+
+  <div class="rule"><b>Определение.</b> Квадратен корен от неотрицателното число \(a\) е неотрицателното число, чийто квадрат е \(a\).
+  <br>\(\sqrt{a}\) има смисъл <b>само ако \(a \ge 0\)</b>, и винаги \(\sqrt{a} \ge 0\).</div>
+
+  <h3>Основни свойства</h3>
+  <div class="rule"><b>1.</b> \(\left(\sqrt{a}\right)^2 = a\), &nbsp;при \(a \ge 0\). &nbsp;&nbsp; Пример: \(\left(\sqrt{7{,}1}\right)^2 = 7{,}1\)</div>
+  <div class="rule"><b>2.</b> \(\sqrt{a^2} = |a|\) &nbsp;за всяко \(a\). &nbsp;&nbsp; Пример: \(\sqrt{(-21)^2} = |-21| = 21\)</div>
+  <div class="rule"><b>3.</b> \(\sqrt{a}\cdot\sqrt{b} = \sqrt{a\cdot b}\) &nbsp;и&nbsp; \(\dfrac{\sqrt{a}}{\sqrt{b}} = \sqrt{\dfrac{a}{b}}\), &nbsp;при \(a\ge 0,\ b \ge 0\) (за частното \(b>0\)).
+  <br>Пример: \(\sqrt{2}\cdot\sqrt{8} = \sqrt{16} = 4\), &nbsp; \(\dfrac{\sqrt{125}}{\sqrt{5}} = \sqrt{25} = 5\)</div>
+  <div class="rule"><b>4.</b> Ако \(n\) е естествено число, то \(\sqrt{a^{2n}} = \sqrt{\left(a^{n}\right)^2} = \left|a^{n}\right| = |a|^n\) за всяко \(a\).
+  <br>Пример: \(\sqrt{(-5)^6} = \sqrt{\left((-5)^3\right)^2} = |-5|^3 = 125\)</div>
+
+  <div class="bad-rule"><b>Внимание!</b> Коренът от сбор (разлика) <b>НЕ е</b> сбор (разлика) от корените:
+  \[\sqrt{a+b} \mathbin{\color{#d64545}{\boldsymbol{\neq}}} \sqrt{a} + \sqrt{b}, \qquad \sqrt{a-b} \mathbin{\color{#d64545}{\boldsymbol{\neq}}} \sqrt{a} - \sqrt{b}\]
+  Пример: \(\sqrt{9+16} = \sqrt{25} = 5\), а \(\sqrt{9}+\sqrt{16} = 3+4 = 7\).</div>
+
+  <div class="warn"><b>Ред на действията:</b><br>
+  1. кореняване и степенуване;<br>
+  2. умножение и деление;<br>
+  3. събиране и изваждане.<br>
+  Ако под корена има израз – първо пресмятаме него, после коренуваме.</div>
+
+  <div class="warn"><b>Не бъркай!</b> &nbsp; \((-\sqrt{2})^2 = 2\), &nbsp;но&nbsp; \(-\sqrt{4} = -2\), &nbsp;а \(\sqrt{-4}\) <b>няма смисъл</b>.
+  <br>Също: \(\sqrt{-5^2}\) няма смисъл, защото \(-5^2 = -25 < 0\), докато \(\sqrt{(-5)^2} = 5\).</div>
+</section>
+
+<!-- ===================== РЕШЕНИ ЗАДАЧИ ===================== -->
+<section id="resheni">
+  <h2>Решени задачи</h2>
+
+  <!-- Задача 1 -->
+  <div class="task">
+    <div class="task-title">Задача 1. Пресметнете.</div>
+    <div class="grid">
+      <div>а) \(\left(\sqrt{7{,}1}\right)^2\)</div><div>б) \(\left(-\sqrt{2}\right)^2\)</div>
+      <div>в) \(-\sqrt{4}\)</div><div>г) \(\sqrt{(-21)^2}\)</div>
+      <div>д) \(5\sqrt{36}-8\sqrt{9}\)</div><div>е) \(3\sqrt{3^2}-\sqrt{2}\cdot\sqrt{8}\)</div>
+      <div>ж) \(-\sqrt{0{,}01}+\dfrac{\sqrt{125}}{\sqrt{5}}\)</div>
+    </div>
+    <button class="btn" onclick="toggle(this)">Покажи решението</button>
+    <div class="sol hidden">
+      <p>а) \(\left(\sqrt{7{,}1}\right)^2 = 7{,}1\) &nbsp; <span class="note">(свойство 1)</span></p>
+      <p>б) \(\left(-\sqrt{2}\right)^2 = \left(\sqrt{2}\right)^2 = 2\) &nbsp; <span class="note">(четна степен „изяжда“ минуса)</span></p>
+      <p>в) \(-\sqrt{4} = -2\) &nbsp; <span class="note">(минусът е пред корена)</span></p>
+      <p>г) \(\sqrt{(-21)^2} = |-21| = 21\) &nbsp; <span class="note">(свойство 2)</span></p>
+      <p>д) \(5\sqrt{36}-8\sqrt{9} = 5\cdot 6 - 8\cdot 3 = 30-24 = 6\)</p>
+      <p>е) \(3\sqrt{3^2}-\sqrt{2}\cdot\sqrt{8} = 3\cdot 3 - \sqrt{16} = 9-4 = 5\)</p>
+      <p>ж) \(-\sqrt{0{,}01}+\dfrac{\sqrt{125}}{\sqrt{5}} = -0{,}1 + \sqrt{25} = -0{,}1+5 = 4{,}9\)</p>
+    </div>
+  </div>
+
+  <!-- Задача 2 -->
+  <div class="task">
+    <div class="task-title">Задача 2. Равни ли са стойностите на изразите?</div>
+    <div class="grid">
+      <div>а) \(\sqrt{3^2+4^2}\) и \(\sqrt{3^2}+\sqrt{4^2}\)</div>
+      <div>б) \(\sqrt{5^2-3^2}\) и \(\sqrt{5^2}-\sqrt{3^2}\)</div>
+    </div>
+    <button class="btn" onclick="toggle(this)">Покажи решението</button>
+    <div class="sol hidden">
+      <p>а) \(\sqrt{3^2+4^2} = \sqrt{9+16} = \sqrt{25} = 5\), а \(\sqrt{3^2}+\sqrt{4^2} = 3+4 = 7\).</p>
+      <p>Следователно \(\sqrt{3^2+4^2} \mathbin{\color{#d64545}{\boldsymbol{\neq}}} \sqrt{3^2}+\sqrt{4^2}\) – <b>не са равни</b> (5 ≠ 7).</p>
+      <p>б) \(\sqrt{5^2-3^2} = \sqrt{25-9} = \sqrt{16} = 4\), а \(\sqrt{5^2}-\sqrt{3^2} = 5-3 = 2\).</p>
+      <p>Следователно \(\sqrt{5^2-3^2} \mathbin{\color{#d64545}{\boldsymbol{\neq}}} \sqrt{5^2}-\sqrt{3^2}\) – <b>не са равни</b> (4 ≠ 2).</p>
+      <p class="note">Извод: \(\sqrt{a\pm b} \mathbin{\color{#d64545}{\boldsymbol{\neq}}} \sqrt{a}\pm\sqrt{b}\).</p>
+    </div>
+  </div>
+
+  <!-- Задача 3 -->
+  <div class="task">
+    <div class="task-title">Задача 3. Пресметнете.</div>
+    <div class="grid">
+      <div>а) \(\sqrt{0{,}3^2+0{,}4^2}\)</div><div>б) \(\sqrt{13^2-5^2}\)</div>
+      <div>в) \(\sqrt{2^0+3}\)</div><div>г) \(\sqrt{\dfrac{1}{3^{-2}}-2^3}\)</div>
+      <div>д) \(\sqrt{\sqrt{36}+19}\)</div><div>е) \(\sqrt{\sqrt{25}-4}\)</div>
+      <div>ж) \(\sqrt{\dfrac{1}{4}\sqrt{144}+13}\)</div>
+    </div>
+    <button class="btn" onclick="toggle(this)">Покажи решението</button>
+    <div class="sol hidden">
+      <p class="note">Първо пресмятаме израза под корена, после коренуваме.</p>
+      <p>а) \(\sqrt{0{,}3^2+0{,}4^2} = \sqrt{0{,}09+0{,}16} = \sqrt{0{,}25} = 0{,}5\)</p>
+      <p>б) \(\sqrt{13^2-5^2} = \sqrt{169-25} = \sqrt{144} = 12\)</p>
+      <p>в) \(\sqrt{2^0+3} = \sqrt{1+3} = \sqrt{4} = 2\)</p>
+      <p>г) \(\sqrt{\dfrac{1}{3^{-2}}-2^3} = \sqrt{3^2-8} = \sqrt{9-8} = \sqrt{1} = 1\)</p>
+      <p>д) \(\sqrt{\sqrt{36}+19} = \sqrt{6+19} = \sqrt{25} = 5\)</p>
+      <p>е) \(\sqrt{\sqrt{25}-4} = \sqrt{5-4} = \sqrt{1} = 1\)</p>
+      <p>ж) \(\sqrt{\dfrac{1}{4}\sqrt{144}+13} = \sqrt{\dfrac{1}{4}\cdot 12+13} = \sqrt{3+13} = \sqrt{16} = 4\)</p>
+    </div>
+  </div>
+
+  <!-- Задача 4 -->
+  <div class="task">
+    <div class="task-title">Задача 4. Намерете за кои стойности на \(x\) изразът има смисъл.</div>
+    <div class="grid">
+      <div>а) \(\sqrt{x+8}\)</div><div>б) \(\sqrt{4-3x}\)</div><div>в) \(\sqrt{\dfrac{7}{8}-7x}\)</div>
+    </div>
+    <button class="btn" onclick="toggle(this)">Покажи решението</button>
+    <div class="sol hidden">
+      <p class="note">Използваме, че \(\sqrt{a}\) съществува само ако \(a \ge 0\).</p>
+      <p>а) \(x+8 \ge 0 \iff x \ge -8\)</p>
+      <p>б) \(4-3x \ge 0 \iff -3x \ge -4 \iff x \le \dfrac{4}{3}\) &nbsp; <span class="note">(при деление на отрицателно число знакът се обръща)</span></p>
+      <p>в) \(\dfrac{7}{8}-7x \ge 0 \iff -7x \ge -\dfrac{7}{8} \iff x \le \dfrac{1}{8}\)</p>
+    </div>
+  </div>
+
+  <!-- Задача 5 -->
+  <div class="task">
+    <div class="task-title">Задача 5. Кой от изразите НЯМА смисъл?</div>
+    <div class="grid">
+      <div>А) \(\sqrt{\left(3^2-4^2\right)^2}\)</div><div>Б) \(\sqrt{\dfrac{1}{2^{-4}}}\)</div>
+      <div>В) \(\sqrt{3^{-2}-\dfrac{1}{9}}\)</div><div>Г) \(\sqrt{36-7^2}\)</div>
+    </div>
+    <button class="btn" onclick="toggle(this)">Покажи решението</button>
+    <div class="sol hidden">
+      <p>А) \(\left(3^2-4^2\right)^2 = (-7)^2 = 49 \ge 0\) – има смисъл, \(\sqrt{49}=7\).</p>
+      <p>Б) \(\dfrac{1}{2^{-4}} = 2^4 = 16 \ge 0\) – има смисъл, \(\sqrt{16}=4\).</p>
+      <p>В) \(3^{-2}-\dfrac{1}{9} = \dfrac{1}{9}-\dfrac{1}{9} = 0\) – има смисъл, \(\sqrt{0}=0\).</p>
+      <p>Г) \(36-7^2 = 36-49 = -13 < 0\) – <b>няма смисъл</b>.</p>
+      <p><b>Отговор: Г)</b></p>
+    </div>
+  </div>
+
+  <!-- Задача 6 -->
+  <div class="task">
+    <div class="task-title">Задача 6. Пресметнете.</div>
+    <div class="grid">
+      <div>а) \(\sqrt{\left(\dfrac{3}{11}\right)^4}\)</div><div>б) \(\sqrt{(-3)^4}\)</div>
+      <div>в) \(\sqrt{7^8}\)</div><div>г) \(\sqrt{(-5)^6}\)</div>
+    </div>
+    <button class="btn" onclick="toggle(this)">Покажи решението</button>
+    <div class="sol hidden">
+      <p>а) \(\sqrt{\left(\dfrac{3}{11}\right)^4} = \sqrt{\left(\left(\dfrac{3}{11}\right)^2\right)^2} = \left(\dfrac{3}{11}\right)^2 = \dfrac{9}{121}\)</p>
+      <p>б) \(\sqrt{(-3)^4} = \sqrt{\left((-3)^2\right)^2} = (-3)^2 = 9\)</p>
+      <p>в) \(\sqrt{7^8} = \sqrt{\left(7^4\right)^2} = 7^4 = 2401\)</p>
+      <p>г) \(\sqrt{(-5)^6} = \sqrt{\left((-5)^3\right)^2} = \left|(-5)^3\right| = 5^3 = 125\)</p>
+    </div>
+  </div>
+
+  <div class="warn"><b>Извод от задача 6:</b> Ако \(n\) е естествено число, то \(\sqrt{a^{2n}} = \left|a^n\right|\) за всяко \(a\).
+  <br>(Понеже \(2n\) е четно число, то \(a^{2n} \ge 0\) за всяко \(a\).)</div>
+
+  <!-- Задача 7 -->
+  <div class="task">
+    <div class="task-title">Задача 7. Ако \(n\) е естествено число, определете дали равенството е вярно, невярно, или изразът в него няма смисъл.</div>
+    <div class="grid">
+      <div>а) \(\sqrt{3^{4n}} = 3^n\)</div><div>б) \(\sqrt{3^{4n}} = 81^n\)</div>
+      <div>в) \(\sqrt{(-5)^{2n}} = -5^n\)</div><div>г) \(\sqrt{(-5)^{4n}} = 25^n\)</div>
+      <div>д) \(\sqrt{7^2\cdot 3^3} = 21\sqrt{3}\)</div><div>е) \(\sqrt{3^6} = 27\)</div>
+      <div>ж) \(\sqrt{-5^2} = 25\)</div><div>з) \(-\sqrt{(-7)^4} = -49\)</div>
+    </div>
+    <button class="btn" onclick="toggle(this)">Покажи решението</button>
+    <div class="sol hidden">
+      <p>а) \(\sqrt{3^{4n}} = \sqrt{\left(3^{2n}\right)^2} = 3^{2n} \mathbin{\color{#d64545}{\boldsymbol{\neq}}} 3^n\) – <b>невярно</b>.</p>
+      <p>б) \(\sqrt{3^{4n}} = 3^{2n} = \left(3^2\right)^n = 9^n \mathbin{\color{#d64545}{\boldsymbol{\neq}}} 81^n\) – <b>невярно</b>. <span class="note">(\(81^n = 3^{4n}\) е изразът под корена, а не коренът от него)</span></p>
+      <p>в) \(\sqrt{(-5)^{2n}} = |-5|^n = 5^n \mathbin{\color{#d64545}{\boldsymbol{\neq}}} -5^n\) – <b>невярно</b>.</p>
+      <p>г) \(\sqrt{(-5)^{4n}} = \sqrt{\left((-5)^{2n}\right)^2} = (-5)^{2n} = 5^{2n} = \left(5^2\right)^n = 25^n\) – <b>вярно</b>.</p>
+      <p>д) \(\sqrt{7^2\cdot 3^3} = \sqrt{7^2\cdot 3^2\cdot 3} = 7\cdot 3\cdot\sqrt{3} = 21\sqrt{3}\) – <b>вярно</b>.</p>
+      <p>е) \(\sqrt{3^6} = \sqrt{\left(3^3\right)^2} = 3^3 = 27\) – <b>вярно</b>.</p>
+      <p>ж) Лявата страна <b>няма смисъл</b>, защото \(-5^2 = -25 < 0\).</p>
+      <p>з) \(-\sqrt{(-7)^4} = -\sqrt{7^4} = -\sqrt{\left(7^2\right)^2} = -7^2 = -49\) – <b>вярно</b>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ТЕСТ ===================== -->
+<section id="test">
+  <h2>Тест</h2>
+  <p class="note">Избери верния отговор. Веднага ще видиш дали си прав.</p>
+  <div id="quiz">
+
+    <div class="q" data-answer="1">
+      <div class="q-text">1. \(\sqrt{(-6)^2} = ?\)</div>
+      <div class="opts"><button class="opt">\(-6\)</button><button class="opt">\(6\)</button><button class="opt">\(36\)</button><button class="opt">няма смисъл</button></div>
+      <div class="fb"></div>
+      <div class="hidden expl">\(\sqrt{(-6)^2} = |-6| = 6\).</div>
+    </div>
+
+    <div class="q" data-answer="2">
+      <div class="q-text">2. \(\left(-\sqrt{5}\right)^2 = ?\)</div>
+      <div class="opts"><button class="opt">\(-5\)</button><button class="opt">\(25\)</button><button class="opt">\(5\)</button><button class="opt">\(-25\)</button></div>
+      <div class="fb"></div>
+      <div class="hidden expl">\(\left(-\sqrt{5}\right)^2 = \left(\sqrt{5}\right)^2 = 5\).</div>
+    </div>
+
+    <div class="q" data-answer="2">
+      <div class="q-text">3. Кой от изразите НЯМА смисъл?</div>
+      <div class="opts"><button class="opt">\(\sqrt{(-3)^2}\)</button><button class="opt">\(-\sqrt{9}\)</button><button class="opt">\(\sqrt{-9}\)</button><button class="opt">\(\sqrt{9-8}\)</button></div>
+      <div class="fb"></div>
+      <div class="hidden expl">Под корена е \(-9 < 0\), значи \(\sqrt{-9}\) няма смисъл.</div>
+    </div>
+
+    <div class="q" data-answer="1">
+      <div class="q-text">4. \(\sqrt{16+9} = ?\)</div>
+      <div class="opts"><button class="opt">\(7\)</button><button class="opt">\(5\)</button><button class="opt">\(25\)</button><button class="opt">\(\sqrt{16}+\sqrt{9}\)</button></div>
+      <div class="fb"></div>
+      <div class="hidden expl">\(\sqrt{16+9} = \sqrt{25} = 5\). Не е вярно, че е равно на \(4+3=7\)!</div>
+    </div>
+
+    <div class="q" data-answer="3">
+      <div class="q-text">5. \(\sqrt{2^6} = ?\)</div>
+      <div class="opts"><button class="opt">\(4\)</button><button class="opt">\(2^3\cdot 2\)</button><button class="opt">\(64\)</button><button class="opt">\(8\)</button></div>
+      <div class="fb"></div>
+      <div class="hidden expl">\(\sqrt{2^6} = \sqrt{\left(2^3\right)^2} = 2^3 = 8\).</div>
+    </div>
+
+    <div class="q" data-answer="0">
+      <div class="q-text">6. Изразът \(\sqrt{x-5}\) има смисъл при:</div>
+      <div class="opts"><button class="opt">\(x \ge 5\)</button><button class="opt">\(x \le 5\)</button><button class="opt">\(x \ge -5\)</button><button class="opt">всяко \(x\)</button></div>
+      <div class="fb"></div>
+      <div class="hidden expl">\(x-5 \ge 0 \iff x \ge 5\).</div>
+    </div>
+
+    <div class="q" data-answer="2">
+      <div class="q-text">7. \(\sqrt{3}\cdot\sqrt{12} = ?\)</div>
+      <div class="opts"><button class="opt">\(\sqrt{15}\)</button><button class="opt">\(36\)</button><button class="opt">\(6\)</button><button class="opt">\(4\)</button></div>
+      <div class="fb"></div>
+      <div class="hidden expl">\(\sqrt{3}\cdot\sqrt{12} = \sqrt{36} = 6\).</div>
+    </div>
+
+    <div class="q" data-answer="1">
+      <div class="q-text">8. \(\dfrac{\sqrt{50}}{\sqrt{2}} = ?\)</div>
+      <div class="opts"><button class="opt">\(25\)</button><button class="opt">\(5\)</button><button class="opt">\(\sqrt{48}\)</button><button class="opt">\(10\)</button></div>
+      <div class="fb"></div>
+      <div class="hidden expl">\(\dfrac{\sqrt{50}}{\sqrt{2}} = \sqrt{\dfrac{50}{2}} = \sqrt{25} = 5\).</div>
+    </div>
+
+    <div class="q" data-answer="3">
+      <div class="q-text">9. \(\sqrt{(-2)^{10}} = ?\)</div>
+      <div class="opts"><button class="opt">\(-32\)</button><button class="opt">\(1024\)</button><button class="opt">\(-1024\)</button><button class="opt">\(32\)</button></div>
+      <div class="fb"></div>
+      <div class="hidden expl">\(\sqrt{(-2)^{10}} = \left|(-2)^5\right| = 2^5 = 32\).</div>
+    </div>
+
+    <div class="q" data-answer="0">
+      <div class="q-text">10. \(\sqrt{\sqrt{81}+7} = ?\)</div>
+      <div class="opts"><button class="opt">\(4\)</button><button class="opt">\(16\)</button><button class="opt">\(\sqrt{88}\)</button><button class="opt">\(10\)</button></div>
+      <div class="fb"></div>
+      <div class="hidden expl">\(\sqrt{\sqrt{81}+7} = \sqrt{9+7} = \sqrt{16} = 4\).</div>
+    </div>
+
+  </div>
+  <div id="score">Резултат: 0 от 10</div>
+  <div style="text-align:center"><button class="btn secondary" onclick="resetQuiz()">Започни отначало</button></div>
+</section>
+
+<!-- ===================== ЗАДАЧИ ЗА УПРАЖНЕНИЕ ===================== -->
+<section id="zadachi">
+  <h2>Задачи за упражнение</h2>
+  <div style="text-align:right"><button class="btn secondary" onclick="toggleAll(true)">Покажи всички отговори</button> <button class="btn secondary" onclick="toggleAll(false)">Скрий всички</button></div>
+
+  <!-- 8 -->
+  <div class="task practice">
+    <div class="task-title">Задача 8. Пресметнете.</div>
+    <div class="grid">
+      <div>а) \(\left(\sqrt{3{,}14}\right)^2\)</div><div>б) \(\left(-\sqrt{9}\right)^2\)</div><div>в) \(-\sqrt{36}\)</div>
+      <div>г) \(-5\sqrt{25}\)</div><div>д) \(\sqrt{(-16)^2}\)</div><div>е) \(\sqrt{3-\sqrt{4}}\)</div>
+      <div>ж) \(\sqrt{3\sqrt{9}+7}\)</div><div>з) \(\sqrt{2\sqrt{9}+6\sqrt{25}}\)</div><div>и) \(\sqrt{\dfrac{1}{25}+\dfrac{\sqrt{9}}{25}}\)</div>
+    </div>
+    <button class="btn" onclick="toggle(this)">Покажи решението</button>
+    <div class="sol hidden">
+      <p>а) \(\left(\sqrt{3{,}14}\right)^2 = 3{,}14\)</p>
+      <p>б) \(\left(-\sqrt{9}\right)^2 = (-3)^2 = 9\)</p>
+      <p>в) \(-\sqrt{36} = -6\)</p>
+      <p>г) \(-5\sqrt{25} = -5\cdot 5 = -25\)</p>
+      <p>д) \(\sqrt{(-16)^2} = |-16| = 16\)</p>
+      <p>е) \(\sqrt{3-\sqrt{4}} = \sqrt{3-2} = \sqrt{1} = 1\)</p>
+      <p>ж) \(\sqrt{3\sqrt{9}+7} = \sqrt{3\cdot 3+7} = \sqrt{16} = 4\)</p>
+      <p>з) \(\sqrt{2\sqrt{9}+6\sqrt{25}} = \sqrt{2\cdot 3+6\cdot 5} = \sqrt{6+30} = \sqrt{36} = 6\)</p>
+      <p>и) \(\sqrt{\dfrac{1}{25}+\dfrac{\sqrt{9}}{25}} = \sqrt{\dfrac{1}{25}+\dfrac{3}{25}} = \sqrt{\dfrac{4}{25}} = \dfrac{2}{5}\)</p>
+    </div>
+  </div>
+
+  <!-- 9 -->
+  <div class="task practice">
+    <div class="task-title">Задача 9. Равни ли са стойностите на изразите?</div>
+    <div class="grid">
+      <div>а) \(\sqrt{6^2+8^2}\) и \(\sqrt{6^2}+\sqrt{8^2}\)</div>
+      <div>б) \(\sqrt{10^2-6^2}\) и \(\sqrt{10^2}-\sqrt{6^2}\)</div>
+    </div>
+    <button class="btn" onclick="toggle(this)">Покажи решението</button>
+    <div class="sol hidden">
+      <p>а) \(\sqrt{6^2+8^2} = \sqrt{36+64} = \sqrt{100} = 10\), а \(\sqrt{6^2}+\sqrt{8^2} = 6+8 = 14\). <b>Не са равни.</b></p>
+      <p>б) \(\sqrt{10^2-6^2} = \sqrt{100-36} = \sqrt{64} = 8\), а \(\sqrt{10^2}-\sqrt{6^2} = 10-6 = 4\). <b>Не са равни.</b></p>
+    </div>
+  </div>
+
+  <!-- 10 -->
+  <div class="task practice">
+    <div class="task-title">Задача 10. Пресметнете.</div>
+    <div class="grid">
+      <div>а) \(4\sqrt{49}-3\sqrt{64}\)</div><div>б) \(\sqrt{5}\cdot\sqrt{20}-\sqrt{0{,}36}\)</div>
+      <div>в) \(\dfrac{\sqrt{72}}{\sqrt{2}}+\sqrt{(-4)^2}\)</div><div>г) \(\sqrt{\dfrac{1}{2^{-6}}-2^2\cdot 7}\)</div>
+    </div>
+    <button class="btn" onclick="toggle(this)">Покажи решението</button>
+    <div class="sol hidden">
+      <p>а) \(4\sqrt{49}-3\sqrt{64} = 4\cdot 7-3\cdot 8 = 28-24 = 4\)</p>
+      <p>б) \(\sqrt{5}\cdot\sqrt{20}-\sqrt{0{,}36} = \sqrt{100}-0{,}6 = 10-0{,}6 = 9{,}4\)</p>
+      <p>в) \(\dfrac{\sqrt{72}}{\sqrt{2}}+\sqrt{(-4)^2} = \sqrt{36}+|-4| = 6+4 = 10\)</p>
+      <p>г) \(\sqrt{\dfrac{1}{2^{-6}}-2^2\cdot 7} = \sqrt{2^6-28} = \sqrt{64-28} = \sqrt{36} = 6\)</p>
+    </div>
+  </div>
+
+  <!-- 11 -->
+  <div class="task practice">
+    <div class="task-title">Задача 11. Намерете за кои стойности на \(x\) изразът има смисъл.</div>
+    <div class="grid">
+      <div>а) \(\sqrt{2x-6}\)</div><div>б) \(\sqrt{5-x}\)</div>
+      <div>в) \(\sqrt{x^2+1}\)</div><div>г) \(\sqrt{-x^2}\)</div>
+    </div>
+    <button class="btn" onclick="toggle(this)">Покажи решението</button>
+    <div class="sol hidden">
+      <p>а) \(2x-6 \ge 0 \iff 2x \ge 6 \iff x \ge 3\)</p>
+      <p>б) \(5-x \ge 0 \iff -x \ge -5 \iff x \le 5\)</p>
+      <p>в) \(x^2 \ge 0\) за всяко \(x\), значи \(x^2+1 \ge 1 > 0\). Изразът има смисъл <b>за всяко \(x\)</b>.</p>
+      <p>г) \(-x^2 \le 0\) за всяко \(x\) и е равно на 0 само при \(x=0\). Изразът има смисъл <b>само при \(x=0\)</b>.</p>
+    </div>
+  </div>
+
+  <!-- 12 -->
+  <div class="task practice">
+    <div class="task-title">Задача 12. Кой от изразите НЯМА смисъл?</div>
+    <div class="grid">
+      <div>А) \(\sqrt{(2^2-5^2)^2}\)</div><div>Б) \(\sqrt{5^{-2}-\dfrac{1}{25}}\)</div>
+      <div>В) \(\sqrt{20-5^2}\)</div><div>Г) \(\sqrt{\dfrac{1}{3^{-2}}}\)</div>
+    </div>
+    <button class="btn" onclick="toggle(this)">Покажи решението</button>
+    <div class="sol hidden">
+      <p>А) \((4-25)^2 = (-21)^2 = 441 \ge 0\) – има смисъл.</p>
+      <p>Б) \(\dfrac{1}{25}-\dfrac{1}{25} = 0\) – има смисъл.</p>
+      <p>В) \(20-25 = -5 < 0\) – <b>няма смисъл</b>.</p>
+      <p>Г) \(\dfrac{1}{3^{-2}} = 9 \ge 0\) – има смисъл.</p>
+      <p><b>Отговор: В)</b></p>
+    </div>
+  </div>
+
+  <!-- 13 -->
+  <div class="task practice">
+    <div class="task-title">Задача 13. Пресметнете.</div>
+    <div class="grid">
+      <div>а) \(\sqrt{\left(\dfrac{2}{7}\right)^4}\)</div><div>б) \(\sqrt{(-2)^8}\)</div>
+      <div>в) \(\sqrt{10^6}\)</div><div>г) \(\sqrt{(-3)^6}\)</div>
+    </div>
+    <button class="btn" onclick="toggle(this)">Покажи решението</button>
+    <div class="sol hidden">
+      <p>а) \(\sqrt{\left(\dfrac{2}{7}\right)^4} = \left(\dfrac{2}{7}\right)^2 = \dfrac{4}{49}\)</p>
+      <p>б) \(\sqrt{(-2)^8} = \left|(-2)^4\right| = 16\)</p>
+      <p>в) \(\sqrt{10^6} = 10^3 = 1000\)</p>
+      <p>г) \(\sqrt{(-3)^6} = \left|(-3)^3\right| = |-27| = 27\)</p>
+    </div>
+  </div>
+
+  <!-- 14 -->
+  <div class="task practice">
+    <div class="task-title">Задача 14. Ако \(n\) е естествено число, определете дали равенството е вярно, невярно, или изразът в него няма смисъл.</div>
+    <div class="grid">
+      <div>а) \(\sqrt{4^{2n}} = 16^n\)</div><div>б) \(\sqrt{(-2)^{6n}} = 8^n\)</div>
+      <div>в) \(\sqrt{-3^2} = 3\)</div><div>г) \(-\sqrt{(-6)^2} = -6\)</div>
+      <div>д) \(\sqrt{5^2\cdot 2^3} = 10\sqrt{2}\)</div><div>е) \(\sqrt{(-7)^{2n}} = -7^n\)</div>
+    </div>
+    <button class="btn" onclick="toggle(this)">Покажи решението</button>
+    <div class="sol hidden">
+      <p>а) \(\sqrt{4^{2n}} = \sqrt{\left(4^n\right)^2} = 4^n \mathbin{\color{#d64545}{\boldsymbol{\neq}}} 16^n\) – <b>невярно</b>.</p>
+      <p>б) \(\sqrt{(-2)^{6n}} = \left|(-2)^{3n}\right| = 2^{3n} = \left(2^3\right)^n = 8^n\) – <b>вярно</b>.</p>
+      <p>в) \(-3^2 = -9 < 0\) – лявата страна <b>няма смисъл</b>.</p>
+      <p>г) \(-\sqrt{(-6)^2} = -|-6| = -6\) – <b>вярно</b>.</p>
+      <p>д) \(\sqrt{5^2\cdot 2^2\cdot 2} = 5\cdot 2\cdot\sqrt{2} = 10\sqrt{2}\) – <b>вярно</b>.</p>
+      <p>е) \(\sqrt{(-7)^{2n}} = 7^n \mathbin{\color{#d64545}{\boldsymbol{\neq}}} -7^n\) – <b>невярно</b>.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <div class="sf-logo" aria-hidden="true">∑</div>
+        <div class="sf-brand-text">
+          <div class="sf-name">Мат Зона</div>
+          <div class="sf-tagline">Образователен портал по математика</div>
+        </div>
+      </div>
+      <ul class="sf-links" aria-label="Навигация във футъра">
+        <li><a href="../index.html">Начало</a></li>
+        <li><a href="../8-klas/index.html">8. клас</a></li>
+        <li><a href="../9-klas/index.html">9. клас</a></li>
+        <li><a href="../11-klas/index.html">11. клас</a></li>
+      </ul>
+    </div>
+    <div class="sf-copy">© 2026 Даниела Петрова · Учебни материали с образователна цел</div>
+  </div>
+</footer>
+
+<script>
+  function toggle(btn){
+    const sol = btn.nextElementSibling;
+    const hidden = sol.classList.toggle('hidden');
+    btn.textContent = hidden ? 'Покажи решението' : 'Скрий решението';
+  }
+  function toggleAll(show){
+    document.querySelectorAll('#zadachi .practice').forEach(t=>{
+      const sol = t.querySelector('.sol'), btn = t.querySelector('.btn');
+      sol.classList.toggle('hidden', !show);
+      btn.textContent = show ? 'Скрий решението' : 'Покажи решението';
+    });
+  }
+
+  let score = 0, answered = 0;
+  const total = document.querySelectorAll('#quiz .q').length;
+  function updateScore(){
+    const s = document.getElementById('score');
+    s.textContent = 'Резултат: ' + score + ' от ' + total +
+      (answered === total ? (score === total ? ' Отлично!' : score >= total*0.7 ? ' Много добре!' : ' – прегледай теорията и опитай пак!') : '');
+  }
+  document.querySelectorAll('#quiz .q').forEach(q=>{
+    const correct = +q.dataset.answer;
+    const opts = q.querySelectorAll('.opt');
+    opts.forEach((o,i)=>{
+      o.addEventListener('click',()=>{
+        opts.forEach(b=>b.disabled = true);
+        opts[correct].classList.add('correct');
+        const fb = q.querySelector('.fb');
+        const expl = q.querySelector('.expl').innerHTML;
+        if(i === correct){ score++; fb.innerHTML = '<span style="color:var(--ok);font-weight:700">Вярно!</span> ' + expl; }
+        else { o.classList.add('wrong'); fb.innerHTML = '<span style="color:var(--bad);font-weight:700">Грешно.</span> ' + expl; }
+        answered++; updateScore();
+      });
+    });
+  });
+  function resetQuiz(){
+    score = 0; answered = 0;
+    document.querySelectorAll('#quiz .opt').forEach(o=>{o.disabled=false;o.classList.remove('correct','wrong');});
+    document.querySelectorAll('#quiz .fb').forEach(f=>f.innerHTML='');
+    updateScore();
+  }
+
+  document.addEventListener('DOMContentLoaded',()=>{
+    renderMathInElement(document.body,{
+      delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],
+      throwOnError:false
+    });
+  });
+</script>
+<script src="../urok.js?v=20261129" defer></script>
+<script src="../totop.js?v=20261126m" defer></script>
+</body>
+</html>
