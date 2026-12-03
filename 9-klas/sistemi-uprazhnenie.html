@@ -561,6 +561,198 @@
     </div>
   </div>
 
+  <h3>Задачи за самостоятелна работа</h3>
+
+  <div class="task practice">
+    <div class="task-title">Задача 21. Решете системата.</div>
+    <div class="grid">
+      <div>а) \(\sys{2x - 3y = 1}{x + 2y = 4}\)</div>
+      <div>б) \(\sys{5x + 2y = 3}{3x - 4y = 7}\)</div>
+      <div>в) \(\sys{0{,}2x + 0{,}5y = 1{,}6}{0{,}3x - 0{,}1y = 0{,}7}\)</div>
+    </div>
+    <button class="btn" onclick="toggle(this)">Покажи решението</button>
+    <div class="sol hidden">
+      <p><b>а)</b> Чрез заместване: \(x = 4 - 2y\); \(2(4 - 2y) - 3y = 1 \iff 8 - 7y = 1 \iff y = 1\), \(x = 2\).</p>
+      <p>Решението е \((2;\ 1)\).</p>
+      <p><b>б)</b> Умножаваме първото уравнение с 2:</p>
+      <p>\(\sys{10x + 4y = 6}{3x - 4y = 7} \Big\} + \Rightarrow 13x = 13 \Rightarrow x = 1\); \(5 + 2y = 3 \Rightarrow y = -1\).</p>
+      <p>Решението е \((1;\ -1)\).</p>
+      <p><b>в)</b> Умножаваме двете уравнения с 10: \(\sys{2x + 5y = 16}{3x - y = 7}\).</p>
+      <p>От второто \(y = 3x - 7\); \(2x + 5(3x - 7) = 16 \iff 17x = 51 \iff x = 3\), \(y = 2\).</p>
+      <p>Решението е \((3;\ 2)\).</p>
+    </div>
+  </div>
+
+  <div class="task practice">
+    <div class="task-title">Задача 22. Определете колко решения има системата и ги намерете.</div>
+    <div class="grid">
+      <div>а) \(\sys{6x - 9y = 12}{2x - 3y = 4}\)</div>
+      <div>б) \(\sys{x - 2y = 3}{-3x + 6y = 9}\)</div>
+      <div>в) \(\sys{3x + 2y = 5}{2x + 3y = 5}\)</div>
+    </div>
+    <button class="btn" onclick="toggle(this)">Покажи решението</button>
+    <div class="sol hidden">
+      <p><b>а)</b> Първото уравнение е второто, умножено по 3 – правите съвпадат. <b>Безброй много решения</b>: \(\left(x;\ \dfrac{2x - 4}{3}\right)\), \(x \in \mathbb{R}\).</p>
+      <p><b>б)</b> Умножаваме първото уравнение с 3 и събираме: \(\sys{3x - 6y = 9}{-3x + 6y = 9} \Big\} + \Rightarrow 0x + 0y = 18\) – невярно равенство. Системата <b>няма решение</b>.</p>
+      <p><b>в)</b> Изваждаме второто уравнение от първото: \(x - y = 0\), т.е. \(y = x\). Тогава \(3x + 2x = 5 \Rightarrow x = 1\), \(y = 1\). <b>Едно решение</b>: \((1;\ 1)\).</p>
+    </div>
+  </div>
+
+  <div class="task practice">
+    <div class="task-title">Задача 23. Опростете уравненията и решете системата.</div>
+    <div class="grid">
+      <div>а) \(\sys{(x + 3)(y - 2) = xy - 4}{(x - 2)(y + 1) = xy + 1}\)</div>
+      <div>б) \(\sys{\dfrac{x - 1}{2} + \dfrac{y + 1}{3} = 2}{\dfrac{x + 1}{4} + \dfrac{y - 1}{2} = \dfrac{3}{2}}\)</div>
+    </div>
+    <button class="btn" onclick="toggle(this)">Покажи решението</button>
+    <div class="sol hidden">
+      <p><b>а)</b> \(xy - 2x + 3y - 6 = xy - 4 \iff -2x + 3y = 2\);</p>
+      <p>\(xy + x - 2y - 2 = xy + 1 \iff x - 2y = 3 \iff x = 2y + 3\).</p>
+      <p>Заместваме: \(-2(2y + 3) + 3y = 2 \iff -y = 8 \iff y = -8\), \(x = -13\).</p>
+      <p>Решението е \((-13;\ -8)\).</p>
+      <p><b>б)</b> Умножаваме първото уравнение с 6, а второто – с 4:</p>
+      <p>\(3x - 3 + 2y + 2 = 12 \iff 3x + 2y = 13\);</p>
+      <p>\(x + 1 + 2y - 2 = 6 \iff x + 2y = 7\).</p>
+      <p>Изваждаме: \(2x = 6 \Rightarrow x = 3\); \(3 + 2y = 7 \Rightarrow y = 2\).</p>
+      <p>Решението е \((3;\ 2)\).</p>
+    </div>
+  </div>
+
+  <div class="task practice">
+    <div class="task-title">Задача 24. Решете системата.</div>
+    <div class="grid">
+      <div>а) \(\sys{|x + y| = 5}{x - y = 1}\)</div>
+      <div>б) \(\sys{|2x - y| = 3}{x + y = 6}\)</div>
+      <div>в) \(\sys{|x - 1| = y}{x + y = 5}\)</div>
+    </div>
+    <button class="btn" onclick="toggle(this)">Покажи решението</button>
+    <div class="sol hidden">
+      <p><b>а)</b> <b>I.</b> \(\sys{x + y = 5}{x - y = 1} \Big\} + \Rightarrow 2x = 6 \Rightarrow x = 3,\ y = 2\).</p>
+      <p><b>II.</b> \(\sys{x + y = -5}{x - y = 1} \Big\} + \Rightarrow 2x = -4 \Rightarrow x = -2,\ y = -3\).</p>
+      <p>Решенията са \((3;\ 2)\) и \((-2;\ -3)\).</p>
+      <hr>
+      <p><b>б)</b> От второто уравнение \(y = 6 - x\), тогава \(2x - y = 3x - 6\), т.е. \(|3x - 6| = 3\).</p>
+      <p><b>I.</b> \(3x - 6 = 3 \Rightarrow x = 3,\ y = 3\).</p>
+      <p><b>II.</b> \(3x - 6 = -3 \Rightarrow x = 1,\ y = 5\).</p>
+      <p>Решенията са \((3;\ 3)\) и \((1;\ 5)\).</p>
+      <hr>
+      <p><b>в)</b> Тук \(y \ge 0\) и \(x - 1 = y\) или \(x - 1 = -y\).</p>
+      <p><b>I.</b> \(\sys{x - 1 = y}{x + y = 5} \Rightarrow x + x - 1 = 5 \Rightarrow x = 3,\ y = 2 \ge 0\).</p>
+      <p><b>II.</b> \(\sys{y = 1 - x}{x + y = 5} \Rightarrow x + 1 - x = 5 \Rightarrow 1 = 5\) – невярно, тази система няма решение.</p>
+      <p>Решението е \((3;\ 2)\).</p>
+    </div>
+  </div>
+
+  <div class="task practice">
+    <div class="task-title">Задача 25. Намерете линейната функция.</div>
+    <div class="grid">
+      <div>а) Графиката на \(y = ax + b\) минава през точките \(A(2;\ 1)\) и \(B(-1;\ 7)\).</div>
+      <div>б) Графиката на \(g(x)\) е успоредна на графиката на \(f(x) = \dfrac{1}{2}x + 4\) и минава през точка \(N(4;\ -1)\).</div>
+    </div>
+    <button class="btn" onclick="toggle(this)">Покажи решението</button>
+    <div class="sol hidden">
+      <p><b>а)</b> \(\sys{2a + b = 1}{-a + b = 7}\). Изваждаме второто от първото: \(3a = -6 \Rightarrow a = -2\), \(b = 5\).</p>
+      <p>\(\Rightarrow y = -2x + 5\).</p>
+      <p><b>б)</b> Нека \(g(x) = ax + b\). Успоредност \(\Rightarrow a = \dfrac{1}{2}\). От \(g(4) = -1\): \(2 + b = -1 \Rightarrow b = -3\).</p>
+      <p>\(\Rightarrow g(x) = \dfrac{1}{2}x - 3\).</p>
+    </div>
+  </div>
+
+  <div class="task practice">
+    <div class="task-title">Задача 26. Намерете координатите на пресечната точка на графиките на функциите \(y = 3x - 5\) и \(y = -x + 7\).</div>
+    <button class="btn" onclick="toggle(this)">Покажи решението</button>
+    <div class="sol hidden">
+      <p>Решаваме системата \(\sys{y = 3x - 5}{y = -x + 7}\): \(3x - 5 = -x + 7 \iff 4x = 12 \iff x = 3\), \(y = 4\).</p>
+      <p>Пресечната точка е \((3;\ 4)\).</p>
+    </div>
+  </div>
+
+  <div class="task practice">
+    <div class="task-title">Задача 27. При какви стойности на параметъра \(a\) системата \(\sys{ax + 2y = 4}{3x + y = 2}\) има: а) безброй много решения; б) единствено решение?</div>
+    <button class="btn" onclick="toggle(this)">Покажи решението</button>
+    <div class="sol hidden">
+      <p>Умножаваме второто уравнение с 2: \(6x + 2y = 4\). Изваждаме го от първото: \((a - 6)x = 0\).</p>
+      <p><b>а)</b> При \(a = 6\) получаваме \(0x + 0y = 0\) – двете уравнения съвпадат и системата има <b>безброй много решения</b>: \((x;\ 2 - 3x)\), \(x \in \mathbb{R}\).</p>
+      <p><b>б)</b> При \(a \ne 6\) от \((a - 6)x = 0\) следва \(x = 0\), а \(y = 2\). Системата има <b>единствено решение</b> \((0;\ 2)\).</p>
+    </div>
+  </div>
+
+  <div class="task practice">
+    <div class="task-title">Задача 28. В един клас има 28 ученици. Момичетата са с 4 повече от момчетата. Колко са момичетата и колко – момчетата?</div>
+    <button class="btn" onclick="toggle(this)">Покажи решението</button>
+    <div class="sol hidden">
+      <p>Нека момичетата са \(x\), а момчетата – \(y\).</p>
+      <p>\(\sys{x + y = 28}{x - y = 4} \Big\} + \Rightarrow 2x = 32 \Rightarrow x = 16\), \(y = 12\).</p>
+      <p>Момичетата са 16, а момчетата – 12.</p>
+    </div>
+  </div>
+
+  <div class="task practice">
+    <div class="task-title">Задача 29. В един двор има кокошки и зайци – общо 20 глави и 56 крака. Колко са кокошките и колко – зайците?</div>
+    <button class="btn" onclick="toggle(this)">Покажи решението</button>
+    <div class="sol hidden">
+      <p>Нека кокошките са \(x\), а зайците – \(y\). Кокошката има 2 крака, а заекът – 4.</p>
+      <p>\(\sys{x + y = 20 \ /\cdot(-2)}{2x + 4y = 56} \iff \sys{-2x - 2y = -40}{2x + 4y = 56} \Big\} + \Rightarrow 2y = 16 \Rightarrow y = 8\), \(x = 12\).</p>
+      <p>Кокошките са 12, а зайците – 8.</p>
+    </div>
+  </div>
+
+  <div class="task practice">
+    <div class="task-title">Задача 30. 3 билета за възрастни и 2 билета за деца струват 26 евро, а 2 билета за възрастни и 3 билета за деца струват 24 евро. Колко струва един билет за възрастен и колко – един детски билет?</div>
+    <button class="btn" onclick="toggle(this)">Покажи решението</button>
+    <div class="sol hidden">
+      <p>Нека билетът за възрастен струва \(x\) евро, а детският – \(y\) евро.</p>
+      <p>\(\sys{3x + 2y = 26 \ /\cdot 3}{2x + 3y = 24 \ /\cdot(-2)} \iff \sys{9x + 6y = 78}{-4x - 6y = -48} \Big\} + \Rightarrow 5x = 30 \Rightarrow x = 6\)</p>
+      <p>\(18 + 2y = 26 \Rightarrow y = 4\).</p>
+      <p>Билетът за възрастен струва 6 евро, а детският – 4 евро.</p>
+    </div>
+  </div>
+
+  <div class="task practice">
+    <div class="task-title">Задача 31. Сборът от цифрите на едно двуцифрено число е 11. Ако разменим местата на цифрите, ще получим число, с 27 по-голямо от даденото. Намерете числото.</div>
+    <button class="btn" onclick="toggle(this)">Покажи решението</button>
+    <div class="sol hidden">
+      <p>Нека цифрата на десетиците е \(a\), а на единиците – \(b\). Числото е \(10a + b\), а след размяната – \(10b + a\).</p>
+      <p>\(\sys{a + b = 11}{(10b + a) - (10a + b) = 27} \iff \sys{a + b = 11}{9b - 9a = 27} \iff \sys{a + b = 11}{b - a = 3}\)</p>
+      <p>Събираме: \(2b = 14 \Rightarrow b = 7\), \(a = 4\).</p>
+      <p>Числото е 47 (проверка: \(74 - 47 = 27\)).</p>
+    </div>
+  </div>
+
+  <div class="task practice">
+    <div class="task-title">Задача 32. Решете графично системата \(\sys{x - y = -1}{x + 2y = 8}\) и намерете лицето на триъгълника, заграден от правите и ординатната ос.</div>
+    <button class="btn" onclick="toggle(this)">Покажи решението</button>
+    <div class="sol hidden">
+      <p>\(x - y = -1 \iff y = x + 1\): точки \((0;\ 1)\) и \((-1;\ 0)\).</p>
+      <p>\(x + 2y = 8\): точки \((0;\ 4)\) и \((8;\ 0)\).</p>
+      <div style="text-align:center;margin:10px 0">
+        <svg viewBox="0 0 320 300" width="320" style="max-width:100%;background:#fff;border:1px solid #dde2f5;border-radius:8px">
+          <g stroke="#eef0f8" stroke-width="1">
+            <line x1="10" y1="20" x2="310" y2="20"/><line x1="10" y1="50" x2="310" y2="50"/><line x1="10" y1="80" x2="310" y2="80"/><line x1="10" y1="110" x2="310" y2="110"/><line x1="10" y1="140" x2="310" y2="140"/><line x1="10" y1="170" x2="310" y2="170"/><line x1="10" y1="200" x2="310" y2="200"/><line x1="10" y1="260" x2="310" y2="260"/><line x1="10" y1="290" x2="310" y2="290"/>
+            <line x1="10" y1="10" x2="10" y2="295"/><line x1="40" y1="10" x2="40" y2="295"/><line x1="100" y1="10" x2="100" y2="295"/><line x1="130" y1="10" x2="130" y2="295"/><line x1="160" y1="10" x2="160" y2="295"/><line x1="190" y1="10" x2="190" y2="295"/><line x1="220" y1="10" x2="220" y2="295"/><line x1="250" y1="10" x2="250" y2="295"/><line x1="280" y1="10" x2="280" y2="295"/><line x1="310" y1="10" x2="310" y2="295"/>
+          </g>
+          <polygon points="70,200 70,110 130,140" fill="#4a5bc4" fill-opacity="0.18"/>
+          <line x1="5" y1="230" x2="314" y2="230" stroke="#333" stroke-width="1.5"/>
+          <line x1="70" y1="296" x2="70" y2="6" stroke="#333" stroke-width="1.5"/>
+          <text x="304" y="245" font-size="12">x</text><text x="76" y="16" font-size="12">y</text>
+          <text x="58" y="244" font-size="11">O</text>
+          <line x1="10" y1="260" x2="250" y2="20" stroke="#d64545" stroke-width="2.2"/>
+          <line x1="10" y1="80" x2="310" y2="230" stroke="#4a5bc4" stroke-width="2.2"/>
+          <circle cx="130" cy="140" r="4" fill="#222"/><text x="136" y="134" font-size="12" font-weight="bold">P(2; 3)</text>
+          <circle cx="70" cy="200" r="3" fill="#d64545"/><text x="76" y="214" font-size="11" fill="#d64545">(0; 1)</text>
+          <circle cx="40" cy="230" r="3" fill="#d64545"/>
+          <circle cx="70" cy="110" r="3" fill="#4a5bc4"/><text x="76" y="104" font-size="11" fill="#4a5bc4">(0; 4)</text>
+          <circle cx="310" cy="230" r="3" fill="#4a5bc4"/>
+          <text x="140" y="40" font-size="11" fill="#d64545">x − y = −1</text>
+          <text x="200" y="200" font-size="11" fill="#4a5bc4">x + 2y = 8</text>
+        </svg>
+      </div>
+      <p>Правите се пресичат в \(P(2;\ 3)\) (проверка: \(2 - 3 = -1\), \(2 + 6 = 8\)). Решението е \((2;\ 3)\).</p>
+      <p>Триъгълникът има основа върху ординатната ос от 1 до 4, т.е. с дължина 3, а височината е абсцисата на \(P\), т.е. 2.</p>
+      <p>\(S = \dfrac{1}{2}\cdot 3\cdot 2 = 3\) кв. ед.</p>
+    </div>
+  </div>
+
 </section>
 
 </main>
