@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Моделиране със системи линейни уравнения – урок за 9 клас</title>
+<style>
+  :root{
+    --main:#2b4c7e; --accent:#e07a2f; --light:#eef3fa; --ok:#2e7d32; --bad:#c62828;
+    --text:#222; --card:#fff; --border:#d5deea;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Arial,sans-serif;background:#f4f6fa;color:var(--text);line-height:1.6;font-size:17px}
+  main{padding:18px}
+  h1{color:var(--main);font-size:1.8em;line-height:1.25;margin:10px 0 4px}
+  section{background:var(--card);border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,.06);padding:20px 22px;margin-bottom:24px}
+  h2{color:var(--main);margin-top:0;border-bottom:3px solid var(--accent);display:inline-block;padding-bottom:4px}
+  h3{color:var(--main);margin-bottom:6px}
+  .def{background:var(--light);border-left:5px solid var(--main);padding:12px 16px;border-radius:8px;margin:12px 0}
+  .remember{border:2px dashed var(--accent);border-radius:12px;padding:14px 16px;margin:16px 0;background:#fff8f2}
+  .remember h3{margin-top:0;color:var(--accent)}
+  .task{border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:16px 0;background:#fcfdff}
+  .task .num{display:inline-block;background:var(--main);color:#fff;border-radius:50%;width:30px;height:30px;text-align:center;line-height:30px;font-weight:700;margin-right:8px}
+  .btn{background:var(--accent);color:#fff;border:none;border-radius:8px;padding:8px 16px;font-size:.95em;font-weight:600;cursor:pointer;margin-top:8px}
+  .btn:hover{filter:brightness(1.08)}
+  .btn.blue{background:var(--main)}
+  .solution{display:none;margin-top:12px;padding:12px 16px;background:#f3f8f1;border-left:5px solid var(--ok);border-radius:8px}
+  .solution.show{display:block}
+  .sys{display:inline-block;border-left:2px solid #333;padding:0 10px;margin:6px 6px;vertical-align:middle;line-height:1.7;white-space:nowrap}
+  .eq{display:inline-block;vertical-align:middle;margin:0 4px;font-weight:700}
+  .frac{display:inline-block;vertical-align:middle;text-align:center;font-size:.9em;margin:0 2px}
+  .frac span{display:block;padding:0 3px}
+  .frac span:first-child{border-bottom:1px solid #333}
+  i.v{font-family:"Times New Roman",serif;font-size:1.08em}
+  table{border-collapse:collapse;margin:10px 0;width:100%;max-width:560px}
+  th,td{border:1px solid #9fb0c8;padding:6px 10px;text-align:center}
+  th{background:var(--light);color:var(--main)}
+  .steps{display:grid;grid-template-columns:1fr;gap:10px;margin:12px 0}
+  .step{display:flex;gap:12px;align-items:flex-start;background:var(--light);padding:10px 12px;border-radius:10px}
+  .step b.n{background:var(--accent);color:#fff;border-radius:50%;min-width:28px;height:28px;text-align:center;line-height:28px}
+  .scheme{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin:12px 0}
+  .box{border:2px solid var(--main);border-radius:10px;padding:10px 12px;background:#fff;min-width:170px}
+  .arrow{font-size:1.6em;color:var(--accent);font-weight:700}
+  main svg{max-width:100%;height:auto}
+  .answer{font-weight:700;color:var(--ok)}
+  .q{border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin:12px 0}
+  .q p{margin:0 0 8px;font-weight:600}
+  .q label{display:block;padding:5px 8px;border-radius:6px;cursor:pointer}
+  .q label:hover{background:var(--light)}
+  .q.correct{border-color:var(--ok);background:#f1f8f1}
+  .q.wrong{border-color:var(--bad);background:#fdf1f1}
+  .expl{display:none;margin-top:8px;font-size:.95em;color:#333;background:#fff;border-left:4px solid var(--main);padding:6px 10px;border-radius:6px}
+  .expl.show{display:block}
+  #result{font-size:1.15em;font-weight:700;margin-top:12px}
+  @media (max-width:600px){body{font-size:16px}section{padding:16px}.sys{white-space:normal}}
+</style>
+<link rel="stylesheet" href="../footer.css?v=20261126m">
+<link rel="stylesheet" href="../urok.css?v=20261129">
+</head>
+<body>
+<div class="bg" id="bg" aria-hidden="true" data-sym='["y = 10 − 2,5x","y = 2 + 1,5x","E(2; 5)","x + y = 20","x − y = 4","10x + y","10y + x","100a + 10b + c","s = v · t","x + y","x − y","3x + 5y = 22","2x + 4y = 58","α + β = 180°","f(x) = kx + n","0,2x + 0,3y = 12","y = 2x + 3","(x; y)"]'></div>
+<main class="urok">
+<nav class="snav" aria-label="Главно меню">
+  <a href="../index.html">Начало</a>
+  <a href="index.html">9. клас</a>
+</nav>
+<h1 style="text-align: center;">Моделиране със системи линейни уравнения</h1>
+<nav class="tnav" aria-label="Съдържание на урока">
+<a href="#teoria">Теория</a><a href="#primeri">Примери</a><a href="#zadachi">Задачи</a><a href="#test">Тест</a>
+</nav>
+
+<!-- ===================== ТЕОРИЯ ===================== -->
+<section id="teoria">
+  <h2>Теория</h2>
+
+  <p>Много задачи от живота – от икономиката, физиката, ежедневието – съдържат <b>две неизвестни величини</b>, свързани с две условия. Такива задачи решаваме, като съставим <b>система от две линейни уравнения с две неизвестни</b>. Казваме, че системата е <b>математически модел</b> на реалната ситуация.</p>
+
+  <h3>Пример от икономиката – пазарно равновесие</h3>
+  <div class="def">
+    <b>Пазарно равновесие</b> е състоянието на пазара, при което <b>търсенето</b> и <b>предлагането</b> на дадена стока се изравняват. Тогава и продавачите, и купувачите са удовлетворени – цялото търсене е задоволено, а вложените ресурси са възстановени.
+  </div>
+  <p>Цената на търсене и цената на предлагане се описват с линейни функции на количеството. Пазарното равновесие е <b>пресечната точка <i>E</i></b> на двете прави, т.е. <b>решението на системата</b> от двете уравнения (неизвестни са количеството стока и нейната цена).</p>
+
+  <div style="text-align:center">
+  <svg viewBox="0 0 360 260" width="360">
+    <defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker></defs>
+    <line x1="40" y1="230" x2="340" y2="230" stroke="#333" stroke-width="2" marker-end="url(#ar)"/>
+    <line x1="40" y1="230" x2="40" y2="15" stroke="#333" stroke-width="2" marker-end="url(#ar)"/>
+    <text x="48" y="20" font-size="14">цена</text>
+    <text x="255" y="252" font-size="14">количество</text>
+    <line x1="70" y1="40" x2="300" y2="210" stroke="#2b4c7e" stroke-width="3"/>
+    <line x1="80" y1="200" x2="310" y2="50" stroke="#e07a2f" stroke-width="3"/>
+    <text x="72" y="34" font-size="14" fill="#2b4c7e" font-weight="bold">търсене</text>
+    <text x="250" y="42" font-size="14" fill="#e07a2f" font-weight="bold">предлагане</text>
+    <circle cx="183" cy="124" r="5" fill="#c62828"/>
+    <text x="194" y="122" font-size="16" font-style="italic" font-weight="bold">E</text>
+    <line x1="40" y1="124" x2="183" y2="124" stroke="#555" stroke-dasharray="5,4"/>
+    <line x1="183" y1="124" x2="183" y2="230" stroke="#555" stroke-dasharray="5,4"/>
+  </svg>
+  </div>
+
+  <h3>Етапи при решаване на задача чрез система</h3>
+  <div class="steps">
+    <div class="step"><b class="n">1</b><div><b>Определяме неизвестните.</b> Означаваме търсените величини с <i class="v">x</i> и <i class="v">y</i> и записваме какви могат да бъдат (естествени числа, положителни числа, цифри и т.н.). Изразяваме дадената информация чрез <i class="v">x</i> и <i class="v">y</i> – удобно е да попълним таблица.</div></div>
+    <div class="step"><b class="n">2</b><div><b>Съставяме математически модел</b> – система от две уравнения (моделът може да бъде и уравнение, неравенство, графика и др.).</div></div>
+    <div class="step"><b class="n">3</b><div><b>Решаваме системата</b> – чрез заместване или чрез събиране.</div></div>
+    <div class="step"><b class="n">4</b><div><b>Анализираме решението</b> – отговаря ли на реалната ситуация (правдоподобно ли е) – и <b>даваме отговор</b> на поставения въпрос.</div></div>
+  </div>
+
+  <div class="remember">
+    <h3>Запомнете!</h3>
+    <div class="scheme">
+      <div class="box"><b>Реалност</b><br>Дадена ситуация с неизвестни величини</div>
+      <div class="arrow">→<br><small style="font-size:.5em">моделиране</small></div>
+      <div class="box"><b>Математически модел</b><br>• определяне на неизвестните<br>• съставяне на система<br>• решаване на системата</div>
+      <div class="arrow">→<br><small style="font-size:.5em">анализ на решенията</small></div>
+      <div class="box"><b>Отговор</b><br>на поставените въпроси</div>
+    </div>
+  </div>
+
+  <h3>Полезни зависимости</h3>
+  <ul>
+    <li>Двуцифрено число с цифра на десетиците <i class="v">x</i> и цифра на единиците <i class="v">y</i>: <b>10<i class="v">x</i> + <i class="v">y</i></b>; със същите цифри в обратен ред: <b>10<i class="v">y</i> + <i class="v">x</i></b>.</li>
+    <li>Трицифрено число с цифри <i class="v">a</i>, <i class="v">b</i>, <i class="v">c</i>: <b>100<i class="v">a</i> + 10<i class="v">b</i> + <i class="v">c</i></b>.</li>
+    <li>Движение: <b><i class="v">s</i> = <i class="v">v</i> . <i class="v">t</i></b>. Ако скоростта в спокойна вода е <i class="v">x</i>, а на течението – <i class="v">y</i>: по течението <b><i class="v">x</i> + <i class="v">y</i></b>, срещу течението <b><i class="v">x</i> – <i class="v">y</i></b>. Сал се движи със скоростта на течението.</li>
+    <li>Всички величини трябва да са в <b>едни и същи мерни единици</b> (например 3 h 30 min = 3,5 h).</li>
+  </ul>
+</section>
+
+<!-- ===================== ПРИМЕРИ ===================== -->
+<section id="primeri">
+  <h2>Примери с подробно решение</h2>
+
+  <!-- Пример 1 -->
+  <div class="task">
+    <p><span class="num">1</span><b>Пазарно равновесие.</b> На пазара се продават ученически тетрадки със спирала. Цената <i class="v">y</i> на търсене в лева за една тетрадка се определя с уравнението <i class="v">y</i> = 10 – 2,5<i class="v">x</i>, където <i class="v">x</i> е количеството тетрадки на пазара в хиляди (брой). Цената на предлагане се определя с уравнението <i class="v">y</i> = 2 + 1,5<i class="v">x</i>. С какво количество тетрадки трябва да бъде зареден пазарът и на каква цена да се продава една тетрадка, за да бъде пазарът в равновесие?</p>
+    <button class="btn" onclick="toggle(this)">Покажи решението</button>
+    <div class="solution">
+      <p>Равновесието е пресечната точка на двете прави, т.е. решението на системата:</p>
+      <p><span class="sys"><i class="v">y</i> = 10 – 2,5<i class="v">x</i><br><i class="v">y</i> = 2 + 1,5<i class="v">x</i></span></p>
+      <p>Левите страни са равни, следователно равни са и десните:</p>
+      <p>10 – 2,5<i class="v">x</i> = 2 + 1,5<i class="v">x</i> &nbsp;⇔&nbsp; –4<i class="v">x</i> = –8 &nbsp;⇔&nbsp; <i class="v">x</i> = 2.</p>
+      <p>Заместваме: <i class="v">y</i> = 2 + 1,5 . 2 = 5.</p>
+      <p>Проверка: 10 – 2,5 . 2 = 5 ✓</p>
+      <div style="text-align:center">
+      <svg viewBox="0 0 320 290" width="320">
+        <defs><marker id="ar2" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker></defs>
+        <g stroke="#e3e8ef">
+          <line x1="100" y1="20" x2="100" y2="260"/><line x1="160" y1="20" x2="160" y2="260"/><line x1="220" y1="20" x2="220" y2="260"/><line x1="280" y1="20" x2="280" y2="260"/>
+          <line x1="40" y1="216" x2="300" y2="216"/><line x1="40" y1="172" x2="300" y2="172"/><line x1="40" y1="128" x2="300" y2="128"/><line x1="40" y1="84" x2="300" y2="84"/><line x1="40" y1="40" x2="300" y2="40"/>
+        </g>
+        <line x1="40" y1="260" x2="305" y2="260" stroke="#333" stroke-width="2" marker-end="url(#ar2)"/>
+        <line x1="40" y1="260" x2="40" y2="15" stroke="#333" stroke-width="2" marker-end="url(#ar2)"/>
+        <g font-size="12" fill="#333">
+          <text x="96" y="276">1</text><text x="156" y="276">2</text><text x="216" y="276">3</text><text x="276" y="276">4</text>
+          <text x="24" y="220">2</text><text x="24" y="176">4</text><text x="24" y="132">6</text><text x="24" y="88">8</text><text x="18" y="44">10</text>
+          <text x="300" y="252" font-style="italic">x</text><text x="48" y="22" font-style="italic">y</text>
+        </g>
+        <line x1="40" y1="40" x2="280" y2="260" stroke="#2b4c7e" stroke-width="3"/>
+        <line x1="40" y1="216" x2="280" y2="84" stroke="#e07a2f" stroke-width="3"/>
+        <line x1="40" y1="150" x2="160" y2="150" stroke="#555" stroke-dasharray="5,4"/>
+        <line x1="160" y1="150" x2="160" y2="260" stroke="#555" stroke-dasharray="5,4"/>
+        <circle cx="160" cy="150" r="5" fill="#c62828"/>
+        <text x="168" y="145" font-size="14" font-weight="bold">E(2; 5)</text>
+        <text x="190" y="225" font-size="12" fill="#2b4c7e">търсене</text>
+        <text x="205" y="100" font-size="12" fill="#e07a2f">предлагане</text>
+      </svg>
+      </div>
+      <p class="answer">Отговор: Трябва да се произведат 2 хиляди тетрадки и всяка да се продава по 5 лв.</p>
+    </div>
+  </div>
+
+  <!-- Пример 2 -->
+  <div class="task">
+    <p><span class="num">2</span>Едно двуцифрено число е 4 пъти по-голямо от сбора на цифрите си. Ако съберем числото с числото, записано със същите цифри, но в обратен ред, ще получим 99. Намерете числото.</p>
+    <button class="btn" onclick="toggle(this)">Покажи решението</button>
+    <div class="solution">
+      <p><b>1. Неизвестни:</b> <i class="v">x</i> – цифрата на десетиците, <i class="v">y</i> – цифрата на единиците (<i class="v">x</i> ≠ 0, <i class="v">x</i> и <i class="v">y</i> са цифри).</p>
+      <p>Числото е <b>10<i class="v">x</i> + <i class="v">y</i></b>, а числото с обратен ред на цифрите е <b>10<i class="v">y</i> + <i class="v">x</i></b>.</p>
+      <p><b>2. Модел:</b></p>
+      <p><span class="sys">10<i class="v">x</i> + <i class="v">y</i> = 4(<i class="v">x</i> + <i class="v">y</i>)<br>(10<i class="v">x</i> + <i class="v">y</i>) + (10<i class="v">y</i> + <i class="v">x</i>) = 99</span></p>
+      <p><b>3. Решаване:</b></p>
+      <p>⇔ <span class="sys">10<i class="v">x</i> + <i class="v">y</i> = 4<i class="v">x</i> + 4<i class="v">y</i><br>11<i class="v">x</i> + 11<i class="v">y</i> = 99</span>
+      ⇔ <span class="sys">6<i class="v">x</i> = 3<i class="v">y</i><br>11<i class="v">x</i> + 11<i class="v">y</i> = 99 &nbsp;| : 11</span>
+      ⇔ <span class="sys"><i class="v">y</i> = 2<i class="v">x</i><br><i class="v">x</i> + <i class="v">y</i> = 9</span></p>
+      <p>Заместваме <i class="v">y</i> = 2<i class="v">x</i> във второто уравнение: <i class="v">x</i> + 2<i class="v">x</i> = 9 ⇔ 3<i class="v">x</i> = 9 ⇔ <i class="v">x</i> = 3, откъдето <i class="v">y</i> = 6.</p>
+      <p><b>4. Анализ:</b> 3 и 6 са цифри. Проверка: 36 = 4 . (3 + 6) = 36 ✓; 36 + 63 = 99 ✓</p>
+      <p class="answer">Отговор: Търсеното число е 36.</p>
+    </div>
+  </div>
+
+  <!-- Пример 3 -->
+  <div class="task">
+    <p><span class="num">3</span>Елия и Калина трябвало да решат общо 33 задачи, като всяка решава определена част от тях. Калина решила два пъти по-малко от предвидените за нея задачи, а Елия – с 3 задачи по-малко от нейните задачи. Останали им да решат още 12 задачи. По колко задачи е трябвало да реши всяко от двете момичета?</p>
+    <button class="btn" onclick="toggle(this)">Покажи решението</button>
+    <div class="solution">
+      <p><b>1. Неизвестни:</b> <i class="v">x</i> – задачите, предвидени за Калина, <i class="v">y</i> – задачите, предвидени за Елия (<i class="v">x</i> и <i class="v">y</i> са естествени числа). Решени са общо 33 – 12 = 21 задачи. Попълваме таблица:</p>
+      <table>
+        <tr><th></th><th>По план</th><th>В действителност</th></tr>
+        <tr><td><b>Калина</b></td><td><i class="v">x</i></td><td><span class="frac"><span><i class="v">x</i></span><span>2</span></span></td></tr>
+        <tr><td><b>Елия</b></td><td><i class="v">y</i></td><td><i class="v">y</i> – 3</td></tr>
+        <tr><td><b>Общо</b></td><td>33</td><td>21</td></tr>
+      </table>
+      <p><b>2. Модел:</b> <span class="sys"><i class="v">x</i> + <i class="v">y</i> = 33<br><span class="frac"><span><i class="v">x</i></span><span>2</span></span> + (<i class="v">y</i> – 3) = 21</span></p>
+      <p><b>3. Решаване:</b> Умножаваме второто уравнение по 2:</p>
+      <p><span class="sys"><i class="v">x</i> + <i class="v">y</i> = 33<br><i class="v">x</i> + 2(<i class="v">y</i> – 3) = 42</span> ⇔ <span class="sys"><i class="v">x</i> + <i class="v">y</i> = 33 &nbsp;| . (–1)<br><i class="v">x</i> + 2<i class="v">y</i> = 48</span></p>
+      <p>Събираме уравненията: –<i class="v">x</i> – <i class="v">y</i> + <i class="v">x</i> + 2<i class="v">y</i> = –33 + 48 ⇔ <i class="v">y</i> = 15.</p>
+      <p>Тогава <i class="v">x</i> + 15 = 33 ⇔ <i class="v">x</i> = 18.</p>
+      <p><b>4. Анализ:</b> 18 и 15 са естествени числа; 18 : 2 = 9, 15 – 3 = 12, 9 + 12 = 21 ✓</p>
+      <p class="answer">Отговор: Калина е трябвало да реши 18 задачи, а Елия – 15.</p>
+    </div>
+  </div>
+
+  <!-- Пример 4 -->
+  <div class="task">
+    <p><span class="num">4</span>Катер изминава разстоянието между две пристанища по течението на реката за 2 h, а срещу течението – за 3 h 30 min. Намерете скоростта на катера в спокойна вода и разстоянието между пристанищата, ако сал изминава 25 km по същата река за 4 h 10 min.</p>
+    <button class="btn" onclick="toggle(this)">Покажи решението</button>
+    <div class="solution">
+      <p><b>1. Неизвестни:</b> <i class="v">x</i> &gt; 0 – скоростта на катера в спокойна вода (km/h), <i class="v">y</i> &gt; 0 – скоростта на течението (km/h). Салът се движи със скоростта на течението, т.е. и неговата скорост е <i class="v">y</i>.</p>
+      <p>Превръщаме времената в часове: 3 h 30 min = 3,5 h; &nbsp; 4 h 10 min = 4<span class="frac"><span>10</span><span>60</span></span> = 4<span class="frac"><span>1</span><span>6</span></span> = <span class="frac"><span>25</span><span>6</span></span> h.</p>
+      <p>С формулата <i class="v">s</i> = <i class="v">v</i> . <i class="v">t</i> попълваме таблицата:</p>
+      <table>
+        <tr><th>Катер</th><th>Път <i class="v">s</i> (km)</th><th>Скорост <i class="v">v</i> (km/h)</th><th>Време <i class="v">t</i> (h)</th></tr>
+        <tr><td><b>по течението</b></td><td>2(<i class="v">x</i> + <i class="v">y</i>)</td><td><i class="v">x</i> + <i class="v">y</i></td><td>2</td></tr>
+        <tr><td><b>срещу течението</b></td><td>3,5(<i class="v">x</i> – <i class="v">y</i>)</td><td><i class="v">x</i> – <i class="v">y</i></td><td>3,5</td></tr>
+        <tr><td><b>сал</b></td><td>25</td><td><i class="v">y</i></td><td><span class="frac"><span>25</span><span>6</span></span></td></tr>
+      </table>
+      <p><b>2. Модел:</b> Пътят на отиване и на връщане е един и същ: 2(<i class="v">x</i> + <i class="v">y</i>) = 3,5(<i class="v">x</i> – <i class="v">y</i>). За сала: <span class="frac"><span>25</span><span>6</span></span><i class="v">y</i> = 25.</p>
+      <p><span class="sys">2(<i class="v">x</i> + <i class="v">y</i>) = 3,5(<i class="v">x</i> – <i class="v">y</i>)<br><span class="frac"><span>25</span><span>6</span></span><i class="v">y</i> = 25</span></p>
+      <p><b>3. Решаване:</b></p>
+      <p>⇔ <span class="sys">2<i class="v">x</i> + 2<i class="v">y</i> = 3,5<i class="v">x</i> – 3,5<i class="v">y</i><br><i class="v">y</i> = 6</span>
+      ⇔ <span class="sys">5,5<i class="v">y</i> = 1,5<i class="v">x</i><br><i class="v">y</i> = 6</span>
+      ⇔ <span class="sys">33 = 1,5<i class="v">x</i><br><i class="v">y</i> = 6</span>
+      ⇔ <span class="sys"><i class="v">x</i> = 22<br><i class="v">y</i> = 6</span></p>
+      <p><b>4. Анализ:</b> Получихме положителни числа, които отговарят на реалната ситуация. Разстоянието е 2 . (22 + 6) = 56 km. Проверка: 3,5 . (22 – 6) = 3,5 . 16 = 56 km ✓</p>
+      <p class="answer">Отговор: Скоростта на катера в спокойна вода е 22 km/h, а разстоянието между пристанищата е 56 km.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ЗАДАЧИ ЗА УПРАЖНЕНИЕ ===================== -->
+<section id="zadachi">
+  <h2>Задачи за упражнение</h2>
+  <p>Опитайте първо сами, после проверете решението.</p>
+
+  <div class="task">
+    <p><span class="num">5</span>Намерете две числа, ако е известно, че сборът им е 20, а разликата им е 5 пъти по-малка от сбора.</p>
+    <button class="btn" onclick="toggle(this)">Покажи решението</button>
+    <div class="solution">
+      <p>Нека числата са <i class="v">x</i> и <i class="v">y</i> (<i class="v">x</i> &gt; <i class="v">y</i>). Разликата е 20 : 5 = 4.</p>
+      <p><span class="sys"><i class="v">x</i> + <i class="v">y</i> = 20<br><i class="v">x</i> – <i class="v">y</i> = 4</span></p>
+      <p>Събираме уравненията: 2<i class="v">x</i> = 24 ⇔ <i class="v">x</i> = 12. Тогава <i class="v">y</i> = 20 – 12 = 8.</p>
+      <p>Проверка: 12 + 8 = 20; 12 – 8 = 4 = 20 : 5 ✓</p>
+      <p class="answer">Отговор: Числата са 12 и 8.</p>
+    </div>
+  </div>
+
+  <div class="task">
+    <p><span class="num">6</span>Емо и Краси са на екскурзия. Емо купил 3 магнитчета и 5 ключодържателя за 22 лв., а Краси купила 7 магнитчета и 3 ключодържателя от същите за 21 лв. По колко лева струват едно магнитче и един ключодържател?</p>
+    <button class="btn" onclick="toggle(this)">Покажи решението</button>
+    <div class="solution">
+      <p>Нека едно магнитче струва <i class="v">x</i> лв., а един ключодържател – <i class="v">y</i> лв. (<i class="v">x</i> &gt; 0, <i class="v">y</i> &gt; 0).</p>
+      <p><span class="sys">3<i class="v">x</i> + 5<i class="v">y</i> = 22 &nbsp;| . 3<br>7<i class="v">x</i> + 3<i class="v">y</i> = 21 &nbsp;| . (–5)</span>
+      ⇔ <span class="sys">9<i class="v">x</i> + 15<i class="v">y</i> = 66<br>–35<i class="v">x</i> – 15<i class="v">y</i> = –105</span></p>
+      <p>Събираме: –26<i class="v">x</i> = –39 ⇔ <i class="v">x</i> = 1,5.</p>
+      <p>Заместваме в първото уравнение: 3 . 1,5 + 5<i class="v">y</i> = 22 ⇔ 5<i class="v">y</i> = 17,5 ⇔ <i class="v">y</i> = 3,5.</p>
+      <p>Проверка: 7 . 1,5 + 3 . 3,5 = 10,5 + 10,5 = 21 ✓</p>
+      <p class="answer">Отговор: Едно магнитче струва 1,50 лв., а един ключодържател – 3,50 лв.</p>
+    </div>
+  </div>
+
+  <div class="task">
+    <p><span class="num">7</span>Цифрата на десетиците на едно трицифрено число е 0. Намерете числото, ако сборът от цифрите му е 10, а разликата на даденото число и числото, записано със същите цифри, но в обратен ред, е 198.</p>
+    <button class="btn" onclick="toggle(this)">Покажи решението</button>
+    <div class="solution">
+      <p>Нека цифрата на стотиците е <i class="v">x</i>, а на единиците – <i class="v">y</i> (<i class="v">x</i>, <i class="v">y</i> – цифри, различни от 0). Числото е <b>100<i class="v">x</i> + <i class="v">y</i></b>, а обърнатото – <b>100<i class="v">y</i> + <i class="v">x</i></b>.</p>
+      <p><span class="sys"><i class="v">x</i> + 0 + <i class="v">y</i> = 10<br>(100<i class="v">x</i> + <i class="v">y</i>) – (100<i class="v">y</i> + <i class="v">x</i>) = 198</span>
+      ⇔ <span class="sys"><i class="v">x</i> + <i class="v">y</i> = 10<br>99<i class="v">x</i> – 99<i class="v">y</i> = 198 &nbsp;| : 99</span>
+      ⇔ <span class="sys"><i class="v">x</i> + <i class="v">y</i> = 10<br><i class="v">x</i> – <i class="v">y</i> = 2</span></p>
+      <p>Събираме: 2<i class="v">x</i> = 12 ⇔ <i class="v">x</i> = 6, тогава <i class="v">y</i> = 4.</p>
+      <p>Проверка: 6 + 0 + 4 = 10; 604 – 406 = 198 ✓</p>
+      <p class="answer">Отговор: Числото е 604.</p>
+    </div>
+  </div>
+
+  <div class="task">
+    <p><span class="num">8</span>В една нива има птици и овце. Краката им са общо 58, а главите им са 18. Намерете броя на овцете и броя на птиците.</p>
+    <button class="btn" onclick="toggle(this)">Покажи решението</button>
+    <div class="solution">
+      <p>Нека птиците са <i class="v">x</i>, а овцете – <i class="v">y</i> (естествени числа). Всяко животно има по една глава; птицата има 2 крака, овцата – 4.</p>
+      <p><span class="sys"><i class="v">x</i> + <i class="v">y</i> = 18 &nbsp;| . (–2)<br>2<i class="v">x</i> + 4<i class="v">y</i> = 58</span>
+      ⇔ <span class="sys">–2<i class="v">x</i> – 2<i class="v">y</i> = –36<br>2<i class="v">x</i> + 4<i class="v">y</i> = 58</span></p>
+      <p>Събираме: 2<i class="v">y</i> = 22 ⇔ <i class="v">y</i> = 11. Тогава <i class="v">x</i> = 18 – 11 = 7.</p>
+      <p>Проверка: 7 . 2 + 11 . 4 = 14 + 44 = 58 ✓</p>
+      <p class="answer">Отговор: Овцете са 11, а птиците – 7.</p>
+    </div>
+  </div>
+
+  <div class="task">
+    <p><span class="num">9</span>Разстоянието между два града е 150 km. Всеки ден точно в 8:00 часа един срещу друг тръгват автобус и лек автомобил и се срещат в 9:00 часа. Един ден автобусът тръгнал с 15 min по-късно и се срещнали с лекия автомобил в 9:06 часа. Намерете скоростите на двете превозни средства, ако всеки ден те се движат с постоянни скорости.</p>
+    <button class="btn" onclick="toggle(this)">Покажи решението</button>
+    <div class="solution">
+      <p>Нека скоростта на автобуса е <i class="v">x</i> km/h, а на автомобила – <i class="v">y</i> km/h (<i class="v">x</i> &gt; 0, <i class="v">y</i> &gt; 0).</p>
+      <p><b>Обикновен ден:</b> и двамата пътуват 1 h и заедно изминават 150 km: <i class="v">x</i> + <i class="v">y</i> = 150.</p>
+      <p><b>Особеният ден:</b> автобусът тръгва в 8:15 и пътува до 9:06, т.е. 51 min = <span class="frac"><span>51</span><span>60</span></span> h = 0,85 h; автомобилът пътува от 8:00 до 9:06, т.е. 66 min = 1,1 h.</p>
+      <table>
+        <tr><th></th><th>Скорост (km/h)</th><th>Време (h)</th><th>Път (km)</th></tr>
+        <tr><td><b>автобус</b></td><td><i class="v">x</i></td><td>0,85</td><td>0,85<i class="v">x</i></td></tr>
+        <tr><td><b>автомобил</b></td><td><i class="v">y</i></td><td>1,1</td><td>1,1<i class="v">y</i></td></tr>
+      </table>
+      <p><span class="sys"><i class="v">x</i> + <i class="v">y</i> = 150<br>0,85<i class="v">x</i> + 1,1<i class="v">y</i> = 150</span></p>
+      <p>От първото: <i class="v">x</i> = 150 – <i class="v">y</i>. Заместваме: 0,85(150 – <i class="v">y</i>) + 1,1<i class="v">y</i> = 150 ⇔ 127,5 – 0,85<i class="v">y</i> + 1,1<i class="v">y</i> = 150 ⇔ 0,25<i class="v">y</i> = 22,5 ⇔ <i class="v">y</i> = 90.</p>
+      <p>Тогава <i class="v">x</i> = 150 – 90 = 60.</p>
+      <p>Проверка: 0,85 . 60 + 1,1 . 90 = 51 + 99 = 150 ✓</p>
+      <p class="answer">Отговор: Скоростта на автобуса е 60 km/h, а на лекия автомобил – 90 km/h.</p>
+    </div>
+  </div>
+
+  <div class="task">
+    <p><span class="num">10</span>Намерете ъглите на равнобедрен трапец, ако разликата на два от тях е 72°.</p>
+    <button class="btn" onclick="toggle(this)">Покажи решението</button>
+    <div class="solution">
+      <p>В равнобедрения трапец ъглите при всяка основа са равни: два остри ъгъла <i class="v">α</i> и два тъпи ъгъла <i class="v">β</i>. Ъглите, прилежащи на едно бедро, са с сбор 180°. Разликата 72° ≠ 0, значи става дума за тъп и остър ъгъл.</p>
+      <p><span class="sys"><i class="v">α</i> + <i class="v">β</i> = 180°<br><i class="v">β</i> – <i class="v">α</i> = 72°</span></p>
+      <p>Събираме: 2<i class="v">β</i> = 252° ⇔ <i class="v">β</i> = 126°. Тогава <i class="v">α</i> = 180° – 126° = 54°.</p>
+      <p class="answer">Отговор: Ъглите на трапеца са 54°, 54°, 126° и 126°.</p>
+    </div>
+  </div>
+
+  <div class="task">
+    <p><span class="num">11</span>В правоъгълна координатна система са зададени точките <i class="v">A</i>(5; 2) и <i class="v">B</i>(–1; –1). Намерете:<br>
+    а) линейната функция <i class="v">f</i>(<i class="v">x</i>), графиката на която минава през <i class="v">A</i> и <i class="v">B</i>;<br>
+    б) линейната функция <i class="v">g</i>(<i class="v">x</i>), графиката на която минава през точката (–1; 2) и е успоредна на правата <i class="v">AB</i>;<br>
+    в) лицето на частта от равнината, оградена от графиката на <i class="v">g</i>(<i class="v">x</i>) и координатните оси, ако единичната отсечка на координатната система е 2 cm.</p>
+    <button class="btn" onclick="toggle(this)">Покажи решението</button>
+    <div class="solution">
+      <p><b>а)</b> Търсим <i class="v">f</i>(<i class="v">x</i>) = <i class="v">kx</i> + <i class="v">n</i>. Координатите на <i class="v">A</i> и <i class="v">B</i> удовлетворяват уравнението:</p>
+      <p><span class="sys">5<i class="v">k</i> + <i class="v">n</i> = 2<br>–<i class="v">k</i> + <i class="v">n</i> = –1 &nbsp;| . (–1)</span> ⇔ <span class="sys">5<i class="v">k</i> + <i class="v">n</i> = 2<br><i class="v">k</i> – <i class="v">n</i> = 1</span></p>
+      <p>Събираме: 6<i class="v">k</i> = 3 ⇔ <i class="v">k</i> = <span class="frac"><span>1</span><span>2</span></span>; тогава <i class="v">n</i> = <i class="v">k</i> – 1 = –<span class="frac"><span>1</span><span>2</span></span>.</p>
+      <p class="answer"><i class="v">f</i>(<i class="v">x</i>) = <span class="frac"><span>1</span><span>2</span></span><i class="v">x</i> – <span class="frac"><span>1</span><span>2</span></span></p>
+      <p><b>б)</b> Успоредните прави имат равни ъглови коефициенти, затова <i class="v">g</i>(<i class="v">x</i>) = <span class="frac"><span>1</span><span>2</span></span><i class="v">x</i> + <i class="v">n</i>. Тъй като графиката минава през (–1; 2): 2 = –<span class="frac"><span>1</span><span>2</span></span> + <i class="v">n</i> ⇔ <i class="v">n</i> = <span class="frac"><span>5</span><span>2</span></span>.</p>
+      <p class="answer"><i class="v">g</i>(<i class="v">x</i>) = <span class="frac"><span>1</span><span>2</span></span><i class="v">x</i> + <span class="frac"><span>5</span><span>2</span></span></p>
+      <p><b>в)</b> Пресечни точки с осите:</p>
+      <ul>
+        <li>с <i class="v">Oy</i> (<i class="v">x</i> = 0): <i class="v">y</i> = <span class="frac"><span>5</span><span>2</span></span> = 2,5 → точка (0; 2,5);</li>
+        <li>с <i class="v">Ox</i> (<i class="v">y</i> = 0): <span class="frac"><span>1</span><span>2</span></span><i class="v">x</i> + <span class="frac"><span>5</span><span>2</span></span> = 0 ⇔ <i class="v">x</i> = –5 → точка (–5; 0).</li>
+      </ul>
+      <p>Получава се правоъгълен триъгълник с катети 5 и 2,5 единични отсечки, т.е. 5 . 2 = 10 cm и 2,5 . 2 = 5 cm.</p>
+      <p><i class="v">S</i> = <span class="frac"><span>10 . 5</span><span>2</span></span> = 25 cm².</p>
+      <p class="answer">Отговор: 25 cm²</p>
+    </div>
+  </div>
+
+  <h3 style="margin-top:28px">Още задачи</h3>
+
+  <div class="task">
+    <p><span class="num">12</span>Ако в една класна стая учениците седнат по двама на чин, трима ученици остават прави. Ако седнат по трима на чин, два чина остават празни. Колко са чиновете и колко са учениците?</p>
+    <button class="btn" onclick="toggle(this)">Покажи решението</button>
+    <div class="solution">
+      <p><b>Неизвестни:</b> <i class="v">x</i> – брой чинове, <i class="v">y</i> – брой ученици (естествени числа).</p>
+      <p><b>Как съставяме уравненията?</b> По двама на <i class="v">x</i> чина сядат 2<i class="v">x</i> ученици и още 3 остават прави, т.е. <i class="v">y</i> = 2<i class="v">x</i> + 3. По трима се заемат само <i class="v">x</i> – 2 чина, т.е. <i class="v">y</i> = 3(<i class="v">x</i> – 2).</p>
+      <p><span class="sys"><i class="v">y</i> = 2<i class="v">x</i> + 3<br><i class="v">y</i> = 3(<i class="v">x</i> – 2)</span></p>
+      <p>Левите страни са равни ⇒ 2<i class="v">x</i> + 3 = 3<i class="v">x</i> – 6 ⇔ <i class="v">x</i> = 9. Тогава <i class="v">y</i> = 2 . 9 + 3 = 21.</p>
+      <p><b>Проверка:</b> 9 чина по двама = 18 и 3 прави = 21 ✓; 21 : 3 = 7 заети чина, 9 – 7 = 2 празни ✓</p>
+      <p class="answer">Отговор: 9 чина и 21 ученици.</p>
+    </div>
+  </div>
+
+  <div class="task">
+    <p><span class="num">13</span>За 4 kg ябълки и 3 kg круши са платени 17 лв., а за 2 kg ябълки и 5 kg круши – 19 лв. Колко струва 1 kg ябълки и колко 1 kg круши?</p>
+    <button class="btn" onclick="toggle(this)">Покажи решението</button>
+    <div class="solution">
+      <p><b>Неизвестни:</b> <i class="v">x</i> лв. – цената на 1 kg ябълки, <i class="v">y</i> лв. – цената на 1 kg круши (<i class="v">x</i>, <i class="v">y</i> &gt; 0).</p>
+      <p><b>Обяснение:</b> Цената на покупката = количество × цена за килограм. Затова 4 kg ябълки струват 4<i class="v">x</i>, а 3 kg круши – 3<i class="v">y</i>.</p>
+      <p><span class="sys">4<i class="v">x</i> + 3<i class="v">y</i> = 17<br>2<i class="v">x</i> + 5<i class="v">y</i> = 19 &nbsp;| . (–2)</span>
+      ⇔ <span class="sys">4<i class="v">x</i> + 3<i class="v">y</i> = 17<br>–4<i class="v">x</i> – 10<i class="v">y</i> = –38</span></p>
+      <p>Умножихме второто уравнение по (–2), за да получим противоположни коефициенти пред <i class="v">x</i>. Събираме: –7<i class="v">y</i> = –21 ⇔ <i class="v">y</i> = 3.</p>
+      <p>Заместваме: 4<i class="v">x</i> + 9 = 17 ⇔ <i class="v">x</i> = 2.</p>
+      <p><b>Проверка:</b> 2 . 2 + 5 . 3 = 19 ✓</p>
+      <p class="answer">Отговор: 1 kg ябълки струва 2 лв., а 1 kg круши – 3 лв.</p>
+    </div>
+  </div>
+
+  <div class="task">
+    <p><span class="num">14</span>Майка е 3 пъти по-голяма от дъщеря си. След 10 години тя ще бъде 2 пъти по-голяма от дъщеря си. На колко години са сега майката и дъщерята?</p>
+    <button class="btn" onclick="toggle(this)">Покажи решението</button>
+    <div class="solution">
+      <p><b>Неизвестни:</b> <i class="v">x</i> – годините на майката сега, <i class="v">y</i> – годините на дъщерята сега.</p>
+      <p><b>Обяснение:</b> След 10 години <b>и двете</b> ще са с 10 години по-големи: майката – <i class="v">x</i> + 10, дъщерята – <i class="v">y</i> + 10. Честа грешка е да се добавят 10 години само на едната!</p>
+      <table>
+        <tr><th></th><th>Сега</th><th>След 10 години</th></tr>
+        <tr><td><b>майка</b></td><td><i class="v">x</i></td><td><i class="v">x</i> + 10</td></tr>
+        <tr><td><b>дъщеря</b></td><td><i class="v">y</i></td><td><i class="v">y</i> + 10</td></tr>
+      </table>
+      <p><span class="sys"><i class="v">x</i> = 3<i class="v">y</i><br><i class="v">x</i> + 10 = 2(<i class="v">y</i> + 10)</span></p>
+      <p>Заместваме <i class="v">x</i> = 3<i class="v">y</i> във второто: 3<i class="v">y</i> + 10 = 2<i class="v">y</i> + 20 ⇔ <i class="v">y</i> = 10. Тогава <i class="v">x</i> = 30.</p>
+      <p><b>Проверка:</b> след 10 години: 40 и 20, а 40 = 2 . 20 ✓</p>
+      <p class="answer">Отговор: Майката е на 30 години, а дъщерята – на 10.</p>
+    </div>
+  </div>
+
+  <div class="task">
+    <p><span class="num">15</span>Разстоянието между две селища е 60 km. Ако двама велосипедисти тръгнат едновременно един срещу друг, те се срещат след 2 часа. Ако тръгнат едновременно в една и съща посока (по-бързият – отзад), по-бързият ще настигне по-бавния след 10 часа. Намерете скоростите на велосипедистите.</p>
+    <button class="btn" onclick="toggle(this)">Покажи решението</button>
+    <div class="solution">
+      <p><b>Неизвестни:</b> <i class="v">x</i> km/h – скоростта на по-бързия, <i class="v">y</i> km/h – на по-бавния (<i class="v">x</i> &gt; <i class="v">y</i> &gt; 0).</p>
+      <p><b>Обяснение:</b></p>
+      <ul>
+        <li>При движение <b>един срещу друг</b> разстоянието между тях намалява със <b>сбора</b> на скоростите <i class="v">x</i> + <i class="v">y</i>. За 2 h изминават заедно 60 km: 2(<i class="v">x</i> + <i class="v">y</i>) = 60.</li>
+        <li>При движение <b>в една посока</b> разстоянието намалява с <b>разликата</b> на скоростите <i class="v">x</i> – <i class="v">y</i>. За 10 h по-бързият „наваксва“ 60 km: 10(<i class="v">x</i> – <i class="v">y</i>) = 60.</li>
+      </ul>
+      <p><span class="sys">2(<i class="v">x</i> + <i class="v">y</i>) = 60 &nbsp;| : 2<br>10(<i class="v">x</i> – <i class="v">y</i>) = 60 &nbsp;| : 10</span>
+      ⇔ <span class="sys"><i class="v">x</i> + <i class="v">y</i> = 30<br><i class="v">x</i> – <i class="v">y</i> = 6</span></p>
+      <p>Събираме: 2<i class="v">x</i> = 36 ⇔ <i class="v">x</i> = 18, тогава <i class="v">y</i> = 12.</p>
+      <p class="answer">Отговор: Скоростите са 18 km/h и 12 km/h.</p>
+    </div>
+  </div>
+
+  <div class="task">
+    <p><span class="num">16</span>Периметърът на правоъгълник е 34 cm. Ако дължината му се увеличи с 3 cm, а ширината се намали с 2 cm, лицето му няма да се промени. Намерете страните на правоъгълника.</p>
+    <button class="btn" onclick="toggle(this)">Покажи решението</button>
+    <div class="solution">
+      <p><b>Неизвестни:</b> <i class="v">a</i> cm – дължина, <i class="v">b</i> cm – ширина (<i class="v">a</i>, <i class="v">b</i> &gt; 0, <i class="v">b</i> &gt; 2).</p>
+      <p><b>Обяснение:</b> От периметъра: 2(<i class="v">a</i> + <i class="v">b</i>) = 34, т.е. <i class="v">a</i> + <i class="v">b</i> = 17. Новите страни са <i class="v">a</i> + 3 и <i class="v">b</i> – 2, а лицето е същото: (<i class="v">a</i> + 3)(<i class="v">b</i> – 2) = <i class="v">ab</i>. Изглежда, че уравнението не е линейно, но след разкриване на скобите <i class="v">ab</i> се съкращава:</p>
+      <p><i class="v">ab</i> – 2<i class="v">a</i> + 3<i class="v">b</i> – 6 = <i class="v">ab</i> ⇔ –2<i class="v">a</i> + 3<i class="v">b</i> = 6.</p>
+      <p><span class="sys"><i class="v">a</i> + <i class="v">b</i> = 17 &nbsp;| . 2<br>–2<i class="v">a</i> + 3<i class="v">b</i> = 6</span>
+      ⇔ <span class="sys">2<i class="v">a</i> + 2<i class="v">b</i> = 34<br>–2<i class="v">a</i> + 3<i class="v">b</i> = 6</span></p>
+      <p>Събираме: 5<i class="v">b</i> = 40 ⇔ <i class="v">b</i> = 8, тогава <i class="v">a</i> = 9.</p>
+      <p><b>Проверка:</b> 9 . 8 = 72 cm²; (9 + 3)(8 – 2) = 12 . 6 = 72 cm² ✓</p>
+      <p class="answer">Отговор: Страните са 9 cm и 8 cm.</p>
+    </div>
+  </div>
+
+  <div class="task">
+    <p><span class="num">17</span>Сборът на две числа е 50. Ако 20% от първото число съберем с 30% от второто, ще получим 12. Намерете числата.</p>
+    <button class="btn" onclick="toggle(this)">Покажи решението</button>
+    <div class="solution">
+      <p><b>Неизвестни:</b> <i class="v">x</i> – първото число, <i class="v">y</i> – второто число.</p>
+      <p><b>Обяснение:</b> 20% от <i class="v">x</i> е 0,2<i class="v">x</i>, а 30% от <i class="v">y</i> е 0,3<i class="v">y</i>.</p>
+      <p><span class="sys"><i class="v">x</i> + <i class="v">y</i> = 50<br>0,2<i class="v">x</i> + 0,3<i class="v">y</i> = 12 &nbsp;| . 10</span>
+      ⇔ <span class="sys"><i class="v">x</i> + <i class="v">y</i> = 50 &nbsp;| . (–2)<br>2<i class="v">x</i> + 3<i class="v">y</i> = 120</span></p>
+      <p>Умножихме второто по 10, за да махнем десетичните дроби. Събираме: <i class="v">y</i> = 120 – 100 = 20, тогава <i class="v">x</i> = 30.</p>
+      <p><b>Проверка:</b> 0,2 . 30 + 0,3 . 20 = 6 + 6 = 12 ✓</p>
+      <p class="answer">Отговор: Числата са 30 и 20.</p>
+    </div>
+  </div>
+
+  <div class="task">
+    <p><span class="num">18</span>За представление в театъра са продадени 40 билета на обща стойност 340 лв. Детският билет струва 6 лв., а билетът за възрастни – 10 лв. Колко детски билета и колко билета за възрастни са продадени?</p>
+    <button class="btn" onclick="toggle(this)">Покажи решението</button>
+    <div class="solution">
+      <p><b>Неизвестни:</b> <i class="v">x</i> – брой детски билети, <i class="v">y</i> – брой билети за възрастни (естествени числа).</p>
+      <p><b>Обяснение:</b> Едното уравнение е за <b>броя</b> на билетите, а другото – за <b>парите</b>: детските билети струват 6<i class="v">x</i> лв., а тези за възрастни – 10<i class="v">y</i> лв.</p>
+      <p><span class="sys"><i class="v">x</i> + <i class="v">y</i> = 40<br>6<i class="v">x</i> + 10<i class="v">y</i> = 340</span></p>
+      <p>От първото <i class="v">x</i> = 40 – <i class="v">y</i>. Заместваме: 6(40 – <i class="v">y</i>) + 10<i class="v">y</i> = 340 ⇔ 240 + 4<i class="v">y</i> = 340 ⇔ <i class="v">y</i> = 25. Тогава <i class="v">x</i> = 15.</p>
+      <p><b>Проверка:</b> 6 . 15 + 10 . 25 = 90 + 250 = 340 ✓</p>
+      <p class="answer">Отговор: 15 детски билета и 25 билета за възрастни.</p>
+    </div>
+  </div>
+
+  <button class="btn blue" onclick="toggleAll(true)">Покажи всички решения</button>
+  <button class="btn blue" onclick="toggleAll(false)">Скрий всички решения</button>
+</section>
+
+<!-- ===================== ТЕСТ ===================== -->
+<section id="test">
+  <h2>Тест</h2>
+  <p>Изберете верния отговор на всеки въпрос и натиснете „Провери“.</p>
+  <div id="quiz"></div>
+  <button class="btn" onclick="checkQuiz()">Провери</button>
+  <button class="btn blue" id="ansBtn" onclick="toggleAnswers()">Покажи отговорите</button>
+  <button class="btn blue" onclick="resetQuiz()">Започни отначало</button>
+  <div id="result"></div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <div class="sf-logo" aria-hidden="true">∑</div>
+        <div class="sf-brand-text">
+          <div class="sf-name">Мат Зона</div>
+          <div class="sf-tagline">Образователен портал по математика</div>
+        </div>
+      </div>
+      <ul class="sf-links" aria-label="Навигация във футъра">
+        <li><a href="../index.html">Начало</a></li>
+        <li><a href="../8-klas/index.html">8. клас</a></li>
+        <li><a href="../9-klas/index.html">9. клас</a></li>
+        <li><a href="../11-klas/index.html">11. клас</a></li>
+      </ul>
+    </div>
+    <div class="sf-copy">© 2026 Даниела Петрова · Учебни материали с образователна цел</div>
+  </div>
+</footer>
+
+<script>
+function toggle(btn){
+  const sol = btn.nextElementSibling;
+  const open = sol.classList.toggle('show');
+  btn.textContent = open ? 'Скрий решението' : 'Покажи решението';
+}
+function toggleAll(open){
+  document.querySelectorAll('#zadachi .task').forEach(t=>{
+    const b=t.querySelector('.btn'), s=t.querySelector('.solution');
+    s.classList.toggle('show',open);
+    b.textContent = open ? 'Скрий решението' : 'Покажи решението';
+  });
+}
+
+const questions = [
+  {q:"Кой е първият етап при решаване на текстова задача чрез система?",
+   o:["Решаване на системата","Определяне на неизвестните","Проверка на отговора","Начертаване на графика"],a:1,
+   e:"Първо означаваме неизвестните величини с x и y и изразяваме условието чрез тях."},
+  {q:"Сборът на две числа е 15, а разликата им е 3. Кои са числата?",
+   o:["8 и 7","10 и 5","9 и 6","12 и 3"],a:2,
+   e:"x + y = 15, x – y = 3 → 2x = 18, x = 9, y = 6."},
+  {q:"Двуцифрено число има цифра на десетиците x и цифра на единиците y. Как се записва числото?",
+   o:["x + y","10y + x","xy","10x + y"],a:3,
+   e:"Цифрата на десетиците се умножава по 10: числото е 10x + y."},
+  {q:"Скоростта на лодка в спокойна вода е x km/h, а на течението – y km/h. С каква скорост се движи лодката срещу течението?",
+   o:["x + y","x – y","y – x","x . y"],a:1,
+   e:"Течението „спира“ лодката, затова скоростта срещу течението е x – y."},
+  {q:"В двор има кокошки и зайци – общо 10 глави и 28 крака. Колко са зайците?",
+   o:["4","6","3","5"],a:0,
+   e:"x + y = 10, 2x + 4y = 28 → 2y = 8, y = 4 заека (и 6 кокошки)."},
+  {q:"2 тетрадки и 1 химикалка струват 5 лв., а 1 тетрадка и 2 химикалки – 4 лв. Колко струва една тетрадка?",
+   o:["1 лв.","1,50 лв.","2 лв.","3 лв."],a:2,
+   e:"2x + y = 5, x + 2y = 4. Умножаваме първото по 2 и изваждаме второто: 3x = 6, x = 2 лв."},
+  {q:"Цената на търсене е y = 12 – 2x, а цената на предлагане е y = 3 + x. Каква е равновесната цена?",
+   o:["3","6","9","4"],a:1,
+   e:"12 – 2x = 3 + x → 3x = 9 → x = 3, y = 3 + 3 = 6."},
+  {q:"Единият ъгъл на успоредник е с 40° по-голям от другия. Колко градуса е по-малкият ъгъл?",
+   o:["40°","50°","70°","110°"],a:2,
+   e:"Съседните ъгли на успоредник имат сбор 180°: x + y = 180, y – x = 40 → x = 70°."},
+  {q:"Сборът от цифрите на двуцифрено число е 9. Числото с обърнати цифри е с 27 по-голямо. Кое е числото?",
+   o:["45","27","63","36"],a:3,
+   e:"x + y = 9, (10y + x) – (10x + y) = 27 → y – x = 3 → x = 3, y = 6. Числото е 36."},
+  {q:"Решавайки задача, получаваме x = –4 за броя на учениците. Какво означава това?",
+   o:["Отговорът е 4 ученици","Решението не отговаря на реалната ситуация – има грешка или задачата няма решение","Учениците са 4 по-малко","Трябва да закръглим"],a:1,
+   e:"Броят на учениците е естествено число. Затова последният етап – анализът на решението – е задължителен."}
+];
+
+function renderQuiz(){
+  const box=document.getElementById('quiz'); box.innerHTML='';
+  questions.forEach((it,i)=>{
+    const d=document.createElement('div'); d.className='q'; d.id='q'+i;
+    let h='<p>'+(i+1)+'. '+it.q+'</p>';
+    it.o.forEach((opt,j)=>{
+      h+='<label><input type="radio" name="q'+i+'" value="'+j+'"> '+String.fromCharCode(1072+j)+') '+opt+'</label>';
+    });
+    h+='<div class="expl"><b>Верен отговор: '+String.fromCharCode(1072+it.a)+') '+it.o[it.a]+'</b><br>'+it.e+'</div>';
+    d.innerHTML=h; box.appendChild(d);
+  });
+}
+function checkQuiz(){
+  let score=0;
+  questions.forEach((it,i)=>{
+    const d=document.getElementById('q'+i);
+    const sel=d.querySelector('input:checked');
+    d.classList.remove('correct','wrong');
+    if(sel && +sel.value===it.a){score++; d.classList.add('correct');}
+    else d.classList.add('wrong');
+    d.querySelector('.expl').classList.add('show');
+  });
+  document.getElementById('ansBtn').textContent='Скрий отговорите';
+  const r=document.getElementById('result');
+  let msg = score>=9?'Отлично! 🎉':score>=7?'Много добре! 👍':score>=5?'Добре, но прегледайте грешките.':'Прегледайте отново теорията и примерите.';
+  r.textContent='Резултат: '+score+' от '+questions.length+' верни. '+msg;
+}
+function toggleAnswers(){
+  const ex=document.querySelectorAll('.expl');
+  const open=!ex[0].classList.contains('show');
+  ex.forEach(e=>e.classList.toggle('show',open));
+  document.getElementById('ansBtn').textContent=open?'Скрий отговорите':'Покажи отговорите';
+}
+function resetQuiz(){
+  renderQuiz();
+  document.getElementById('result').textContent='';
+  document.getElementById('ansBtn').textContent='Покажи отговорите';
+}
+renderQuiz();
+</script>
+<script src="../urok.js?v=20261129" defer></script>
+<script src="../totop.js?v=20261126m" defer></script>
+</body>
+</html>
