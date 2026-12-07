@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Въведение в матриците – урок за 11 клас</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>∑</text></svg>">
+<style>
+:root{--bg:#fafaf7;--card:#fff;--tx:#1f2430;--mut:#5b6478;--ac:#1b64a8;--ac2:#e8f1fa;--ok:#1d7a4d;--okbg:#e6f5ec;--bd:#d9dde5;--hl:#c0392b;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171d;--card:#1c2029;--tx:#e6e9ef;--mut:#9aa3b5;--ac:#6aaee8;--ac2:#1f2a3a;--ok:#5ccb92;--okbg:#17271f;--bd:#333a48;--hl:#ff7a6b;color-scheme:dark}}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.6 Georgia,"Times New Roman",serif}
+main{padding:20px 16px 60px}
+h1{font:700 2rem/1.2 system-ui,Arial,sans-serif;margin:.3em 0}
+h2{font:700 1.4rem/1.3 system-ui,Arial,sans-serif;color:var(--ac);margin:2em 0 .5em;border-bottom:2px solid var(--bd);padding-bottom:.2em}
+h3{font:600 1.05rem system-ui,Arial,sans-serif;margin:1.2em 0 .3em}
+p{margin:.6em 0}
+.lead{color:var(--mut)}
+.box{background:var(--card);border:1px solid var(--bd);border-left:5px solid var(--ac);border-radius:8px;padding:10px 16px;margin:14px 0}
+.ex{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px 16px;margin:16px 0}
+.ex b.t{font-family:system-ui,Arial,sans-serif;color:var(--ac)}
+.c{text-align:center;margin:.6em 0;overflow-x:auto;white-space:nowrap}
+.sol{border-top:1px dashed var(--bd);margin-top:8px;padding-top:6px}
+m{display:inline-block;vertical-align:middle;border-left:2px solid currentColor;border-right:2px solid currentColor;border-radius:14px/50%;padding:4px 5px;margin:0 4px;white-space:normal}
+m table{border-collapse:collapse}
+m td{padding:1px 9px;text-align:center;min-width:1.2em;font-family:Georgia,serif}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+button{font:600 14px system-ui,Arial,sans-serif;background:var(--ac);color:#fff;border:0;border-radius:8px;padding:9px 16px;cursor:pointer}
+details.a{margin:8px 0 2px}
+details.a>summary{cursor:pointer;font:600 14px system-ui,Arial,sans-serif;color:var(--ac);list-style:none;display:inline-block;padding:6px 12px;border-radius:8px;background:var(--ac2)}
+details.a>summary::-webkit-details-marker{display:none}
+details.a>summary .h{display:none}
+details.a[open]>summary .s{display:none}
+details.a[open]>summary .h{display:inline}
+details.a>div{background:var(--okbg);border-left:4px solid var(--ok);border-radius:6px;padding:6px 14px;margin-top:8px}
+table.p{border-collapse:collapse;width:100%;font-size:15px;display:block;overflow-x:auto}
+table.p td,table.p th{border:1px solid var(--bd);padding:6px 10px;text-align:left}
+.r{color:var(--hl);font-weight:700}
+.q button{display:block;width:100%;text-align:left;background:var(--ac2);color:var(--tx);border:2px solid var(--bd);margin:6px 0;font-weight:400;font-size:16px}
+.q button.ok{background:var(--okbg);border-color:var(--ok)}
+.q button.no{border-color:var(--hl)}
+.fb{font:600 14px system-ui,Arial,sans-serif;margin-top:4px}
+#score{font:700 1.1rem system-ui,Arial,sans-serif;color:var(--ac)}
+.st{font:700 13px system-ui,Arial,sans-serif;color:var(--ok);text-transform:uppercase;letter-spacing:.03em;margin-top:.8em}
+.dt{display:none;background:var(--okbg);border-left:4px solid var(--ok);border-radius:6px;padding:4px 14px;margin-top:8px}
+</style>
+<link rel="stylesheet" href="../footer.css?v=20261126m">
+<link rel="stylesheet" href="../urok.css?v=20261129">
+</head>
+<body>
+<div class="bg" id="bg" aria-hidden="true" data-sym='["A = (aᵢⱼ)","m × n","aᵢⱼ","Aᵀ","(Aᵀ)ᵀ = A","A + B","kA","A − B","Aᵀ = A","Aᵀ = −A","(A + B)ᵀ = Aᵀ + Bᵀ","(kA)ᵀ = kAᵀ","(AB)ᵀ = BᵀAᵀ","tr A","2 × 3","O","E","a₁₂ = a₂₁"]'></div>
+<main class="urok">
+<nav class="snav" aria-label="Главно меню">
+  <a href="../index.html">Начало</a>
+  <a href="profil.html">11. клас – профилирана</a>
+</nav>
+<h1 style="text-align: center;">Въведение в матриците</h1>
+<nav class="tnav" aria-label="Съдържание на урока">
+<a href="#t">Теория</a><a href="#z">Решени задачи</a><a href="#u">Упражнение</a><a href="#m">Още задачи</a><a href="#h">Предизвикателни</a><a href="#n">Допълнителни</a><a href="#q">Тест</a>
+</nav>
+
+<h2 id="t">1. Теория</h2>
+
+<h3>Какво е матрица?</h3>
+<p><b>Матрица</b> е правоъгълна таблица от числа, подредени в <b>редове</b> и <b>колони</b>. Числата са <b>елементи</b> на матрицата. Матрица с <i>m</i> реда и <i>n</i> колони е матрица <i>m</i>×<i>n</i> (първо редове, после колони) и има <i>mn</i> елемента.</p>
+<p>Елементът в ред <i>i</i> и колона <i>j</i> се означава <i>a<sub>ij</sub></i> (първият индекс е редът, вторият е колоната).</p>
+<div class="c">A = <m>1,0,2;3,1,4</m></div>
+<p>Тук A е 2×3, с 6 елемента: <i>a</i><sub>13</sub> = 2, <i>a</i><sub>21</sub> = 3, <i>a</i><sub>23</sub> = 4. Размерите 2×3 и 3×2 са различни.</p>
+
+<h3>Специални матрици</h3>
+<table class="p">
+<tr><th>Вид</th><th>Описание</th><th>Пример</th></tr>
+<tr><td>Матрица-ред / колона</td><td>само 1 ред / само 1 колона</td><td><m>3,-1,4</m> , <m>2;0;5</m></td></tr>
+<tr><td>Нулева <i>O</i></td><td>всички елементи са 0</td><td><m>0,0,0;0,0,0</m></td></tr>
+<tr><td>Квадратна</td><td>брой редове = брой колони (ред <i>n</i>)</td><td><m>1,2;3,4</m></td></tr>
+<tr><td>Единична <i>I<sub>n</sub></i></td><td>1 по главния диагонал, 0 навсякъде другаде</td><td><m>1,0,0;0,1,0;0,0,1</m></td></tr>
+<tr><td>Диагонална</td><td>всичко извън главния диагонал е 0</td><td><m>2,0,0;0,-1,0;0,0,5</m></td></tr>
+<tr><td>Горна триъгълна</td><td>нули под главния диагонал</td><td><m>1,4,-2;0,3,5;0,0,6</m></td></tr>
+<tr><td>Долна триъгълна</td><td>нули над главния диагонал</td><td><m>2,0,0;-1,5,0;3,0,4</m></td></tr>
+<tr><td>Симетрична</td><td><i>a<sub>ij</sub></i> = <i>a<sub>ji</sub></i> (огледална спрямо главния диагонал)</td><td><m>1,4,-2;4,0,3;-2,3,5</m></td></tr>
+</table>
+<p><b>Главният диагонал</b> минава от горния ляв до долния десен ъгъл (<i>a</i><sub>11</sub>, <i>a</i><sub>22</sub>, …). Сборът на елементите по него е <b>следата</b> на матрицата. Единичната матрица е „числото 1“ при умножението: AI = IA = A.</p>
+
+<h3>Равни матрици</h3>
+<div class="box">A = B, ако имат <b>еднакъв размер</b> и <i>a<sub>ij</sub></i> = <i>b<sub>ij</sub></i> за всички <i>i</i>, <i>j</i>. Равенство на две матрици <i>m</i>×<i>n</i> е равносилно на <i>mn</i> равенства между числа.</div>
+
+<h3>Събиране и изваждане</h3>
+<div class="box">Само за матрици с <b>еднакъв размер</b>, поелементно: (A ± B)<sub>ij</sub> = <i>a<sub>ij</sub></i> ± <i>b<sub>ij</sub></i>. Към матрица не може да се прибави число.</div>
+
+<h3>Умножение с число</h3>
+<div class="box">Умножаваме <b>всеки елемент</b> с числото: (<i>k</i>A)<sub>ij</sub> = <i>k</i>·<i>a<sub>ij</sub></i>. Матрицата −A = (−1)A е <b>противоположна</b> на A, а A − B = A + (−B).</div>
+<p>Свойства (както при числата): A + B = B + A; (A + B) + C = A + (B + C); A + O = A; A + (−A) = O; <i>k</i>(A + B) = <i>k</i>A + <i>k</i>B; (<i>k</i> + <i>l</i>)A = <i>k</i>A + <i>l</i>A; <i>k</i>(<i>l</i>A) = (<i>kl</i>)A.</p>
+
+<h3>Транспонирана матрица</h3>
+<div class="box">Ако A е <i>m</i>×<i>n</i>, то A<sup>T</sup> е <i>n</i>×<i>m</i>, като редовете на A стават колони: (A<sup>T</sup>)<sub>ij</sub> = <i>a<sub>ji</sub></i>.</div>
+<div class="c"><m>1,0,2;3,1,4</m><sup>T</sup> = <m>1,3;0,1;2,4</m></div>
+<p>Свойства: (A<sup>T</sup>)<sup>T</sup> = A; (A + B)<sup>T</sup> = A<sup>T</sup> + B<sup>T</sup>; (<i>k</i>A)<sup>T</sup> = <i>k</i>A<sup>T</sup>; (AB)<sup>T</sup> = B<sup>T</sup>A<sup>T</sup>. Матрица е <b>симетрична</b>, когато A<sup>T</sup> = A, и <b>кососиметрична</b>, когато A<sup>T</sup> = −A (тогава диагоналът е само от нули).</p>
+
+<h2 id="z">2. Решени задачи</h2>
+
+<div class="ex"><b class="t">1.</b> За M = <m>2,-1,0,7;5,3,-4,1;0,6,8,-2</m> намерете размера, броя на елементите, <i>m</i><sub>23</sub>, <i>m</i><sub>32</sub> и мястото на числото 8.
+<div class="sol"><b>Решение.</b> Преброяваме 3 реда и 4 колони, значи M е 3×4 с 3·4 = 12 елемента. <i>m</i><sub>23</sub> е в ред 2, колона 3: <b>−4</b>. <i>m</i><sub>32</sub> е в ред 3, колона 2: <b>6</b>. Числото 8 е в ред 3, колона 3, т.е. <i>m</i><sub>33</sub> = 8.</div></div>
+
+<div class="ex"><b class="t">2.</b> Запишете матрицата 2×3 с елементи <i>a<sub>ij</sub></i> = <i>i</i> + 2<i>j</i>.
+<div class="sol"><b>Решение.</b> Заместваме във формулата за всяка позиция. Ред 1 (<i>i</i> = 1): 1+2·1 = 3; 1+2·2 = 5; 1+2·3 = 7. Ред 2 (<i>i</i> = 2): 2+2 = 4; 2+4 = 6; 2+6 = 8.
+<div class="c"><m>3,5,7;4,6,8</m></div></div></div>
+
+<div class="ex"><b class="t">3.</b> Намерете <i>x</i> и <i>y</i>, ако <m>x+y,3;1,x-y</m> = <m>7,3;1,1</m>.
+<div class="sol"><b>Решение.</b> Матриците са 2×2, затова сравняваме елементите на еднакви места. Получаваме системата <i>x</i> + <i>y</i> = 7 и <i>x</i> − <i>y</i> = 1 (другите два елемента вече са равни). Събираме уравненията: 2<i>x</i> = 8, значи <b><i>x</i> = 4</b>, и от първото <b><i>y</i> = 3</b>.</div></div>
+
+<div class="ex"><b class="t">4.</b> Нека A = <m>3,-2;1,0</m>, B = <m>-1,4;2,5</m>, C = <m>0,1;-3,2</m>. Намерете 2A − B + 3C.
+<div class="sol"><b>Решение.</b> Първо умножаваме с числата (всеки елемент), после събираме и изваждаме поелементно:
+<div class="c">2A − B + 3C = <m>6,-4;2,0</m> − <m>-1,4;2,5</m> + <m>0,3;-9,6</m></div>
+Горен ляв елемент: 6 − (−1) + 0 = 7. Горен десен: −4 − 4 + 3 = −5. Долен ляв: 2 − 2 − 9 = −9. Долен десен: 0 − 5 + 6 = 1.
+<div class="c">= <m>7,-5;-9,1</m></div></div></div>
+
+<div class="ex"><b class="t">5.</b> Намерете X, ако 3X − 2A = B, където A = <m>1,-2;0,3</m> и B = <m>1,4;-6,3</m>.
+<div class="sol"><b>Решение.</b> Решаваме като линейно уравнение: 3X = B + 2A, откъдето X = ⅓(B + 2A).
+<div class="c">B + 2A = <m>1,4;-6,3</m> + <m>2,-4;0,6</m> = <m>3,0;-6,9</m></div>
+<div class="c">X = ⅓ · <m>3,0;-6,9</m> = <m>1,0;-2,3</m></div>
+<b>Проверка:</b> 3X − 2A = <m>3,0;-6,9</m> − <m>2,-4;0,6</m> = <m>1,4;-6,3</m> = B ✓</div></div>
+
+<div class="ex"><b class="t">6.</b> За A = <m>1,-2,0;4,3,-1</m> намерете A<sup>T</sup>, (2A)<sup>T</sup> и 2A<sup>T</sup>.
+<div class="sol"><b>Решение.</b> Колоните на A стават редове на A<sup>T</sup>; тя е 3×2:
+<div class="c">A<sup>T</sup> = <m>1,4;-2,3;0,-1</m></div>
+2A = <m>2,-4,0;8,6,-2</m>, затова (2A)<sup>T</sup> = <m>2,8;-4,6;0,-2</m>. А 2A<sup>T</sup> = 2·<m>1,4;-2,3;0,-1</m> = <m>2,8;-4,6;0,-2</m>.
+Резултатите съвпадат, защото (<i>k</i>A)<sup>T</sup> = <i>k</i>A<sup>T</sup>.</div></div>
+
+<div class="ex"><b class="t">7.</b> Намерете <i>x</i> и <i>y</i>, за които <m>2,x-y,5;4,0,x+y;5,6,1</m> е симетрична.
+<div class="sol"><b>Решение.</b> Симетрична означава <i>a<sub>ij</sub></i> = <i>a<sub>ji</sub></i>. Двойката (1,3) и (3,1) вече е 5 = 5. Другите две двойки дават: <i>x</i> − <i>y</i> = 4 (от <i>a</i><sub>12</sub> = <i>a</i><sub>21</sub> = 4) и <i>x</i> + <i>y</i> = 6 (от <i>a</i><sub>23</sub> = <i>a</i><sub>32</sub> = 6). Събираме: 2<i>x</i> = 10, значи <b><i>x</i> = 5</b>, <b><i>y</i> = 1</b>.</div></div>
+
+<div class="ex"><b class="t">8.</b> За A = <m>1,5;1,3</m> запишете A като сбор на симетрична и кососиметрична матрица.
+<div class="sol"><b>Решение.</b> A<sup>T</sup> = <m>1,1;5,3</m>. Тогава A + A<sup>T</sup> = <m>2,6;6,6</m> (симетрична) и A − A<sup>T</sup> = <m>0,4;-4,0</m> (кососиметрична). Половините им дават A:
+<div class="c">A = ½(A + A<sup>T</sup>) + ½(A − A<sup>T</sup>) = <m>1,3;3,3</m> + <m>0,2;-2,0</m></div>
+Това разлагане е възможно за всяка квадратна матрица.</div></div>
+
+<h2 id="u">3. Задачи за упражнение</h2>
+<p>Първо решете сами, после отворете отговора с решението.</p>
+<div class="tools"><button id="all">Покажи всички отговори</button><button id="none">Скрий всички</button></div>
+
+<div class="ex"><b class="t">1.</b> За B = <m>5,-2,1,0;3,4,-6,8</m> намерете размера, броя на елементите, <i>b</i><sub>23</sub>, <i>b</i><sub>14</sub> и мястото на числото 8.
+<details class="a"><summary><span class="s">Покажи отговора</span><span class="h">Скрий отговора</span></summary><div>B е 2×4 (2 реда, 4 колони), с 2·4 = 8 елемента. <i>b</i><sub>23</sub> = −6 (ред 2, колона 3), <i>b</i><sub>14</sub> = 0 (ред 1, колона 4). Числото 8 е в ред 2, колона 4: <i>b</i><sub>24</sub> = 8.</div></details></div>
+
+<div class="ex"><b class="t">2.</b> Запишете матрицата 3×2 с елементи <i>a<sub>ij</sub></i> = <i>i</i>·<i>j</i> − 1.
+<details class="a"><summary><span class="s">Покажи отговора</span><span class="h">Скрий отговора</span></summary><div>Ред 1: 1·1−1 = 0; 1·2−1 = 1. Ред 2: 2−1 = 1; 4−1 = 3. Ред 3: 3−1 = 2; 6−1 = 5.
+<div class="c"><m>0,1;1,3;2,5</m></div></div></details></div>
+
+<div class="ex"><b class="t">3.</b> От какъв вид са матриците P = <m>2,0,0;0,-3,0;0,0,0</m> и Q = <m>1,2,3;0,4,5;0,0,6</m>?
+<details class="a"><summary><span class="s">Покажи отговора</span><span class="h">Скрий отговора</span></summary><div>P е диагонална (извън главния диагонал има само нули), следователно е и триъгълна, и симетрична. Не е единична (диагоналът не е от единици) и не е нулева. Q е горна триъгълна (нули под диагонала); не е симетрична, защото <i>q</i><sub>12</sub> = 2, а <i>q</i><sub>21</sub> = 0.</div></details></div>
+
+<div class="ex"><b class="t">4.</b> Намерете <i>x</i> и <i>y</i>, ако <m>2x-1,4;y+3,5</m> = <m>7,4;0,5</m>.
+<details class="a"><summary><span class="s">Покажи отговора</span><span class="h">Скрий отговора</span></summary><div>Сравняваме еднаквите места: 2<i>x</i> − 1 = 7, значи <i>x</i> = 4; <i>y</i> + 3 = 0, значи <i>y</i> = −3. Останалите елементи (4 и 5) са равни.</div></details></div>
+
+<div class="ex"><b class="t">5.</b> Намерете A + B и A − B за A = <m>3,-1;0,2</m> и B = <m>-2,5;4,1</m>.
+<details class="a"><summary><span class="s">Покажи отговора</span><span class="h">Скрий отговора</span></summary><div>Действията са поелементни.
+<div class="c">A + B = <m>1,4;4,3</m> &nbsp; A − B = <m>5,-6;-4,1</m></div>
+Например горе вдясно: −1 + 5 = 4 и −1 − 5 = −6.</div></details></div>
+
+<div class="ex"><b class="t">6.</b> Намерете 2A − 3B за A = <m>1,2;0,-1</m> и B = <m>-1,0;2,3</m>.
+<details class="a"><summary><span class="s">Покажи отговора</span><span class="h">Скрий отговора</span></summary><div>2A = <m>2,4;0,-2</m>, 3B = <m>-3,0;6,9</m>. Изваждаме: 
+<div class="c">2A − 3B = <m>5,4;-6,-11</m></div>
+(2 − (−3) = 5; 4 − 0 = 4; 0 − 6 = −6; −2 − 9 = −11).</div></details></div>
+
+<div class="ex"><b class="t">7.</b> Намерете A<sup>T</sup> за A = <m>2,-1,3;0,4,-5</m> и определете размера ѝ.
+<details class="a"><summary><span class="s">Покажи отговора</span><span class="h">Скрий отговора</span></summary><div>A е 2×3, затова A<sup>T</sup> е 3×2; редовете на A стават колони:
+<div class="c">A<sup>T</sup> = <m>2,0;-1,4;3,-5</m></div></div></details></div>
+
+<div class="ex"><b class="t">8.</b> За коя стойност на <i>a</i> матрицата <m>1,a+1,3;5,2,0;3,0,4</m> е симетрична?
+<details class="a"><summary><span class="s">Покажи отговора</span><span class="h">Скрий отговора</span></summary><div>Трябва <i>a</i><sub>12</sub> = <i>a</i><sub>21</sub>, т.е. <i>a</i> + 1 = 5, значи <b><i>a</i> = 4</b>. Другите двойки са вече равни: <i>a</i><sub>13</sub> = <i>a</i><sub>31</sub> = 3 и <i>a</i><sub>23</sub> = <i>a</i><sub>32</sub> = 0.</div></details></div>
+
+<div class="ex"><b class="t">9.</b> Намерете X, ако X + 3A = B, където A = <m>1,0;-1,2</m> и B = <m>4,3;-5,7</m>.
+<details class="a"><summary><span class="s">Покажи отговора</span><span class="h">Скрий отговора</span></summary><div>X = B − 3A, като 3A = <m>3,0;-3,6</m>.
+<div class="c">X = <m>4,3;-5,7</m> − <m>3,0;-3,6</m> = <m>1,3;-2,1</m></div>
+Проверка: X + 3A = <m>1,3;-2,1</m> + <m>3,0;-3,6</m> = <m>4,3;-5,7</m> = B ✓</div></details></div>
+
+<div class="ex"><b class="t">10.</b> Намерете числото <i>k</i>, ако <i>k</i>·<m>1,-2;3,0</m> = <m>-4,8;-12,0</m>.
+<details class="a"><summary><span class="s">Покажи отговора</span><span class="h">Скрий отговора</span></summary><div>От първия елемент: <i>k</i>·1 = −4, значи <b><i>k</i> = −4</b>. Проверка на другите: −4·(−2) = 8; −4·3 = −12; −4·0 = 0 ✓.</div></details></div>
+
+<div class="ex"><b class="t">11.</b> Докажете, че A − A<sup>T</sup> е кососиметрична за всяка квадратна матрица A.
+<details class="a"><summary><span class="s">Покажи отговора</span><span class="h">Скрий отговора</span></summary><div>Транспонираме: (A − A<sup>T</sup>)<sup>T</sup> = A<sup>T</sup> − (A<sup>T</sup>)<sup>T</sup> = A<sup>T</sup> − A = −(A − A<sup>T</sup>). Матрицата е равна на минус своята транспонирана, т.е. е кососиметрична.</div></details></div>
+
+<h2 id="m">4. Още задачи</h2>
+<div class="ex"><b class="t">12.</b> Определете размера на матриците <m>1,2,3</m>, <m>4;5</m>, <m>1,2;3,4;5,6</m> и <m>7</m>.
+<details class="a"><summary><span class="s">Покажи отговора</span><span class="h">Скрий отговора</span></summary><div>Броим първо редовете, после колоните: 1×3 (матрица-ред), 2×1 (матрица-колона), 3×2, 1×1 (обикновено се отъждествява с числото 7).</div></details></div>
+<div class="ex"><b class="t">13.</b> За C = <m>4,-3,0;2,5,7;-1,6,9</m> намерете <i>c</i><sub>12</sub>, <i>c</i><sub>23</sub>, <i>c</i><sub>31</sub>, главния диагонал и следата.
+<details class="a"><summary><span class="s">Покажи отговора</span><span class="h">Скрий отговора</span></summary><div><i>c</i><sub>12</sub> = −3 (ред 1, колона 2), <i>c</i><sub>23</sub> = 7, <i>c</i><sub>31</sub> = −1. Главният диагонал е 4, 5, 9, а следата е 4 + 5 + 9 = 18.</div></details></div>
+<div class="ex"><b class="t">14.</b> Запишете единичната матрица I<sub>4</sub>.
+<details class="a"><summary><span class="s">Покажи отговора</span><span class="h">Скрий отговора</span></summary><div>Единици по главния диагонал, нули другаде:<div class="c"><m>1,0,0,0;0,1,0,0;0,0,1,0;0,0,0,1</m></div></div></details></div>
+<div class="ex"><b class="t">15.</b> Намерете A + B и A − B за A = <m>2,5;-1,3</m> и B = <m>4,-5;1,-3</m>.
+<details class="a"><summary><span class="s">Покажи отговора</span><span class="h">Скрий отговора</span></summary><div>Поелементно: <div class="c">A + B = <m>6,0;0,0</m> &nbsp; A − B = <m>-2,10;-2,6</m></div>Забележете, че при A + B елементите от втория стълб се унищожават: 5 + (−5) = 0 и 3 + (−3) = 0.</div></details></div>
+<div class="ex"><b class="t">16.</b> Пресметнете 4·<m>1,-2;0,3</m>, −<m>2,-1;3,0</m> и ½·<m>6,-4;2,10</m>.
+<details class="a"><summary><span class="s">Покажи отговора</span><span class="h">Скрий отговора</span></summary><div>Умножаваме всеки елемент: <div class="c"><m>4,-8;0,12</m> &nbsp; <m>-2,1;-3,0</m> &nbsp; <m>3,-2;1,5</m></div></div></details></div>
+<div class="ex"><b class="t">17.</b> Транспонирайте <m>7,2,-1</m> и <m>1,2;3,4</m>.
+<details class="a"><summary><span class="s">Покажи отговора</span><span class="h">Скрий отговора</span></summary><div>Ред става колона: <div class="c"><m>7;2;-1</m> &nbsp; <m>1,3;2,4</m></div></div></details></div>
+<div class="ex"><b class="t">18.</b> Равни ли са матриците <m>1,2;3,4</m> и <m>1,3;2,4</m>?
+<details class="a"><summary><span class="s">Покажи отговора</span><span class="h">Скрий отговора</span></summary><div>Не. Размерите са еднакви (2×2), но елементите на място (1,2) са различни: 2 ≠ 3. Втората матрица е транспонираната на първата.</div></details></div>
+
+<div class="ex"><b class="t">19.</b> Намерете <i>x</i>, <i>y</i>, <i>z</i>, ако <m>x+2y,3;z-4,x-y</m> = <m>7,3;2,1</m>.
+<details class="a"><summary><span class="s">Покажи отговора</span><span class="h">Скрий отговора</span></summary><div>Получаваме <i>x</i> + 2<i>y</i> = 7, <i>x</i> − <i>y</i> = 1 и <i>z</i> − 4 = 2. Изваждаме първите две: 3<i>y</i> = 6, значи <i>y</i> = 2, <i>x</i> = 3. От третото: <i>z</i> = 6. Проверка: 3 + 4 = 7 ✓, 3 − 2 = 1 ✓.</div></details></div>
+<div class="ex"><b class="t">20.</b> Намерете 3A + 2B − 4C за A = <m>1,-1;2,0</m>, B = <m>0,3;-1,2</m>, C = <m>2,1;1,-1</m>.
+<details class="a"><summary><span class="s">Покажи отговора</span><span class="h">Скрий отговора</span></summary><div>3A = <m>3,-3;6,0</m>, 2B = <m>0,6;-2,4</m>, 4C = <m>8,4;4,-4</m>. Тогава 3A + 2B = <m>3,3;4,4</m> и<div class="c">3A + 2B − 4C = <m>-5,-1;0,8</m></div></div></details></div>
+<div class="ex"><b class="t">21.</b> Решете 2X − 3A = X + B за A = <m>1,2;-1,0</m> и B = <m>-2,1;4,5</m>.
+<details class="a"><summary><span class="s">Покажи отговора</span><span class="h">Скрий отговора</span></summary><div>Прехвърляме X в лявата страна като при числа: X = B + 3A. Тъй като 3A = <m>3,6;-3,0</m>, то<div class="c">X = <m>1,7;1,5</m></div>Проверка: 2X − 3A = <m>-1,8;5,10</m> = X + B ✓.</div></details></div>
+<div class="ex"><b class="t">22.</b> Проверете, че (A − B)<sup>T</sup> = A<sup>T</sup> − B<sup>T</sup> за A = <m>2,1,0;3,-1,4</m> и B = <m>1,1,-2;0,5,2</m>.
+<details class="a"><summary><span class="s">Покажи отговора</span><span class="h">Скрий отговора</span></summary><div>A − B = <m>1,0,2;3,-6,2</m>, значи (A − B)<sup>T</sup> = <m>1,3;0,-6;2,2</m>. От друга страна, A<sup>T</sup> − B<sup>T</sup> = <m>2,3;1,-1;0,4</m> − <m>1,0;1,5;-2,2</m> = <m>1,3;0,-6;2,2</m>. Двете страни съвпадат ✓.</div></details></div>
+<div class="ex"><b class="t">23.</b> Определете дали S = <m>0,2,-1;-2,0,4;1,-4,0</m> е симетрична или кососиметрична.
+<details class="a"><summary><span class="s">Покажи отговора</span><span class="h">Скрий отговора</span></summary><div>Проверяваме двойките: <i>s</i><sub>12</sub> = 2, <i>s</i><sub>21</sub> = −2; <i>s</i><sub>13</sub> = −1, <i>s</i><sub>31</sub> = 1; <i>s</i><sub>23</sub> = 4, <i>s</i><sub>32</sub> = −4. Навсякъде <i>s<sub>ji</sub></i> = −<i>s<sub>ij</sub></i>, а диагоналът е от нули, значи S<sup>T</sup> = −S: матрицата е кососиметрична (не е симетрична).</div></details></div>
+<div class="ex"><b class="t">24.</b> За кои <i>x</i>, <i>y</i> матрицата <m>0,x,3;-2,0,y;-3,5,0</m> е кососиметрична?
+<details class="a"><summary><span class="s">Покажи отговора</span><span class="h">Скрий отговора</span></summary><div>Трябва <i>a<sub>ji</sub></i> = −<i>a<sub>ij</sub></i>. От <i>a</i><sub>21</sub> = −2 следва <i>x</i> = <i>a</i><sub>12</sub> = 2. От <i>a</i><sub>32</sub> = 5 следва <i>y</i> = <i>a</i><sub>23</sub> = −5. Двойката <i>a</i><sub>13</sub> = 3, <i>a</i><sub>31</sub> = −3 е вече в ред.</div></details></div>
+
+<div class="ex"><b class="t">25.</b> Намерете X и Y от системата 2X + Y = A, X − Y = B, където A = <m>7,1;2,-3</m> и B = <m>-1,2;1,0</m>.
+<details class="a"><summary><span class="s">Покажи отговора</span><span class="h">Скрий отговора</span></summary><div>Събираме уравненията, като при системи с числа: 3X = A + B = <m>6,3;3,-3</m>, значи X = <m>2,1;1,-1</m>. От второто: Y = X − B = <m>3,-1;0,-1</m>. Проверка: 2X + Y = <m>4,2;2,-2</m> + <m>3,-1;0,-1</m> = <m>7,1;2,-3</m> = A ✓.</div></details></div>
+<div class="ex"><b class="t">26.</b> Матрицата A е едновременно симетрична и кососиметрична. Докажете, че A = O.
+<details class="a"><summary><span class="s">Покажи отговора</span><span class="h">Скрий отговора</span></summary><div>От симетричността A<sup>T</sup> = A, а от кососиметричността A<sup>T</sup> = −A. Следователно A = −A, т.е. 2A = O и A = O.</div></details></div>
+<div class="ex"><b class="t">27.</b> Разложете A = <m>1,2,3;4,5,6;7,8,10</m> като сбор на симетрична и кососиметрична матрица.
+<details class="a"><summary><span class="s">Покажи отговора</span><span class="h">Скрий отговора</span></summary><div>A<sup>T</sup> = <m>1,4,7;2,5,8;3,6,10</m>. Симетричната част е ½(A + A<sup>T</sup>) = <m>1,3,5;3,5,7;5,7,10</m>, а кососиметричната е ½(A − A<sup>T</sup>) = <m>0,-1,-2;1,0,-1;2,1,0</m>. Проверка: сборът им е <m>1,2,3;4,5,6;7,8,10</m> = A ✓.</div></details></div>
+<div class="ex"><b class="t">28.</b> Намерете матрицата A = <m>a,b;c,d</m>, за която 2A + A<sup>T</sup> = <m>3,7;-1,6</m>.
+<details class="a"><summary><span class="s">Покажи отговора</span><span class="h">Скрий отговора</span></summary><div>2A + A<sup>T</sup> = <m>3a,2b+c;2c+b,3d</m>. Диагоналът дава 3<i>a</i> = 3 и 3<i>d</i> = 6, значи <i>a</i> = 1, <i>d</i> = 2. Останалото: 2<i>b</i> + <i>c</i> = 7 и <i>b</i> + 2<i>c</i> = −1. От първото <i>c</i> = 7 − 2<i>b</i>; в второто: <i>b</i> + 14 − 4<i>b</i> = −1, значи <i>b</i> = 5, <i>c</i> = −3. <div class="c">A = <m>1,5;-3,2</m></div>Проверка: 2A + A<sup>T</sup> = <m>2,10;-6,4</m> + <m>1,-3;5,2</m> = <m>3,7;-1,6</m> ✓.</div></details></div>
+<div class="ex"><b class="t">29.</b> Запишете матрицата 3×3 с <i>a<sub>ij</sub></i> = <i>i</i>² − <i>j</i>. Намерете следата ѝ и определете дали е симетрична.
+<details class="a"><summary><span class="s">Покажи отговора</span><span class="h">Скрий отговора</span></summary><div><div class="c"><m>0,-1,-2;3,2,1;8,7,6</m></div>Следата е 0 + 2 + 6 = 8. Не е симетрична, защото <i>a</i><sub>12</sub> = −1, а <i>a</i><sub>21</sub> = 3.</div></details></div>
+<div class="ex"><b class="t">30.</b> Колко елемента могат да се избират свободно в симетрична и колко в кососиметрична матрица <i>n</i>×<i>n</i>?
+<details class="a"><summary><span class="s">Покажи отговора</span><span class="h">Скрий отговора</span></summary><div>При симетрична матрица свободни са диагоналът и елементите над него: <i>n</i> + (<i>n</i>² − <i>n</i>)/2 = <b><i>n</i>(<i>n</i>+1)/2</b>. При кососиметрична диагоналът е нула и свободни са само елементите над него: <b><i>n</i>(<i>n</i>−1)/2</b>. Например при <i>n</i> = 3 са съответно 6 и 3 (и 6 + 3 = 9 = 3²).</div></details></div>
+
+<h2 id="h">5. Предизвикателни задачи</h2>
+<p>По-трудни задачи с параметри, доказателства и приложения. Опитайте сами преди да погледнете отговора.</p>
+<div class="ex"><b class="t">1.</b> За кои стойности на <i>a</i> матрицата <m>1,a²;3a-2,5</m> е симетрична?
+<details class="a"><summary><span class="s">Покажи отговора</span><span class="h">Скрий отговора</span></summary><div>Условието е <i>a</i><sub>12</sub> = <i>a</i><sub>21</sub>, т.е. <i>a</i>² = 3<i>a</i> − 2, или <i>a</i>² − 3<i>a</i> + 2 = 0 с корени <b><i>a</i> = 1</b> и <b><i>a</i> = 2</b>. Проверка: при <i>a</i> = 1 двата елемента са 1, а при <i>a</i> = 2 са 4.</div></details></div>
+<div class="ex"><b class="t">2.</b> Решете X + A<sup>T</sup> = 2X − A за A = <m>1,4;2,-3</m>. Какъв е видът на X?
+<details class="a"><summary><span class="s">Покажи отговора</span><span class="h">Скрий отговора</span></summary><div>Събираме членовете с X от едната страна: X = A + A<sup>T</sup>. Тук A<sup>T</sup> = <m>1,2;4,-3</m>, затова<div class="c">X = <m>2,6;6,-6</m></div>Матрицата е симетрична (както винаги за A + A<sup>T</sup>). Проверка: X + A<sup>T</sup> = <m>3,8;10,-9</m> = 2X − A ✓.</div></details></div>
+<div class="ex"><b class="t">3.</b> Докажете, че ако A и B са симетрични матрици от един и същ ред и <i>k</i> е число, то A + B и <i>k</i>A също са симетрични.
+<details class="a"><summary><span class="s">Покажи отговора</span><span class="h">Скрий отговора</span></summary><div>Дадено е A<sup>T</sup> = A и B<sup>T</sup> = B. Тогава (A + B)<sup>T</sup> = A<sup>T</sup> + B<sup>T</sup> = A + B и (<i>k</i>A)<sup>T</sup> = <i>k</i>A<sup>T</sup> = <i>k</i>A. И двете матрици са равни на транспонираните си, т.е. са симетрични.</div></details></div>
+<div class="ex"><b class="t">4.</b> Докажете (A + B)<sup>T</sup> = A<sup>T</sup> + B<sup>T</sup> чрез елементите на матриците.
+<details class="a"><summary><span class="s">Покажи отговора</span><span class="h">Скрий отговора</span></summary><div>Елементът на място (<i>i</i>, <i>j</i>) в (A + B)<sup>T</sup> е елементът на място (<i>j</i>, <i>i</i>) в A + B, т.е. <i>a<sub>ji</sub></i> + <i>b<sub>ji</sub></i>. Елементът на място (<i>i</i>, <i>j</i>) в A<sup>T</sup> + B<sup>T</sup> също е <i>a<sub>ji</sub></i> + <i>b<sub>ji</sub></i>. Всички елементи съвпадат, а и размерите са еднакви (<i>n</i>×<i>m</i>), значи матриците са равни.</div></details></div>
+<div class="ex"><b class="t">5.</b> Проверете за A = <m>1,2;3,4</m> и B = <m>5,-1;0,2</m>, че tr(A + B) = tr A + tr B и tr(3A) = 3·tr A (следата е сборът на елементите по главния диагонал).
+<details class="a"><summary><span class="s">Покажи отговора</span><span class="h">Скрий отговора</span></summary><div>tr A = 1 + 4 = 5 и tr B = 5 + 2 = 7. A + B = <m>6,1;3,6</m>, затова tr(A + B) = 12 = 5 + 7 ✓. 3A = <m>3,6;9,12</m>, затова tr(3A) = 15 = 3·5 ✓. Освен това tr A<sup>T</sup> = tr A, защото диагоналът не се мести при транспониране.</div></details></div>
+<div class="ex"><b class="t">6.</b> Има ли ненулева матрица 2×2, за която A<sup>T</sup> = 2A?
+<details class="a"><summary><span class="s">Покажи отговора</span><span class="h">Скрий отговора</span></summary><div>Нека A = <m>a,b;c,d</m>, тогава A<sup>T</sup> = <m>a,c;b,d</m> и 2A = <m>2a,2b;2c,2d</m>. От диагонала: <i>a</i> = 2<i>a</i> и <i>d</i> = 2<i>d</i>, значи <i>a</i> = <i>d</i> = 0. Още <i>c</i> = 2<i>b</i> и <i>b</i> = 2<i>c</i>, откъдето <i>b</i> = 4<i>b</i>, т.е. <i>b</i> = 0 и <i>c</i> = 0. <b>Няма:</b> единственото решение е нулевата матрица.</div></details></div>
+<div class="ex"><b class="t">7.</b> Матриците S, P и D показват наличността, продажбите и доставките за седмица на два склада (редове) за три артикула (колони): S = <m>40,25,10;30,50,20</m>, P = <m>12,8,4;15,20,6</m>, D = <m>20,10,10;10,15,5</m>. Намерете наличността в края на седмицата и продажбите за 4 такива седмици.
+<details class="a"><summary><span class="s">Покажи отговора</span><span class="h">Скрий отговора</span></summary><div>Наличност в края: S − P + D = <m>48,27,16;25,45,19</m> (например 40 − 12 + 20 = 48). Продажби за 4 седмици: 4P = <m>48,32,16;60,80,24</m>.</div></details></div>
+
+<h2 id="n">6. Допълнителни задачи с подробни решения</h2>
+<p>Опитайте всяка задача сама, после отворете решението: то е разписано стъпка по стъпка и завършва с проверка.</p>
+<h3>Елементи и формули</h3>
+<div class="ex"><b class="t">1.</b> Запишете матрицата 3×3 с <i>a<sub>ij</sub></i> = <i>i</i> − <i>j</i>. Какъв е видът ѝ и колко е следата?
+<details class="a"><summary><span class="s">Покажи решението</span><span class="h">Скрий решението</span></summary><div>
+<p class="st">Стъпка 1: попълваме по редове</p>
+<p>Ред 1 (<i>i</i> = 1): 1−1 = 0; 1−2 = −1; 1−3 = −2. Ред 2 (<i>i</i> = 2): 2−1 = 1; 2−2 = 0; 2−3 = −1. Ред 3 (<i>i</i> = 3): 3−1 = 2; 3−2 = 1; 3−3 = 0.</p>
+<div class="c"><m>0,-1,-2;1,0,-1;2,1,0</m></div>
+<p class="st">Стъпка 2: видът</p>
+<p>Матрицата е квадратна. Диагоналът е от нули (<i>i</i> − <i>i</i> = 0). Освен това <i>a<sub>ji</sub></i> = <i>j</i> − <i>i</i> = −(<i>i</i> − <i>j</i>) = −<i>a<sub>ij</sub></i>, т.е. тя е <b>кососиметрична</b>.</p>
+<p class="st">Стъпка 3: следа</p>
+<p>0 + 0 + 0 = <b>0</b> (както при всяка кососиметрична матрица).</p></div></details></div>
+
+<h3>Равенство на матрици</h3>
+<div class="ex"><b class="t">2.</b> Намерете <i>x</i>, <i>y</i>, <i>z</i>, ако <m>x²,2y;3,z+1</m> = <m>9,6;3,5</m>.
+<details class="a"><summary><span class="s">Покажи решението</span><span class="h">Скрий решението</span></summary><div>
+<p class="st">Стъпка 1: размери</p>
+<p>И двете матрици са 2×2, значи равенството се свежда до равенство на елементите на еднакви места.</p>
+<p class="st">Стъпка 2: уравнения</p>
+<p><i>x</i>² = 9, 2<i>y</i> = 6, <i>z</i> + 1 = 5; елементите 3 и 3 вече са равни.</p>
+<p class="st">Стъпка 3: решаваме</p>
+<p><i>x</i>² = 9 дава <i>x</i> = 3 или <i>x</i> = −3 (две възможности!). От 2<i>y</i> = 6 следва <i>y</i> = 3, а от <i>z</i> + 1 = 5 следва <i>z</i> = 4.</p>
+<p><b>Отговор:</b> (<i>x</i>, <i>y</i>, <i>z</i>) = (3, 3, 4) или (−3, 3, 4).</p></div></details></div>
+
+<h3>Действия с матрици</h3>
+<div class="ex"><b class="t">3.</b> За A = <m>2,-1,3;0,4,-2</m>, B = <m>1,0,-2;3,-1,5</m> и C = <m>-1,2,0;1,1,-3</m> намерете 3A − 2B + C.
+<details class="a"><summary><span class="s">Покажи решението</span><span class="h">Скрий решението</span></summary><div>
+<p class="st">Стъпка 1: умножаваме с числата</p>
+<div class="c">3A = <m>6,-3,9;0,12,-6</m> &nbsp; 2B = <m>2,0,-4;6,-2,10</m></div>
+<p class="st">Стъпка 2: 3A − 2B</p>
+<div class="c"><m>6-2,-3-0,9+4;0-6,12+2,-6-10</m> = <m>4,-3,13;-6,14,-16</m></div>
+<p class="st">Стъпка 3: прибавяме C</p>
+<p>Ред 1: 4 + (−1) = 3; −3 + 2 = −1; 13 + 0 = 13. Ред 2: −6 + 1 = −5; 14 + 1 = 15; −16 + (−3) = −19.</p>
+<div class="c">3A − 2B + C = <m>3,-1,13;-5,15,-19</m></div></div></details></div>
+
+<div class="ex"><b class="t">4.</b> Намерете X и Y от системата 2X + 3Y = A и X − Y = B, където A = <m>7,-1;10,13</m> и B = <m>1,2;0,-1</m>.
+<details class="a"><summary><span class="s">Покажи решението</span><span class="h">Скрий решението</span></summary><div>
+<p class="st">Стъпка 1: изразяваме X</p>
+<p>От второто уравнение X = B + Y.</p>
+<p class="st">Стъпка 2: заместваме в първото</p>
+<p>2(B + Y) + 3Y = A, т.е. 2B + 5Y = A, откъдето Y = ⅕(A − 2B).</p>
+<p class="st">Стъпка 3: пресмятаме Y</p>
+<div class="c">A − 2B = <m>7,-1;10,13</m> − <m>2,4;0,-2</m> = <m>5,-5;10,15</m> &nbsp; ⇒ &nbsp; Y = <m>1,-1;2,3</m></div>
+<p class="st">Стъпка 4: пресмятаме X</p>
+<div class="c">X = B + Y = <m>1,2;0,-1</m> + <m>1,-1;2,3</m> = <m>2,1;2,2</m></div>
+<p class="st">Проверка</p>
+<p>2X + 3Y = <m>4,2;4,4</m> + <m>3,-3;6,9</m> = <m>7,-1;10,13</m> = A ✓. X − Y = <m>1,2;0,-1</m> = B ✓.</p></div></details></div>
+
+<h3>Симетрични и кососиметрични матрици</h3>
+<div class="ex"><b class="t">5.</b> Намерете <i>a</i>, <i>b</i>, <i>c</i>, за които M = <m>3,a+b,2c-1;5,2,a-b;7,1,7</m> е симетрична.
+<details class="a"><summary><span class="s">Покажи решението</span><span class="h">Скрий решението</span></summary><div>
+<p class="st">Стъпка 1: сравняваме огледалните двойки</p>
+<p>Нужно е <i>m<sub>ij</sub></i> = <i>m<sub>ji</sub></i>. Диагоналът (3, 2, 7) не носи условие.</p>
+<p>Двойка (1,2) и (2,1): <i>a</i> + <i>b</i> = 5. Двойка (1,3) и (3,1): 2<i>c</i> − 1 = 7. Двойка (2,3) и (3,2): <i>a</i> − <i>b</i> = 1.</p>
+<p class="st">Стъпка 2: решаваме</p>
+<p>2<i>c</i> = 8, значи <b><i>c</i> = 4</b>. Събираме <i>a</i> + <i>b</i> = 5 и <i>a</i> − <i>b</i> = 1: 2<i>a</i> = 6, значи <b><i>a</i> = 3</b>, и тогава <b><i>b</i> = 2</b>.</p>
+<p class="st">Проверка</p>
+<div class="c"><m>3,5,7;5,2,1;7,1,7</m> е огледална спрямо диагонала ✓</div></div></details></div>
+
+<div class="ex"><b class="t">6.</b> Намерете <i>p</i>, <i>q</i>, <i>r</i>, <i>s</i>, <i>t</i>, за които N = <m>p,2,q;r,0,3;-5,s,t</m> е кососиметрична.
+<details class="a"><summary><span class="s">Покажи решението</span><span class="h">Скрий решението</span></summary><div>
+<p class="st">Стъпка 1: диагоналът</p>
+<p>При кососиметрична матрица <i>a<sub>ii</sub></i> = −<i>a<sub>ii</sub></i>, т.е. диагоналът е от нули: <b><i>p</i> = 0</b> и <b><i>t</i> = 0</b> (средният елемент вече е 0).</p>
+<p class="st">Стъпка 2: останалите двойки, <i>a<sub>ji</sub></i> = −<i>a<sub>ij</sub></i></p>
+<p>(2,1): <i>r</i> = −<i>a</i><sub>12</sub> = −2. (3,1): <i>a</i><sub>31</sub> = −5 = −<i>q</i>, значи <i>q</i> = 5. (3,2): <i>s</i> = −<i>a</i><sub>23</sub> = −3.</p>
+<div class="c">N = <m>0,2,5;-2,0,3;-5,-3,0</m></div>
+<p class="st">Проверка</p>
+<p>N<sup>T</sup> = <m>0,-2,-5;2,0,-3;5,3,0</m> = −N ✓</p></div></details></div>
+
+<div class="ex"><b class="t">7.</b> Разложете A = <m>2,6,-1;0,4,3;5,1,-2</m> като сбор на симетрична S и кососиметрична K матрица.
+<details class="a"><summary><span class="s">Покажи решението</span><span class="h">Скрий решението</span></summary><div>
+<p class="st">Стъпка 1: формули</p>
+<p>S = ½(A + A<sup>T</sup>) и K = ½(A − A<sup>T</sup>). Транспонираната е A<sup>T</sup> = <m>2,0,5;6,4,1;-1,3,-2</m>.</p>
+<p class="st">Стъпка 2: симетрична част</p>
+<div class="c">A + A<sup>T</sup> = <m>4,6,4;6,8,4;4,4,-4</m> &nbsp; ⇒ &nbsp; S = <m>2,3,2;3,4,2;2,2,-2</m></div>
+<p class="st">Стъпка 3: кососиметрична част</p>
+<div class="c">A − A<sup>T</sup> = <m>0,6,-6;-6,0,2;6,-2,0</m> &nbsp; ⇒ &nbsp; K = <m>0,3,-3;-3,0,1;3,-1,0</m></div>
+<p class="st">Проверка</p>
+<p>S + K: ред 1 → 2+0, 3+3, 2−3 = 2, 6, −1; ред 2 → 3−3, 4+0, 2+1 = 0, 4, 3; ред 3 → 2+3, 2−1, −2+0 = 5, 1, −2. Получаваме A ✓.</p></div></details></div>
+
+<div class="ex"><b class="t">8.</b> Намерете матрицата A 2×2, за която A + 2A<sup>T</sup> = <m>6,5;4,9</m>.
+<details class="a"><summary><span class="s">Покажи решението</span><span class="h">Скрий решението</span></summary><div>
+<p class="st">Стъпка 1: записваме A с неизвестни</p>
+<p>A = <m>a,b;c,d</m>, A<sup>T</sup> = <m>a,c;b,d</m>, затова A + 2A<sup>T</sup> = <m>3a,b+2c;c+2b,3d</m>.</p>
+<p class="st">Стъпка 2: уравнения</p>
+<p>3<i>a</i> = 6 ⇒ <i>a</i> = 2 и 3<i>d</i> = 9 ⇒ <i>d</i> = 3. Освен това <i>b</i> + 2<i>c</i> = 5 и 2<i>b</i> + <i>c</i> = 4.</p>
+<p class="st">Стъпка 3: системата за <i>b</i>, <i>c</i></p>
+<p>Умножаваме първото по 2: 2<i>b</i> + 4<i>c</i> = 10. Изваждаме второто: 3<i>c</i> = 6, значи <i>c</i> = 2, и <i>b</i> = 5 − 4 = 1.</p>
+<div class="c">A = <m>2,1;2,3</m></div>
+<p class="st">Проверка</p>
+<p>A + 2A<sup>T</sup> = <m>2,1;2,3</m> + <m>4,4;2,6</m> = <m>6,5;4,9</m> ✓</p></div></details></div>
+
+<h3>Доказателство и приложение</h3>
+<div class="ex"><b class="t">9.</b> Докажете, че разлагането на квадратна матрица A като сбор на симетрична и кососиметрична матрица е единствено.
+<details class="a"><summary><span class="s">Покажи решението</span><span class="h">Скрий решението</span></summary><div>
+<p class="st">Идея</p>
+<p>Допускаме две разлагания и показваме, че те съвпадат.</p>
+<p class="st">Доказателство</p>
+<p>Нека A = S + K = S′ + K′, където S, S′ са симетрични, а K, K′ са кососиметрични. Тогава S − S′ = K′ − K; означаваме тази матрица с D.</p>
+<p>D е симетрична: D<sup>T</sup> = (S − S′)<sup>T</sup> = S<sup>T</sup> − S′<sup>T</sup> = S − S′ = D.</p>
+<p>D е и кососиметрична: D<sup>T</sup> = (K′ − K)<sup>T</sup> = K′<sup>T</sup> − K<sup>T</sup> = −K′ + K = −D.</p>
+<p>Матрица, която е и симетрична, и кососиметрична, е нулевата (D = −D ⇒ 2D = O). Следователно D = O, т.е. S = S′ и K = K′. ∎</p></div></details></div>
+
+<div class="ex"><b class="t">10.</b> Две магазина (редове) продават два артикула (колони). През януари продажбите са J = <m>120,80;95,60</m>, а през февруари F = <m>100,90;110,70</m>. Намерете: а) общите продажби за двата месеца; б) промяната от януари към февруари; в) плана за март, ако се очаква 10% ръст спрямо февруари.
+<details class="a"><summary><span class="s">Покажи решението</span><span class="h">Скрий решението</span></summary><div>
+<p class="st">а) Общо</p>
+<div class="c">J + F = <m>220,170;205,130</m></div>
+<p class="st">б) Промяна</p>
+<div class="c">F − J = <m>-20,10;15,10</m></div>
+<p>Отрицателното число −20 значи, че първият магазин е продал 20 бр. по-малко от първия артикул през февруари. Във всички останали позиции има ръст.</p>
+<p class="st">в) План за март</p>
+<p>10% ръст означава умножение с 1,1: </p>
+<div class="c">1,1·F = <m>110,99;121,77</m></div>
+<p>Например 1,1·90 = 99 и 1,1·70 = 77.</p></div></details></div>
+
+
+<h3>Размер и видове матрици</h3>
+<div class="ex"><b class="t">11.</b> Определете размера и броя на елементите на матриците <m>1,2,3;4,5,6</m>, <m>7;8;9;10</m> и <m>5,0;2,1;4,3;0,6</m>.
+<details class="a"><summary><span class="s">Покажи решението</span><span class="h">Скрий решението</span></summary><div><p class="st">Стъпка 1: броим редове и колони</p><p>Първата матрица има 2 реда и 3 колони, втората — 4 реда и 1 колона, третата — 4 реда и 2 колони.</p><p class="st">Стъпка 2: размери и елементи</p><p>Размерите са 2×3, 4×1 и 4×2, а броят на елементите е съответно 2·3 = 6, 4·1 = 4 и 4·2 = 8. Втората е матрица-колона.</p></div></details></div>
+<div class="ex"><b class="t">12.</b> За M = <m>3,-1,4,0;2,5,-2,7;-6,1,8,9</m> намерете <i>m<sub>12</sub></i>, <i>m<sub>24</sub></i>, <i>m<sub>31</sub></i>, <i>m<sub>33</sub></i> и сбора на елементите на втория ред.
+<details class="a"><summary><span class="s">Покажи решението</span><span class="h">Скрий решението</span></summary><div><p class="st">Стъпка 1: първо ред, после колона</p><p><i>m<sub>12</sub></i> е в ред 1, колона 2: −1. <i>m<sub>24</sub></i> е в ред 2, колона 4: 7. <i>m<sub>31</sub></i> е в ред 3, колона 1: −6. <i>m<sub>33</sub></i> е в ред 3, колона 3: 8.</p><p class="st">Стъпка 2: вторият ред</p><p>Редът е 2, 5, −2, 7, а сборът му е 2 + 5 − 2 + 7 = 12.</p></div></details></div>
+<div class="ex"><b class="t">13.</b> Запишете матрицата 2×4 с елементи <i>a<sub>ij</sub></i> = 2<i>i</i> − <i>j</i>.
+<details class="a"><summary><span class="s">Покажи решението</span><span class="h">Скрий решението</span></summary><div><p class="st">Подстановка по редове</p><p>Ред 1 (<i>i</i> = 1): 2 − 1 = 1; 2 − 2 = 0; 2 − 3 = −1; 2 − 4 = −2.</p><p>Ред 2 (<i>i</i> = 2): 4 − 1 = 3; 4 − 2 = 2; 4 − 3 = 1; 4 − 4 = 0.</p><div class="c"><m>1,0,-1,-2;3,2,1,0</m></div></div></details></div>
+<div class="ex"><b class="t">14.</b> Запишете матрицата 3×3 с <i>a<sub>ij</sub></i> = <i>i</i>·<i>j</i>. Какъв е видът ѝ и колко е следата?
+<details class="a"><summary><span class="s">Покажи решението</span><span class="h">Скрий решението</span></summary><div><p class="st">Стъпка 1: попълваме</p><p>Ред 1: 1, 2, 3. Ред 2: 2, 4, 6. Ред 3: 3, 6, 9.</p><div class="c"><m>1,2,3;2,4,6;3,6,9</m></div><p class="st">Стъпка 2: вид и следа</p><p>Тъй като <i>i</i>·<i>j</i> = <i>j</i>·<i>i</i>, то <i>a<sub>ij</sub></i> = <i>a<sub>ji</sub></i> и матрицата е симетрична. Следата е 1 + 4 + 9 = 14.</p></div></details></div>
+<div class="ex"><b class="t">15.</b> Запишете матрицата 3×3 с <i>a<sub>ij</sub></i> = <i>j</i> − <i>i</i>, когато <i>i</i> < <i>j</i>, и <i>a<sub>ij</sub></i> = 0 в останалите случаи. Какъв е видът ѝ?
+<details class="a"><summary><span class="s">Покажи решението</span><span class="h">Скрий решението</span></summary><div><p class="st">Стъпка 1: попълваме</p><p>Ред 1: 0 (тук <i>i</i> = <i>j</i>), 2 − 1 = 1, 3 − 1 = 2. Ред 2: 0, 0, 3 − 2 = 1. Ред 3: 0, 0, 0.</p><div class="c"><m>0,1,2;0,0,1;0,0,0</m></div><p class="st">Стъпка 2: вид</p><p>Всички елементи под главния диагонал са нули, значи матрицата е горна триъгълна. Не е симетрична (<i>a<sub>12</sub></i> = 1, а <i>a<sub>21</sub></i> = 0). Следата е 0.</p></div></details></div>
+<div class="ex"><b class="t">16.</b> Колко елемента има матрица 6×6 над главния диагонал, върху него и под него?
+<details class="a"><summary><span class="s">Покажи решението</span><span class="h">Скрий решението</span></summary><div><p class="st">Стъпка 1: общ брой</p><p>Всичко 6·6 = 36 елемента.</p><p class="st">Стъпка 2: диагонал</p><p>Върху главния диагонал има 6 елемента (<i>a<sub>11</sub></i>, …, <i>a<sub>66</sub></i>).</p><p class="st">Стъпка 3: над и под</p><p>Останалите 36 − 6 = 30 елемента се делят поравно, защото на всяко място (<i>i</i>, <i>j</i>) над диагонала съответства място (<i>j</i>, <i>i</i>) под него. Значи над диагонала са 15, и под него са 15 (общо за <i>n</i>×<i>n</i>: <i>n</i>(<i>n</i>−1)/2).</p></div></details></div>
+<h3>Равенство на матрици — още</h3>
+<div class="ex"><b class="t">17.</b> Намерете <i>x</i> и <i>y</i>, ако <m>x+1,y-2;3,4</m> = <m>4,5;3,4</m>.
+<details class="a"><summary><span class="s">Покажи решението</span><span class="h">Скрий решението</span></summary><div><p class="st">Сравняваме еднаквите места</p><p><i>x</i> + 1 = 4, значи <i>x</i> = 3. <i>y</i> − 2 = 5, значи <i>y</i> = 7. Елементите 3 и 4 вече са равни.</p></div></details></div>
+<div class="ex"><b class="t">18.</b> Намерете <i>x</i> и <i>y</i>, ако <m>2x+y,5;3,x-y</m> = <m>7,5;3,2</m>.
+<details class="a"><summary><span class="s">Покажи решението</span><span class="h">Скрий решението</span></summary><div><p class="st">Стъпка 1: система</p><p>От равенството на елементите: 2<i>x</i> + <i>y</i> = 7 и <i>x</i> − <i>y</i> = 2.</p><p class="st">Стъпка 2: решаваме</p><p>Събираме уравненията: 3<i>x</i> = 9, значи <i>x</i> = 3. От <i>x</i> − <i>y</i> = 2 получаваме <i>y</i> = 1.</p><p class="st">Проверка</p><p>2·3 + 1 = 7 ✓ и 3 − 1 = 2 ✓.</p></div></details></div>
+<div class="ex"><b class="t">19.</b> За кои стойности на <i>x</i> са равни матриците <m>x²,4;1,x</m> и <m>4,4;1,-2</m>?
+<details class="a"><summary><span class="s">Покажи решението</span><span class="h">Скрий решението</span></summary><div><p class="st">Стъпка 1: условия</p><p>Нужно е <i>x</i>² = 4 и едновременно <i>x</i> = −2 (елементите на място (2,2)).</p><p class="st">Стъпка 2: сечение</p><p>От <i>x</i>² = 4 имаме <i>x</i> = 2 или <i>x</i> = −2, но вторият елемент изисква <i>x</i> = −2. Значи <b><i>x</i> = −2</b>. При <i>x</i> = 2 горният ляв елемент би бил 4, но долният десен 2 ≠ −2.</p></div></details></div>
+<h3>Събиране, изваждане и умножение с число</h3>
+<div class="ex"><b class="t">20.</b> За A = <m>1,2;3,4</m> и B = <m>0,-1;5,2</m> намерете A + B, A − B и B − A. Какво забелязвате?
+<details class="a"><summary><span class="s">Покажи решението</span><span class="h">Скрий решението</span></summary><div><p class="st">Поелементно</p><div class="c">A + B = <m>1,1;8,6</m> &nbsp; A − B = <m>1,3;-2,2</m> &nbsp; B − A = <m>-1,-3;2,-2</m></div><p>Например горе вдясно: 2 + (−1) = 1; 2 − (−1) = 3; −1 − 2 = −3.</p><p class="st">Наблюдение</p><p>B − A = −(A − B): сменяме знаците на всички елементи.</p></div></details></div>
+<div class="ex"><b class="t">21.</b> Пресметнете 3·<m>2,-1,0;4,3,-5</m> и −½·<m>4,-6;2,8</m>.
+<details class="a"><summary><span class="s">Покажи решението</span><span class="h">Скрий решението</span></summary><div><p class="st">Умножаваме всеки елемент</p><div class="c"><m>6,-3,0;12,9,-15</m> &nbsp; <m>-2,3;-1,-4</m></div><p>Втората: −½·4 = −2; −½·(−6) = 3; −½·2 = −1; −½·8 = −4.</p></div></details></div>
+<div class="ex"><b class="t">22.</b> Пресметнете 2A + 3B за A = <m>1,0,-2;3,1,4</m> и B = <m>-1,2,1;0,-2,3</m>.
+<details class="a"><summary><span class="s">Покажи решението</span><span class="h">Скрий решението</span></summary><div><p class="st">Стъпка 1: умножаваме</p><div class="c">2A = <m>2,0,-4;6,2,8</m> &nbsp; 3B = <m>-3,6,3;0,-6,9</m></div><p class="st">Стъпка 2: събираме</p><p>Ред 1: 2 − 3 = −1; 0 + 6 = 6; −4 + 3 = −1. Ред 2: 6 + 0 = 6; 2 − 6 = −4; 8 + 9 = 17.</p><div class="c">2A + 3B = <m>-1,6,-1;6,-4,17</m></div></div></details></div>
+<div class="ex"><b class="t">23.</b> Пресметнете A − 2B + 3C за A = <m>3,1;-2,4</m>, B = <m>1,-1;0,2</m> и C = <m>2,0;1,-3</m>.
+<details class="a"><summary><span class="s">Покажи решението</span><span class="h">Скрий решението</span></summary><div><p class="st">Стъпка 1: умножаваме</p><div class="c">2B = <m>2,-2;0,4</m> &nbsp; 3C = <m>6,0;3,-9</m></div><p class="st">Стъпка 2: A − 2B</p><div class="c"><m>3-2,1+2;-2-0,4-4</m> = <m>1,3;-2,0</m></div><p class="st">Стъпка 3: прибавяме 3C</p><div class="c"><m>1+6,3+0;-2+3,0-9</m> = <m>7,3;1,-9</m></div></div></details></div>
+<div class="ex"><b class="t">24.</b> Намерете числата <i>k</i> и <i>l</i>, за които <i>k</i>·<m>1,2;0,-1</m> + <i>l</i>·<m>0,1;1,3</m> = <m>2,7;3,7</m>.
+<details class="a"><summary><span class="s">Покажи решението</span><span class="h">Скрий решението</span></summary><div><p class="st">Стъпка 1: лявата страна като една матрица</p><div class="c"><m>k,2k+l;l,-k+3l</m></div><p class="st">Стъпка 2: уравнения</p><p>От позиция (1,1): <i>k</i> = 2. От (2,1): <i>l</i> = 3. Проверяваме другите две: 2<i>k</i> + <i>l</i> = 4 + 3 = 7 ✓ и −<i>k</i> + 3<i>l</i> = −2 + 9 = 7 ✓.</p><p>Отговор: <b><i>k</i> = 2, <i>l</i> = 3</b>.</p></div></details></div>
+<h3>Матрични уравнения</h3>
+<div class="ex"><b class="t">25.</b> Решете X + A = B за A = <m>2,-1;3,0</m> и B = <m>5,4;-1,2</m>.
+<details class="a"><summary><span class="s">Покажи решението</span><span class="h">Скрий решението</span></summary><div><p class="st">Решение</p><p>Като при числата: X = B − A.</p><div class="c">X = <m>5-2,4+1;-1-3,2-0</m> = <m>3,5;-4,2</m></div><p class="st">Проверка</p><p>X + A = <m>3+2,5-1;-4+3,2+0</m> = <m>5,4;-1,2</m> = B ✓</p></div></details></div>
+<div class="ex"><b class="t">26.</b> Решете 2X − A = 3B за A = <m>1,3;-4,6</m> и B = <m>1,-1;2,0</m>.
+<details class="a"><summary><span class="s">Покажи решението</span><span class="h">Скрий решението</span></summary><div><p class="st">Стъпка 1: изразяваме X</p><p>2X = A + 3B, откъдето X = ½(A + 3B).</p><p class="st">Стъпка 2: пресмятаме</p><div class="c">3B = <m>3,-3;6,0</m> &nbsp; A + 3B = <m>4,0;2,6</m> &nbsp; X = <m>2,0;1,3</m></div><p class="st">Проверка</p><p>2X − A = <m>4,0;2,6</m> − <m>1,3;-4,6</m> = <m>3,-3;6,0</m> = 3B ✓</p></div></details></div>
+<div class="ex"><b class="t">27.</b> Решете 3(X − A) = 2(X + B) за A = <m>1,-2;0,1</m> и B = <m>2,1;-1,3</m>.
+<details class="a"><summary><span class="s">Покажи решението</span><span class="h">Скрий решението</span></summary><div><p class="st">Стъпка 1: разкриваме скобите</p><p>3X − 3A = 2X + 2B. Прехвърляме: X = 3A + 2B.</p><p class="st">Стъпка 2: пресмятаме</p><div class="c">3A = <m>3,-6;0,3</m> &nbsp; 2B = <m>4,2;-2,6</m> &nbsp; X = <m>7,-4;-2,9</m></div><p class="st">Проверка</p><p>X − A = <m>6,-2;-2,8</m>, затова 3(X − A) = <m>18,-6;-6,24</m>. X + B = <m>9,-3;-3,12</m>, затова 2(X + B) = <m>18,-6;-6,24</m> ✓</p></div></details></div>
+<div class="ex"><b class="t">28.</b> Намерете X и Y от системата 2X + Y = A и X + Y = B, където A = <m>7,5;4,9</m> и B = <m>4,3;1,6</m>.
+<details class="a"><summary><span class="s">Покажи решението</span><span class="h">Скрий решението</span></summary><div><p class="st">Стъпка 1: изваждаме уравненията</p><p>(2X + Y) − (X + Y) = A − B, т.е. X = A − B.</p><div class="c">X = <m>7-4,5-3;4-1,9-6</m> = <m>3,2;3,3</m></div><p class="st">Стъпка 2: намираме Y</p><p>От X + Y = B: Y = B − X.</p><div class="c">Y = <m>4-3,3-2;1-3,6-3</m> = <m>1,1;-2,3</m></div><p class="st">Проверка</p><p>2X + Y = <m>6,4;6,6</m> + <m>1,1;-2,3</m> = <m>7,5;4,9</m> = A ✓</p></div></details></div>
+<h3>Транспониране</h3>
+<div class="ex"><b class="t">29.</b> Транспонирайте <m>1,-2,3</m>, <m>4;0;-1</m> и <m>2,5;-3,1;0,7</m> и запишете размерите.
+<details class="a"><summary><span class="s">Покажи решението</span><span class="h">Скрий решението</span></summary><div><p class="st">Правило</p><p>Редовете стават колони.</p><div class="c"><m>1;-2;3</m> &nbsp; <m>4,0,-1</m> &nbsp; <m>2,-3,0;5,1,7</m></div><p>Размери: първата е от 1×3 в 3×1, втората от 3×1 в 1×3, третата от 3×2 в 2×3.</p></div></details></div>
+<div class="ex"><b class="t">30.</b> За A = <m>2,1,-1;0,3,4</m> и B = <m>1,0,2;-1,5,1</m> проверете, че (2A − B)<sup>T</sup> = 2A<sup>T</sup> − B<sup>T</sup>.
+<details class="a"><summary><span class="s">Покажи решението</span><span class="h">Скрий решението</span></summary><div><p class="st">Лява страна</p><p>2A − B = <m>4-1,2-0,-2-2;0+1,6-5,8-1</m> = <m>3,2,-4;1,1,7</m>, затова</p><div class="c">(2A − B)<sup>T</sup> = <m>3,1;2,1;-4,7</m></div><p class="st">Дясна страна</p><p>2A<sup>T</sup> = <m>4,0;2,6;-2,8</m>, B<sup>T</sup> = <m>1,-1;0,5;2,1</m>, затова 2A<sup>T</sup> − B<sup>T</sup> = <m>3,1;2,1;-4,7</m>.</p><p>Страните съвпадат ✓</p></div></details></div>
+<div class="ex"><b class="t">31.</b> Матрицата A е 4×7. Какви са размерите на A<sup>T</sup> и (A<sup>T</sup>)<sup>T</sup>? Определена ли е A + A<sup>T</sup>?
+<details class="a"><summary><span class="s">Покажи решението</span><span class="h">Скрий решението</span></summary><div><p class="st">Размери</p><p>A<sup>T</sup> е 7×4, а (A<sup>T</sup>)<sup>T</sup> е отново 4×7, т.е. (A<sup>T</sup>)<sup>T</sup> = A.</p><p class="st">Сборът</p><p>За A + A<sup>T</sup> са нужни еднакви размери: 4×7 и 7×4 са различни, затова сборът <b>не е определен</b>. Изобщо A + A<sup>T</sup> има смисъл само когато <i>m</i>×<i>n</i> = <i>n</i>×<i>m</i>, т.е. <i>m</i> = <i>n</i>: A е квадратна.</p></div></details></div>
+<h3>Симетрични и кососиметрични — още</h3>
+<div class="ex"><b class="t">32.</b> Определете коя от матриците е симетрична, кососиметрична или нито едното: <m>2,5;5,3</m>, <m>0,4;-4,0</m>, <m>1,2;-2,1</m>, <m>3,0;0,3</m>.
+<details class="a"><summary><span class="s">Покажи решението</span><span class="h">Скрий решението</span></summary><div><p class="st">Проверка по двойките</p><p>Първата: <i>a<sub>12</sub></i> = <i>a<sub>21</sub></i> = 5 → симетрична. Втората: диагоналът е 0 и <i>a<sub>21</sub></i> = −4 = −<i>a<sub>12</sub></i> → кососиметрична.</p><p>Третата: <i>a<sub>12</sub></i> = 2, <i>a<sub>21</sub></i> = −2 (не е симетрична), а диагоналът не е от нули (не е кососиметрична) → нито едното.</p><p>Четвъртата е диагонална и затова симетрична.</p></div></details></div>
+<div class="ex"><b class="t">33.</b> За A = <m>1,2;3,4</m> намерете A + A<sup>T</sup> и A − A<sup>T</sup> и определете видовете им.
+<details class="a"><summary><span class="s">Покажи решението</span><span class="h">Скрий решението</span></summary><div><p class="st">Стъпка 1</p><p>A<sup>T</sup> = <m>1,3;2,4</m>.</p><p class="st">Стъпка 2</p><div class="c">A + A<sup>T</sup> = <m>2,5;5,8</m> &nbsp; A − A<sup>T</sup> = <m>0,-1;1,0</m></div><p>Първата е симетрична (5 = 5), втората е кососиметрична (диагонал нули, 1 = −(−1)).</p></div></details></div>
+<div class="ex"><b class="t">34.</b> Намерете <i>x</i> и <i>y</i>, за които <m>1,x,3;4,2,y;3,-5,0</m> е симетрична.
+<details class="a"><summary><span class="s">Покажи решението</span><span class="h">Скрий решението</span></summary><div><p class="st">Двойки</p><p>(1,2) и (2,1): <i>x</i> = 4. (1,3) и (3,1): 3 = 3 ✓. (2,3) и (3,2): <i>y</i> = −5.</p><p class="st">Проверка</p><div class="c"><m>1,4,3;4,2,-5;3,-5,0</m> е огледална спрямо диагонала ✓</div></div></details></div>
+<div class="ex"><b class="t">35.</b> Намерете <i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>, <i>e</i>, <i>f</i>, за които <m>a,3,b;c,d,-4;2,e,f</m> е кососиметрична.
+<details class="a"><summary><span class="s">Покажи решението</span><span class="h">Скрий решението</span></summary><div><p class="st">Диагонал</p><p><i>a</i> = <i>d</i> = <i>f</i> = 0.</p><p class="st">Останалите двойки (<i>a<sub>ji</sub></i> = −<i>a<sub>ij</sub></i>)</p><p><i>c</i> = −3 (от <i>a<sub>12</sub></i> = 3). <i>b</i> = −2 (от <i>a<sub>31</sub></i> = 2). <i>e</i> = 4 (от <i>a<sub>23</sub></i> = −4).</p><div class="c"><m>0,3,-2;-3,0,-4;2,4,0</m></div></div></details></div>
+<div class="ex"><b class="t">36.</b> За кои <i>a</i> матрицата <m>1,a²;a+2,4</m> е симетрична?
+<details class="a"><summary><span class="s">Покажи решението</span><span class="h">Скрий решението</span></summary><div><p class="st">Условие</p><p><i>a<sub>12</sub></i> = <i>a<sub>21</sub></i>, т.е. <i>a</i>² = <i>a</i> + 2, или <i>a</i>² − <i>a</i> − 2 = 0.</p><p class="st">Корени</p><p>(<i>a</i> − 2)(<i>a</i> + 1) = 0, значи <i>a</i> = 2 или <i>a</i> = −1.</p><p class="st">Проверка</p><p>При <i>a</i> = 2: 4 и 4; при <i>a</i> = −1: 1 и 1 ✓.</p></div></details></div>
+<div class="ex"><b class="t">37.</b> Разложете A = <m>4,7;1,-2</m> като сбор на симетрична S и кососиметрична K матрица.
+<details class="a"><summary><span class="s">Покажи решението</span><span class="h">Скрий решението</span></summary><div><p class="st">Стъпка 1</p><p>A<sup>T</sup> = <m>4,1;7,-2</m>.</p><p class="st">Стъпка 2: S = ½(A + A<sup>T</sup>) и K = ½(A − A<sup>T</sup>)</p><div class="c">A + A<sup>T</sup> = <m>8,8;8,-4</m> ⇒ S = <m>4,4;4,-2</m> &nbsp; A − A<sup>T</sup> = <m>0,6;-6,0</m> ⇒ K = <m>0,3;-3,0</m></div><p class="st">Проверка</p><p>S + K = <m>4,7;1,-2</m> = A ✓</p></div></details></div>
+<h3>Следа и доказателства</h3>
+<div class="ex"><b class="t">38.</b> За A = <m>2,1,0;-3,4,5;1,6,-1</m> и B = <m>1,0,2;4,-2,3;0,1,5</m> намерете tr A, tr B, tr(A + B) и tr(2A − 3B).
+<details class="a"><summary><span class="s">Покажи решението</span><span class="h">Скрий решението</span></summary><div><p class="st">Диагонали</p><p>tr A = 2 + 4 + (−1) = 5. tr B = 1 + (−2) + 5 = 4. A + B има диагонал 3, 2, 4, затова tr(A + B) = 9 = 5 + 4.</p><p class="st">tr(2A − 3B)</p><p>Следата е линейна: 2·5 − 3·4 = −2. Проверка по диагонала: 4 − 3 = 1; 8 + 6 = 14; −2 − 15 = −17; сборът е −2 ✓.</p></div></details></div>
+<div class="ex"><b class="t">39.</b> Докажете, че ако A и B са кососиметрични и <i>k</i> е число, то A + B и <i>k</i>A са кососиметрични.
+<details class="a"><summary><span class="s">Покажи решението</span><span class="h">Скрий решението</span></summary><div><p class="st">Дадено</p><p>A<sup>T</sup> = −A и B<sup>T</sup> = −B.</p><p class="st">Доказателство</p><p>(A + B)<sup>T</sup> = A<sup>T</sup> + B<sup>T</sup> = −A − B = −(A + B). Също (<i>k</i>A)<sup>T</sup> = <i>k</i>A<sup>T</sup> = <i>k</i>(−A) = −(<i>k</i>A). И двете са равни на минус транспонираната си. ∎</p></div></details></div>
+<div class="ex"><b class="t">40.</b> Докажете, че за всяка квадратна A матрицата A + A<sup>T</sup> е симетрична и tr(A + A<sup>T</sup>) = 2·tr A.
+<details class="a"><summary><span class="s">Покажи решението</span><span class="h">Скрий решението</span></summary><div><p class="st">Симетричност</p><p>(A + A<sup>T</sup>)<sup>T</sup> = A<sup>T</sup> + (A<sup>T</sup>)<sup>T</sup> = A<sup>T</sup> + A = A + A<sup>T</sup>. ∎</p><p class="st">Следа</p><p>Транспонирането не мести диагонала, затова диагоналните елементи на A + A<sup>T</sup> са <i>a<sub>ii</sub></i> + <i>a<sub>ii</sub></i> = 2<i>a<sub>ii</sub></i>. Сборът им е 2·tr A. ∎</p></div></details></div>
+<h3>Задачи с приложение</h3>
+<div class="ex"><b class="t">41.</b> Наличностите в два склада (редове) за два артикула (колони) са S = <m>50,30;20,40</m>. През седмицата се доставят D = <m>10,5;5,10</m> и се продават P = <m>25,10;15,20</m>. Намерете наличността в края и проверете дали е достатъчна за още седмица със същите продажби.
+<details class="a"><summary><span class="s">Покажи решението</span><span class="h">Скрий решението</span></summary><div><p class="st">Стъпка 1: наличност</p><p>S + D − P: горе: 50 + 10 − 25 = 35 и 30 + 5 − 10 = 25; долу: 20 + 5 − 15 = 10 и 40 + 10 − 20 = 30.</p><div class="c"><m>35,25;10,30</m></div><p class="st">Стъпка 2: сравнение с P</p><p>35 ≥ 25 ✓, 25 ≥ 10 ✓, 10 &lt; 15 ✗, 30 ≥ 20 ✓. Недостатъчна е наличността на първия артикул във втория склад (липсват 5 бр.).</p></div></details></div>
+<div class="ex"><b class="t">42.</b> Цените (лв.) на три артикула в два магазина са P = <m>10,20,30;12,18,36</m> и Q = <m>14,22,34;10,16,30</m>. Намерете средните цени и Q − P. Какво означават отрицателните числа?
+<details class="a"><summary><span class="s">Покажи решението</span><span class="h">Скрий решението</span></summary><div><p class="st">Средни цени ½(P + Q)</p><div class="c">P + Q = <m>24,42,64;22,34,66</m> ⇒ ½(P + Q) = <m>12,21,32;11,17,33</m></div><p class="st">Разлика Q − P</p><div class="c"><m>4,2,4;-2,-2,-6</m></div><p class="st">Тълкуване</p><p>Отрицателно число показва, че при Q цената е по-ниска: във втория ред Q е по-евтина с 2, 2 и 6 лв.</p></div></details></div>
+
+<h2 id="q">7. Тест за самопроверка</h2>
+<p>Изберете отговор: резултатът се показва веднага.</p>
+<p id="score">Резултат: 0 от 12</p>
+<div class="ex q" data-c="1"><b>1.</b> Колко елемента има матрица 4×2?<button>6</button><button>8</button><button>16</button><button>2</button><div class="fb"></div><div class="dt"><p><b>Решение.</b> 4 реда и 2 колони дават 4·2 = 8 елемента (а не сбор, 4 + 2 = 6).</p></div></div>
+<div class="ex q" data-c="1"><b>2.</b> A е 2×3. Какъв размер трябва да има B, за да е определена A + B?<button>3×2</button><button>2×3</button><button>2×2</button><button>3×3</button><div class="fb"></div><div class="dt"><p><b>Решение.</b> Матрици се събират само при еднакъв размер, затова B трябва да е 2×3, както A. Поелементното събиране иска „място срещу място“.</p></div></div>
+<div class="ex q" data-c="1"><b>3.</b> Каква е транспонираната на матрица 3×5?<button>3×5</button><button>5×3</button><button>15×1</button><button>3×3</button><div class="fb"></div><div class="dt"><p><b>Решение.</b> При транспониране редовете стават колони: 3 реда и 5 колони стават 5 реда и 3 колони, т.е. 5×3.</p></div></div>
+<div class="ex q" data-c="1"><b>4.</b> Коя матрица е симетрична?<button><m>1,2;3,1</m></button><button><m>1,2;2,1</m></button><button><m>1,2;0,1</m></button><button><m>0,1;-1,0</m></button><div class="fb"></div><div class="dt"><p><b>Решение.</b> Симетрична е <m>1,2;2,1</m>, защото <i>a</i><sub>12</sub> = <i>a</i><sub>21</sub> = 2. В първата 2 ≠ 3, в третата 2 ≠ 0, а четвъртата е кососиметрична (<i>a</i><sub>21</sub> = −<i>a</i><sub>12</sub>, диагонал от нули).</p></div></div>
+<div class="ex q" data-c="0"><b>5.</b> На какво е равно (3A)<sup>T</sup>?<button>3A<sup>T</sup></button><button>A<sup>T</sup>/3</button><button>−3A<sup>T</sup></button><button>(A<sup>T</sup>)³</button><div class="fb"></div><div class="dt"><p><b>Решение.</b> (3A)<sup>T</sup> = 3A<sup>T</sup>: числото може да се изнесе пред транспонирането, защото транспонирането само мести елементите, а умножението с число действа на всеки елемент поотделно.</p></div></div>
+<div class="ex q" data-c="0"><b>6.</b> Колко е 2·<m>1,-3;0,4</m> − <m>2,-6;1,8</m>?<button><m>0,0;-1,0</m></button><button><m>0,0;1,0</m></button><button><m>4,-12;1,16</m></button><button><m>0,0;0,0</m></button><div class="fb"></div><div class="dt"><p><b>Решение.</b> 2·<m>1,-3;0,4</m> = <m>2,-6;0,8</m>. Изваждаме поелементно: 2−2 = 0; −6−(−6) = 0; 0−1 = −1; 8−8 = 0. Получаваме <m>0,0;-1,0</m>.</p></div></div>
+<div class="ex q" data-c="1"><b>7.</b> Колко елемента има матрица 5×3 и какъв е размерът на транспонираната ѝ?<button>8 елемента; 3×5</button><button>15 елемента; 3×5</button><button>15 елемента; 5×3</button><button>8 елемента; 5×3</button><div class="fb"></div><div class="dt"><p><b>Решение.</b> Размерът 5×3 означава 5 реда и 3 колони, затова елементите са 5·3 = 15 (а не 5 + 3 = 8). При транспониране редовете стават колони, така че A<sup>T</sup> е 3×5.</p><p><b>Грешни отговори:</b> 8 е сборът, а не произведението на размерите; размерът 5×3 би останал само ако не транспонираме.</p></div></div>
+
+<div class="ex q" data-c="2"><b>8.</b> Матрицата 2×2 има <i>a<sub>ij</sub></i> = 2<i>i</i> + <i>j</i>. Колко е <i>a</i><sub>21</sub>?<button>4</button><button>6</button><button>5</button><button>3</button><div class="fb"></div><div class="dt"><p><b>Решение.</b> Първият индекс е редът, вторият е колоната, затова <i>i</i> = 2, <i>j</i> = 1 и <i>a</i><sub>21</sub> = 2·2 + 1 = 5.</p><p>Цялата матрица е <m>3,4;5,6</m>. Отговорът 4 е <i>a</i><sub>12</sub> (разменени индекси: 2·1 + 2), а 6 е <i>a</i><sub>22</sub>.</p></div></div>
+
+<div class="ex q" data-c="0"><b>9.</b> Ако <m>x+y,2;3,x-y</m> = <m>8,2;3,2</m>, колко са <i>x</i> и <i>y</i>?<button><i>x</i> = 5, <i>y</i> = 3</button><button><i>x</i> = 3, <i>y</i> = 5</button><button><i>x</i> = 6, <i>y</i> = 2</button><button><i>x</i> = 4, <i>y</i> = 4</button><div class="fb"></div><div class="dt"><p><b>Решение.</b> Сравняваме елементите на еднакви места: <i>x</i> + <i>y</i> = 8 и <i>x</i> − <i>y</i> = 2 (елементите 2 и 3 вече са равни). Събираме: 2<i>x</i> = 10, значи <i>x</i> = 5, и <i>y</i> = 8 − 5 = 3.</p><p><b>Проверка:</b> 5 + 3 = 8 ✓ и 5 − 3 = 2 ✓. Другите варианти не удовлетворяват и двете уравнения (напр. 3 + 5 = 8, но 3 − 5 = −2 ≠ 2).</p></div></div>
+
+<div class="ex q" data-c="1"><b>10.</b> Колко е 2A − B за A = <m>1,3;-2,0</m> и B = <m>4,1;-1,5</m>?<button><m>6,7;-5,5</m></button><button><m>-2,5;-3,-5</m></button><button><m>-2,5;-3,5</m></button><button><m>-2,7;-3,-5</m></button><div class="fb"></div><div class="dt"><p><b>Решение.</b> Първо умножаваме A с 2: 2A = <m>2,6;-4,0</m>. После изваждаме B поелементно:</p><p>горе вляво 2 − 4 = −2; горе вдясно 6 − 1 = 5; долу вляво −4 − (−1) = −3; долу вдясно 0 − 5 = −5.</p><div class="c"><m>-2,5;-3,-5</m></div><p><b>Грешни отговори:</b> първата матрица е 2A + B (грешен знак); третата има грешка в долния десен елемент (0 − 5 = −5, не 5); четвъртата — в горния десен (6 − 1 = 5, не 7).</p></div></div>
+
+<div class="ex q" data-c="0"><b>11.</b> За коя стойност на <i>a</i> матрицата <m>1,2a;6,3</m> е симетрична?<button><i>a</i> = 3</button><button><i>a</i> = 6</button><button><i>a</i> = 2</button><button><i>a</i> = 12</button><div class="fb"></div><div class="dt"><p><b>Решение.</b> Симетричност означава <i>a</i><sub>12</sub> = <i>a</i><sub>21</sub>, т.е. 2<i>a</i> = 6, откъдето <i>a</i> = 3. Диагоналните елементи (1 и 3) не дават условие.</p><p><b>Проверка:</b> при <i>a</i> = 3 матрицата е <m>1,6;6,3</m>, която е огледална спрямо диагонала ✓. Отговорът 6 би се получил, ако забравим да разделим на 2.</p></div></div>
+
+<div class="ex q" data-c="2"><b>12.</b> Каква е следата на всяка кососиметрична матрица?<button>Винаги 1</button><button>Равна на реда <i>n</i></button><button>Винаги 0</button><button>Зависи от елементите</button><div class="fb"></div><div class="dt"><p><b>Решение.</b> Кососиметрична е матрица с <i>a<sub>ji</sub></i> = −<i>a<sub>ij</sub></i>. За диагонален елемент <i>j</i> = <i>i</i>, значи <i>a<sub>ii</sub></i> = −<i>a<sub>ii</sub></i>, т.е. 2<i>a<sub>ii</sub></i> = 0 и <i>a<sub>ii</sub></i> = 0.</p><p>Всички диагонални елементи са нули, така че следата (техният сбор) винаги е <b>0</b>, независимо от останалите елементи. Това видяхме и в Задача 1.</p></div></div>
+
+<div class="tools"><button id="reset">Започни теста отначало</button></div>
+
+</main>
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <div class="sf-logo" aria-hidden="true">∑</div>
+        <div class="sf-brand-text">
+          <div class="sf-name">Мат Зона</div>
+          <div class="sf-tagline">Образователен портал по математика</div>
+        </div>
+      </div>
+      <ul class="sf-links" aria-label="Навигация във футъра">
+        <li><a href="../index.html">Начало</a></li>
+        <li><a href="../8-klas/index.html">8. клас</a></li>
+        <li><a href="../9-klas/index.html">9. клас</a></li>
+        <li><a href="../11-klas/index.html">11. клас</a></li>
+      </ul>
+    </div>
+    <div class="sf-copy">© 2026 Даниела Петрова · Учебни материали с образователна цел</div>
+  </div>
+</footer>
+<script>
+document.querySelectorAll('m').forEach(function(el){
+  var rows=el.textContent.split(';'),h='<table>';
+  rows.forEach(function(r){h+='<tr>'+r.split(',').map(function(c){return '<td>'+c.trim().replace(/^-/,'−').replace(/([a-z0-9])-([a-z0-9])/gi,'$1−$2')+'</td>'}).join('')+'</tr>'});
+  el.innerHTML=h+'</table>';
+});
+function setAll(v){document.querySelectorAll('details.a').forEach(function(d){d.open=v})}
+document.getElementById('all').onclick=function(){setAll(true)};
+document.getElementById('none').onclick=function(){setAll(false)};
+var sc=0,ans=0,tot=document.querySelectorAll('.q').length;
+document.querySelectorAll('.q').forEach(function(q){
+  var c=+q.getAttribute('data-c'),bs=q.querySelectorAll('button'),fb=q.querySelector('.fb');
+  bs.forEach(function(b,i){b.onclick=function(){
+    bs.forEach(function(x){x.disabled=true});
+    bs[c].classList.add('ok');
+    if(i===c){sc++;fb.textContent='Вярно! ✓'}else{b.classList.add('no');fb.textContent='Не е вярно. Правилният отговор е оцветен в зелено.'}
+    var d=q.querySelector('.dt');if(d)d.style.display='block';ans++;document.getElementById('score').textContent='Резултат: '+sc+' от '+tot+(ans<tot?' (отговорени: '+ans+')':' — готово!');
+  }});
+});
+document.getElementById('reset').onclick=function(){location.reload()};
+</script>
+<script src="../urok.js?v=20261129" defer></script>
+<script src="../totop.js?v=20261126m" defer></script>
+</body>
+</html>
