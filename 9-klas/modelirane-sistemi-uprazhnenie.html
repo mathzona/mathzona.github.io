@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Моделиране със системи линейни уравнения. Упражнение – урок за 9 клас</title>
+<style>
+  :root{
+    --bg:#f4f7fb; --card:#ffffff; --ink:#1f2a37; --muted:#5b6b7f;
+    --accent:#2563eb; --accent2:#0f766e; --sol:#eef6ff; --ans:#e8f8ef; --border:#d6e0ec;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:19px;line-height:1.6}
+  h1{color:#1e3a8a;margin:10px 0 4px;font-size:1.7em;line-height:1.25}
+  main{padding:18px}
+  section>h2{margin:26px 0 12px;color:#1e3a8a;border-bottom:3px solid var(--accent);padding-bottom:6px}
+  .task{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px 20px;margin:16px 0;box-shadow:0 2px 6px rgba(0,0,0,.04)}
+  .task h3{margin:0 0 8px;color:var(--accent)}
+  .cond{margin:0 0 12px}
+  .btns{display:flex;gap:10px;flex-wrap:wrap}
+  .urok button{font-size:16px;border:0;border-radius:8px;padding:9px 16px;cursor:pointer;color:#fff;background:var(--accent)}
+  .urok button.ans-btn{background:var(--accent2)}
+  .urok button:hover{filter:brightness(1.1)}
+  .solution{display:none;background:var(--sol);border-left:5px solid var(--accent);border-radius:10px;padding:14px 18px;margin-top:14px}
+  .answer{display:none;background:var(--ans);border-left:5px solid var(--accent2);border-radius:10px;padding:10px 18px;margin-top:14px;font-weight:600}
+  .show{display:block}
+  .solution{overflow-x:auto}
+  section{scroll-margin-top:56px}
+  @media (max-width:600px){.bar button{font-size:14px;padding:7px 11px}span.m{white-space:normal}.task{padding:14px 14px}.solution{padding:12px 12px}}
+  .step{margin:10px 0}
+  .m{font-family:"Cambria Math","Times New Roman",serif;font-size:1.12em;white-space:nowrap}
+  .m i{font-style:italic}
+  /* дроби */
+  .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;line-height:1.15}
+  .frac>span:first-child{border-bottom:1.6px solid currentColor;padding:0 3px}
+  .frac>span:last-child{padding:0 3px}
+  /* системи */
+  .sys{display:inline-block;vertical-align:middle;border-left:2.5px solid var(--ink);padding:2px 0 2px 10px;margin:6px 4px;font-family:"Cambria Math","Times New Roman",serif;font-size:1.12em;line-height:1.9}
+  .sys div{white-space:nowrap}
+  .eq{display:inline-block;vertical-align:middle;margin:0 8px;font-size:1.2em}
+  .row{display:flex;align-items:center;flex-wrap:wrap;margin:8px 0}
+  .note{color:var(--muted);font-size:.92em}
+  .check{background:#fff;border:1px dashed var(--border);border-radius:8px;padding:8px 12px;margin-top:10px}
+  table.t{border-collapse:collapse;margin:8px 0;background:#fff}
+  table.t td,table.t th{border:1px solid var(--border);padding:6px 12px;text-align:center}
+  table.t th{background:#e6eefb}
+  .sq{text-decoration:overline}
+  .solution svg{max-width:100%;height:auto;background:#fff;border:1px solid var(--border);border-radius:8px;margin-top:8px}
+  .bar{position:sticky;top:var(--navh,52px);z-index:5;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;background:var(--bg);padding:6px 0}
+</style>
+<link rel="stylesheet" href="../footer.css?v=20261126m">
+<link rel="stylesheet" href="../urok.css?v=20261129">
+</head>
+<body>
+<div class="bg" id="bg" aria-hidden="true" data-sym='["x + y = 125","x/7 + y = 5","10x + y","73 − 37 = 36","4a + 4b = 16√2","x − 3 = 3(y − 3)","x + y = 56","| · (−3)","⇔","4x + 3y = 9,10","v = x + y","v = x − y","S = v · t","2a + 2b = 46","y = −x","A(−3; 3)","6y = −90","(x; y)"]'></div>
+<main class="urok">
+<nav class="snav" aria-label="Главно меню">
+  <a href="../index.html">Начало</a>
+  <a href="index.html">9. клас</a>
+</nav>
+<h1 style="text-align: center;">Моделиране със системи линейни уравнения. Упражнение</h1>
+<nav class="tnav" aria-label="Съдържание на урока">
+<a href="#chast1">Задачи 1–6</a><a href="#chast2">Задачи 7–12</a>
+</nav>
+<div class="bar">
+  <button onclick="toggleAll(true)">Покажи всички решения</button>
+  <button onclick="toggleAll(false)">Скрий всички решения</button>
+</div>
+
+<section id="chast1">
+<h2 class="part">Задачи 1–6</h2>
+
+
+<!-- ============ 1.5 ============ -->
+<div class="task">
+  <h3>Задача 1</h3>
+  <p class="cond">Сборът на две числа е 125. Ако намалим първото число 7 пъти, сборът ще стане 5. Намерете числата.</p>
+  <div class="btns"><button onclick="tg(this,'s1-5')">Покажи решението</button><button class="ans-btn" onclick="tg(this,'a1-5')">Покажи отговора</button></div>
+  <div class="solution" id="s1-5">
+    <div class="step">Нека първото число е <span class="m"><i>x</i></span>, а второто – <span class="m"><i>y</i></span>.</div>
+    <div class="step">„Намаляме 7 пъти“ означава, че делим на 7: първото число става <span class="m"><span class="frac"><span><i>x</i></span><span>7</span></span></span>.</div>
+    <div class="row">Съставяме системата:
+      <span class="sys"><div><i>x</i> + <i>y</i> = 125</div><div><span class="frac"><span><i>x</i></span><span>7</span></span> + <i>y</i> = 5 &nbsp;&nbsp;| · 7</div></span>
+      <span class="eq">⇔</span>
+      <span class="sys"><div><i>x</i> + <i>y</i> = 125</div><div><i>x</i> + 7<i>y</i> = 35</div></span>
+    </div>
+    <div class="step">Изваждаме първото уравнение от второто:</div>
+    <div class="step m">(<i>x</i> + 7<i>y</i>) − (<i>x</i> + <i>y</i>) = 35 − 125</div>
+    <div class="step m">6<i>y</i> = −90 &nbsp;⇒&nbsp; <i>y</i> = −15</div>
+    <div class="step m"><i>x</i> = 125 − <i>y</i> = 125 − (−15) = 140</div>
+    <div class="check"><b>Проверка:</b> <span class="m">140 + (−15) = 125</span> ✓; &nbsp; <span class="m">140 : 7 = 20</span>, &nbsp;<span class="m">20 + (−15) = 5</span> ✓</div>
+  </div>
+  <div class="answer" id="a1-5">Числата са 140 и −15.</div>
+</div>
+
+<!-- ============ 1.6 ============ -->
+<div class="task">
+  <h3>Задача 2</h3>
+  <p class="cond">В две фирми доставили общо 56 компютъра. Първата фирма дарила половината от своите, а втората – една трета от своите. Оказало се, че общо във фирмите останали 33 компютъра. По колко компютъра са пристигнали във всяка фирма първоначално?</p>
+  <div class="btns"><button onclick="tg(this,'s1-6')">Покажи решението</button><button class="ans-btn" onclick="tg(this,'a1-6')">Покажи отговора</button></div>
+  <div class="solution" id="s1-6">
+    <div class="step">Нека в първата фирма са пристигнали <span class="m"><i>x</i></span> компютъра, а във втората – <span class="m"><i>y</i></span>.</div>
+    <div class="step">Първата е дарила половината, значи ѝ остават <span class="m"><span class="frac"><span>1</span><span>2</span></span><i>x</i></span>.<br>
+    Втората е дарила <span class="m"><span class="frac"><span>1</span><span>3</span></span></span>, значи ѝ остават <span class="m"><span class="frac"><span>2</span><span>3</span></span><i>y</i></span>.</div>
+    <div class="row">
+      <span class="sys"><div><i>x</i> + <i>y</i> = 56</div><div><span class="frac"><span><i>x</i></span><span>2</span></span> + <span class="frac"><span>2<i>y</i></span><span>3</span></span> = 33 &nbsp;&nbsp;| · 6</div></span>
+      <span class="eq">⇔</span>
+      <span class="sys"><div><i>x</i> + <i>y</i> = 56 &nbsp;&nbsp;| · (−3)</div><div>3<i>x</i> + 4<i>y</i> = 198</div></span>
+      <span class="eq">⇔</span>
+      <span class="sys"><div>−3<i>x</i> − 3<i>y</i> = −168</div><div>3<i>x</i> + 4<i>y</i> = 198</div></span>
+    </div>
+    <div class="step">Събираме двете уравнения: <span class="m"><i>y</i> = 30</span>.</div>
+    <div class="step m"><i>x</i> = 56 − 30 = 26</div>
+    <div class="check"><b>Проверка:</b> <span class="m">26 + 30 = 56</span> ✓; &nbsp; остават <span class="m">26 : 2 = 13</span> и <span class="m">30 · <span class="frac"><span>2</span><span>3</span></span> = 20</span>, &nbsp;<span class="m">13 + 20 = 33</span> ✓</div>
+  </div>
+  <div class="answer" id="a1-6">В първата фирма – 26 компютъра, във втората – 30 компютъра.</div>
+</div>
+
+<!-- ============ 1.7 ============ -->
+<div class="task">
+  <h3>Задача 3</h3>
+  <p class="cond">Разликата на едно двуцифрено число и числото, записано със същите цифри, но в обратен ред, е 36. Намерете числото, ако сборът от цифрите му е 10.</p>
+  <div class="btns"><button onclick="tg(this,'s1-7')">Покажи решението</button><button class="ans-btn" onclick="tg(this,'a1-7')">Покажи отговора</button></div>
+  <div class="solution" id="s1-7">
+    <div class="step">Нека цифрата на десетиците е <span class="m"><i>x</i></span>, а цифрата на единиците – <span class="m"><i>y</i></span>.</div>
+    <div class="step">Тогава числото е <span class="m"><span class="sq"><i>xy</i></span> = 10<i>x</i> + <i>y</i></span>, а числото с обратен ред на цифрите е <span class="m"><span class="sq"><i>yx</i></span> = 10<i>y</i> + <i>x</i></span>.</div>
+    <div class="row">
+      <span class="sys"><div><i>x</i> + <i>y</i> = 10</div><div>(10<i>x</i> + <i>y</i>) − (10<i>y</i> + <i>x</i>) = 36</div></span>
+      <span class="eq">⇔</span>
+      <span class="sys"><div><i>x</i> + <i>y</i> = 10</div><div>9<i>x</i> − 9<i>y</i> = 36 &nbsp;&nbsp;| : 9</div></span>
+      <span class="eq">⇔</span>
+      <span class="sys"><div><i>x</i> + <i>y</i> = 10</div><div><i>x</i> − <i>y</i> = 4</div></span>
+    </div>
+    <div class="step">Събираме: <span class="m">2<i>x</i> = 14 ⇒ <i>x</i> = 7</span>; &nbsp; <span class="m"><i>y</i> = 10 − 7 = 3</span>.</div>
+    <div class="check"><b>Проверка:</b> <span class="m">7 + 3 = 10</span> ✓; &nbsp; <span class="m">73 − 37 = 36</span> ✓</div>
+  </div>
+  <div class="answer" id="a1-7">Числото е 73.</div>
+</div>
+
+<!-- ============ 1.8 ============ -->
+<div class="task">
+  <h3>Задача 4</h3>
+  <p class="cond">Сборът от периметрите на два квадрата е <span class="m">16√2</span> cm, а разликата им е <span class="m">8√2</span> cm. Намерете лицата на квадратите.</p>
+  <div class="btns"><button onclick="tg(this,'s1-8')">Покажи решението</button><button class="ans-btn" onclick="tg(this,'a1-8')">Покажи отговора</button></div>
+  <div class="solution" id="s1-8">
+    <div class="step">Нека страната на първия квадрат е <span class="m"><i>a</i></span> cm, а на втория – <span class="m"><i>b</i></span> cm (<span class="m"><i>a</i> &gt; <i>b</i> &gt; 0</span>).<br>Периметрите им са <span class="m">4<i>a</i></span> и <span class="m">4<i>b</i></span>.</div>
+    <div class="row">
+      <span class="sys"><div>4<i>a</i> + 4<i>b</i> = 16√2 &nbsp;&nbsp;| : 4</div><div>4<i>a</i> − 4<i>b</i> = 8√2 &nbsp;&nbsp;&nbsp;| : 4</div></span>
+      <span class="eq">⇔</span>
+      <span class="sys"><div><i>a</i> + <i>b</i> = 4√2</div><div><i>a</i> − <i>b</i> = 2√2</div></span>
+    </div>
+    <div class="step">Събираме: <span class="m">2<i>a</i> = 6√2 ⇒ <i>a</i> = 3√2</span> cm.</div>
+    <div class="step">Изваждаме: <span class="m">2<i>b</i> = 2√2 ⇒ <i>b</i> = √2</span> cm.</div>
+    <div class="step">Лица:<br>
+      <span class="m"><i>S</i><sub>1</sub> = <i>a</i><sup>2</sup> = (3√2)<sup>2</sup> = 9 · 2 = 18</span> cm<sup>2</sup><br>
+      <span class="m"><i>S</i><sub>2</sub> = <i>b</i><sup>2</sup> = (√2)<sup>2</sup> = 2</span> cm<sup>2</sup></div>
+    <div class="check"><b>Проверка:</b> <span class="m">4 · 3√2 + 4 · √2 = 12√2 + 4√2 = 16√2</span> ✓; &nbsp; <span class="m">12√2 − 4√2 = 8√2</span> ✓</div>
+  </div>
+  <div class="answer" id="a1-8">Лицата са 18 cm² и 2 cm².</div>
+</div>
+
+<!-- ============ 1.9 ============ -->
+<div class="task">
+  <h3>Задача 5</h3>
+  <p class="cond">Преди 3 години Гошо е бил три пъти по-голям от Нели, а след 3 години ще бъде два пъти по-голям от нея. На колко години са сега Нели и Гошо?</p>
+  <div class="btns"><button onclick="tg(this,'s1-9')">Покажи решението</button><button class="ans-btn" onclick="tg(this,'a1-9')">Покажи отговора</button></div>
+  <div class="solution" id="s1-9">
+    <div class="step">Нека сега Гошо е на <span class="m"><i>x</i></span> години, а Нели – на <span class="m"><i>y</i></span> години.</div>
+    <table class="t">
+      <tr><th></th><th>Преди 3 години</th><th>Сега</th><th>След 3 години</th></tr>
+      <tr><td>Гошо</td><td class="m"><i>x</i> − 3</td><td class="m"><i>x</i></td><td class="m"><i>x</i> + 3</td></tr>
+      <tr><td>Нели</td><td class="m"><i>y</i> − 3</td><td class="m"><i>y</i></td><td class="m"><i>y</i> + 3</td></tr>
+    </table>
+    <div class="row">
+      <span class="sys"><div><i>x</i> − 3 = 3(<i>y</i> − 3)</div><div><i>x</i> + 3 = 2(<i>y</i> + 3)</div></span>
+      <span class="eq">⇔</span>
+      <span class="sys"><div><i>x</i> − 3 = 3<i>y</i> − 9</div><div><i>x</i> + 3 = 2<i>y</i> + 6</div></span>
+      <span class="eq">⇔</span>
+      <span class="sys"><div><i>x</i> − 3<i>y</i> = −6</div><div><i>x</i> − 2<i>y</i> = 3</div></span>
+    </div>
+    <div class="step">Изваждаме първото уравнение от второто:</div>
+    <div class="step m">(<i>x</i> − 2<i>y</i>) − (<i>x</i> − 3<i>y</i>) = 3 − (−6) &nbsp;⇒&nbsp; <i>y</i> = 9</div>
+    <div class="step m"><i>x</i> = 3 + 2<i>y</i> = 3 + 18 = 21</div>
+    <div class="check"><b>Проверка:</b> преди 3 години: <span class="m">18 = 3 · 6</span> ✓; &nbsp; след 3 години: <span class="m">24 = 2 · 12</span> ✓</div>
+  </div>
+  <div class="answer" id="a1-9">Нели е на 9 години, а Гошо – на 21 години.</div>
+</div>
+
+<!-- ============ 1.10 ============ -->
+<div class="task">
+  <h3>Задача 6</h3>
+  <p class="cond">В правоъгълна координатна система са зададени графиките на функциите
+  <span class="m"><i>f</i>(<i>x</i>) = <i>y</i> = −<i>x</i></span>,
+  <span class="m"><i>g</i>(<i>x</i>) = <i>y</i> = −<span class="frac"><span><i>x</i></span><span>6</span></span> + <span class="frac"><span>5</span><span>2</span></span></span> и
+  <span class="m"><i>h</i>(<i>x</i>) = <i>y</i> = <span class="frac"><span>3<i>x</i></span><span>2</span></span> − <span class="frac"><span>5</span><span>2</span></span></span>.
+  Намерете координатите на пресечните точки на графиките на функциите и лицето на частта от равнината, заградена от графиките, в квадратни мерни единици.</p>
+  <div class="btns"><button onclick="tg(this,'s1-10')">Покажи решението</button><button class="ans-btn" onclick="tg(this,'a1-10')">Покажи отговора</button></div>
+  <div class="solution" id="s1-10">
+    <p><b>1) Пресечна точка на <i>f</i> и <i>g</i></b></p>
+    <div class="row">
+      <span class="sys"><div><i>y</i> = −<i>x</i></div><div><i>y</i> = −<span class="frac"><span><i>x</i></span><span>6</span></span> + <span class="frac"><span>5</span><span>2</span></span></div></span>
+      <span class="eq">⇒</span>
+      <span class="m">−<i>x</i> = −<span class="frac"><span><i>x</i></span><span>6</span></span> + <span class="frac"><span>5</span><span>2</span></span> &nbsp;| · 6</span>
+    </div>
+    <div class="step m">−6<i>x</i> = −<i>x</i> + 15 &nbsp;⇒&nbsp; −5<i>x</i> = 15 &nbsp;⇒&nbsp; <i>x</i> = −3, &nbsp; <i>y</i> = −(−3) = 3</div>
+    <div class="step">Точка <span class="m"><b><i>A</i>(−3; 3)</b></span>.</div>
+
+    <p><b>2) Пресечна точка на <i>f</i> и <i>h</i></b></p>
+    <div class="row">
+      <span class="sys"><div><i>y</i> = −<i>x</i></div><div><i>y</i> = <span class="frac"><span>3<i>x</i></span><span>2</span></span> − <span class="frac"><span>5</span><span>2</span></span></div></span>
+      <span class="eq">⇒</span>
+      <span class="m">−<i>x</i> = <span class="frac"><span>3<i>x</i></span><span>2</span></span> − <span class="frac"><span>5</span><span>2</span></span> &nbsp;| · 2</span>
+    </div>
+    <div class="step m">−2<i>x</i> = 3<i>x</i> − 5 &nbsp;⇒&nbsp; −5<i>x</i> = −5 &nbsp;⇒&nbsp; <i>x</i> = 1, &nbsp; <i>y</i> = −1</div>
+    <div class="step">Точка <span class="m"><b><i>B</i>(1; −1)</b></span>.</div>
+
+    <p><b>3) Пресечна точка на <i>g</i> и <i>h</i></b></p>
+    <div class="row">
+      <span class="sys"><div><i>y</i> = −<span class="frac"><span><i>x</i></span><span>6</span></span> + <span class="frac"><span>5</span><span>2</span></span></div><div><i>y</i> = <span class="frac"><span>3<i>x</i></span><span>2</span></span> − <span class="frac"><span>5</span><span>2</span></span></div></span>
+      <span class="eq">⇒</span>
+      <span class="m">−<span class="frac"><span><i>x</i></span><span>6</span></span> + <span class="frac"><span>5</span><span>2</span></span> = <span class="frac"><span>3<i>x</i></span><span>2</span></span> − <span class="frac"><span>5</span><span>2</span></span> &nbsp;| · 6</span>
+    </div>
+    <div class="step m">−<i>x</i> + 15 = 9<i>x</i> − 15 &nbsp;⇒&nbsp; −10<i>x</i> = −30 &nbsp;⇒&nbsp; <i>x</i> = 3</div>
+    <div class="step m"><i>y</i> = <span class="frac"><span>3 · 3</span><span>2</span></span> − <span class="frac"><span>5</span><span>2</span></span> = <span class="frac"><span>9 − 5</span><span>2</span></span> = 2</div>
+    <div class="step">Точка <span class="m"><b><i>C</i>(3; 2)</b></span>.</div>
+
+    <p><b>4) Лице на триъгълника <i>ABC</i></b></p>
+    <div class="step">Графиките заграждат триъгълник <span class="m"><i>ABC</i></span>. Описваме около него правоъгълник със страни, успоредни на осите: <span class="m">−3 ≤ <i>x</i> ≤ 3</span>, <span class="m">−1 ≤ <i>y</i> ≤ 3</span>. Върховете му са <span class="m"><i>A</i>(−3; 3)</span>, <span class="m"><i>D</i>(−3; −1)</span>, <span class="m"><i>E</i>(3; −1)</span>, <span class="m"><i>F</i>(3; 3)</span>.</div>
+
+    <svg viewBox="0 0 400 320" role="img" aria-label="Графики на f, g, h и триъгълник ABC">
+      <!-- мрежа: 1 единица = 40px, начало (200,200) -->
+      <g stroke="#e5e7eb" stroke-width="1">
+        <line x1="40" y1="0" x2="40" y2="320"/><line x1="80" y1="0" x2="80" y2="320"/><line x1="120" y1="0" x2="120" y2="320"/><line x1="160" y1="0" x2="160" y2="320"/><line x1="240" y1="0" x2="240" y2="320"/><line x1="280" y1="0" x2="280" y2="320"/><line x1="320" y1="0" x2="320" y2="320"/><line x1="360" y1="0" x2="360" y2="320"/>
+        <line x1="0" y1="40" x2="400" y2="40"/><line x1="0" y1="80" x2="400" y2="80"/><line x1="0" y1="120" x2="400" y2="120"/><line x1="0" y1="160" x2="400" y2="160"/><line x1="0" y1="240" x2="400" y2="240"/><line x1="0" y1="280" x2="400" y2="280"/>
+      </g>
+      <!-- правоъгълник -->
+      <rect x="80" y="80" width="240" height="160" fill="none" stroke="#9ca3af" stroke-dasharray="6 4"/>
+      <!-- триъгълник -->
+      <polygon points="80,80 240,240 320,120" fill="#bfdbfe" fill-opacity=".7" stroke="none"/>
+      <!-- оси -->
+      <g stroke="#111" stroke-width="1.5"><line x1="0" y1="200" x2="395" y2="200"/><line x1="200" y1="318" x2="200" y2="5"/></g>
+      <polygon points="398,200 388,195 388,205" fill="#111"/><polygon points="200,2 195,12 205,12" fill="#111"/>
+      <text x="385" y="220" font-size="15">x</text><text x="207" y="15" font-size="15">y</text>
+      <g font-size="12" fill="#374151"><text x="73" y="215">−3</text><text x="153" y="215">−1</text><text x="236" y="215">1</text><text x="316" y="215">3</text><text x="204" y="124">2</text><text x="204" y="84">3</text><text x="204" y="244">−1</text><text x="204" y="214">0</text></g>
+      <!-- f: y=-x -->
+      <line x1="40" y1="40" x2="320" y2="320" stroke="#dc2626" stroke-width="2.2"/>
+      <!-- g: y=-x/6+5/2 : x=-5 -> 3.333 ; x=5 -> 1.667 -->
+      <line x1="0" y1="66.7" x2="400" y2="133.3" stroke="#2563eb" stroke-width="2.2"/>
+      <!-- h: y=1.5x-2.5 : x=-0.5->-3.25 ; x=4->3.5 -->
+      <line x1="180" y1="330" x2="360" y2="60" stroke="#059669" stroke-width="2.2"/>
+      <g font-size="15" font-weight="bold"><text x="44" y="30" fill="#dc2626">f</text><text x="370" y="122" fill="#2563eb">g</text><text x="345" y="55" fill="#059669">h</text></g>
+      <g fill="#111"><circle cx="80" cy="80" r="4"/><circle cx="240" cy="240" r="4"/><circle cx="320" cy="120" r="4"/></g>
+      <g font-size="15" font-weight="bold"><text x="58" y="74">A</text><text x="248" y="258">B</text><text x="326" y="114">C</text><text x="62" y="258">D</text><text x="326" y="258">E</text><text x="326" y="80">F</text></g>
+    </svg>
+
+    <div class="step">Лице на правоъгълника: <span class="m"><i>S</i> = 6 · 4 = 24</span> кв. ед.</div>
+    <div class="step">От него изваждаме лицата на трите правоъгълни триъгълника около <span class="m"><i>ABC</i></span>:</div>
+    <div class="step">
+      • <span class="m"><i>ADB</i></span>: катети <span class="m"><i>AD</i> = 4</span>, <span class="m"><i>DB</i> = 4</span> &nbsp;⇒&nbsp; <span class="m"><i>S</i><sub>1</sub> = <span class="frac"><span>4 · 4</span><span>2</span></span> = 8</span><br>
+      • <span class="m"><i>BEC</i></span>: катети <span class="m"><i>BE</i> = 2</span>, <span class="m"><i>EC</i> = 3</span> &nbsp;⇒&nbsp; <span class="m"><i>S</i><sub>2</sub> = <span class="frac"><span>2 · 3</span><span>2</span></span> = 3</span><br>
+      • <span class="m"><i>CFA</i></span>: катети <span class="m"><i>CF</i> = 1</span>, <span class="m"><i>FA</i> = 6</span> &nbsp;⇒&nbsp; <span class="m"><i>S</i><sub>3</sub> = <span class="frac"><span>1 · 6</span><span>2</span></span> = 3</span>
+    </div>
+    <div class="step m"><i>S</i><sub><i>ABC</i></sub> = 24 − (8 + 3 + 3) = 24 − 14 = 10 кв. ед.</div>
+  </div>
+  <div class="answer" id="a1-10">A(−3; 3), B(1; −1), C(3; 2); лицето е 10 кв. ед.</div>
+</div>
+
+</section>
+
+<section id="chast2">
+<h2 class="part">Задачи 7–12</h2>
+
+<!-- ============ 7 ============ -->
+<div class="task">
+  <h3>Задача 7</h3>
+  <p class="cond">Сборът на две числа е 64. Ако първото число увеличим 3 пъти, а второто намалим с 4, ще получим равни числа. Намерете числата.</p>
+  <div class="btns"><button onclick="tg(this,'s7')">Покажи решението</button><button class="ans-btn" onclick="tg(this,'a7')">Покажи отговора</button></div>
+  <div class="solution" id="s7">
+    <div class="step">Нека първото число е <span class="m"><i>x</i></span>, а второто – <span class="m"><i>y</i></span>.</div>
+    <div class="step">„Увеличаваме 3 пъти“ означава, че умножаваме по 3: <span class="m">3<i>x</i></span>. „Намаляваме с 4“ означава, че изваждаме 4: <span class="m"><i>y</i> − 4</span>.</div>
+    <div class="row">
+      <span class="sys"><div><i>x</i> + <i>y</i> = 64</div><div>3<i>x</i> = <i>y</i> − 4</div></span>
+      <span class="eq">⇔</span>
+      <span class="sys"><div><i>x</i> + <i>y</i> = 64</div><div><i>y</i> = 3<i>x</i> + 4</div></span>
+    </div>
+    <div class="step">Заместваме <span class="m"><i>y</i></span> в първото уравнение:</div>
+    <div class="step m"><i>x</i> + 3<i>x</i> + 4 = 64 &nbsp;⇒&nbsp; 4<i>x</i> = 60 &nbsp;⇒&nbsp; <i>x</i> = 15</div>
+    <div class="step m"><i>y</i> = 3 · 15 + 4 = 49</div>
+    <div class="check"><b>Проверка:</b> <span class="m">15 + 49 = 64</span> ✓; &nbsp; <span class="m">3 · 15 = 45</span> и <span class="m">49 − 4 = 45</span> ✓</div>
+  </div>
+  <div class="answer" id="a7">Числата са 15 и 49.</div>
+</div>
+
+<!-- ============ 8 ============ -->
+<div class="task">
+  <h3>Задача 8</h3>
+  <p class="cond">4 тетрадки и 3 химикалки струват 9,10 €, а 2 тетрадки и 5 химикалки от същите струват 7,70 €. Колко струва една тетрадка и колко една химикалка?</p>
+  <div class="btns"><button onclick="tg(this,'s8')">Покажи решението</button><button class="ans-btn" onclick="tg(this,'a8')">Покажи отговора</button></div>
+  <div class="solution" id="s8">
+    <div class="step">Нека една тетрадка струва <span class="m"><i>x</i></span> €, а една химикалка – <span class="m"><i>y</i></span> €.</div>
+    <div class="row">
+      <span class="sys"><div>4<i>x</i> + 3<i>y</i> = 9,10</div><div>2<i>x</i> + 5<i>y</i> = 7,70 &nbsp;&nbsp;| · (−2)</div></span>
+      <span class="eq">⇔</span>
+      <span class="sys"><div>4<i>x</i> + 3<i>y</i> = 9,10</div><div>−4<i>x</i> − 10<i>y</i> = −15,40</div></span>
+    </div>
+    <div class="step">Събираме: <span class="m">−7<i>y</i> = −6,30 ⇒ <i>y</i> = 0,90</span>.</div>
+    <div class="step">Заместваме във второто уравнение: <span class="m">2<i>x</i> + 5 · 0,90 = 7,70 ⇒ 2<i>x</i> = 3,20 ⇒ <i>x</i> = 1,60</span>.</div>
+    <div class="check"><b>Проверка:</b> <span class="m">4 · 1,60 + 3 · 0,90 = 6,40 + 2,70 = 9,10</span> ✓; &nbsp; <span class="m">2 · 1,60 + 5 · 0,90 = 3,20 + 4,50 = 7,70</span> ✓</div>
+  </div>
+  <div class="answer" id="a8">Една тетрадка струва 1,60 €, а една химикалка – 0,90 €.</div>
+</div>
+
+<!-- ============ 9 ============ -->
+<div class="task">
+  <h3>Задача 9</h3>
+  <p class="cond">Сборът от цифрите на едно двуцифрено число е 11. Ако разменим местата на цифрите му, ще получим число, което е с 27 по-голямо от даденото. Намерете числото.</p>
+  <div class="btns"><button onclick="tg(this,'s9')">Покажи решението</button><button class="ans-btn" onclick="tg(this,'a9')">Покажи отговора</button></div>
+  <div class="solution" id="s9">
+    <div class="step">Нека цифрата на десетиците е <span class="m"><i>x</i></span>, а цифрата на единиците – <span class="m"><i>y</i></span>.</div>
+    <div class="step">Числото е <span class="m"><span class="sq"><i>xy</i></span> = 10<i>x</i> + <i>y</i></span>, а след размяната – <span class="m"><span class="sq"><i>yx</i></span> = 10<i>y</i> + <i>x</i></span>.</div>
+    <div class="row">
+      <span class="sys"><div><i>x</i> + <i>y</i> = 11</div><div>(10<i>y</i> + <i>x</i>) − (10<i>x</i> + <i>y</i>) = 27</div></span>
+      <span class="eq">⇔</span>
+      <span class="sys"><div><i>x</i> + <i>y</i> = 11</div><div>9<i>y</i> − 9<i>x</i> = 27 &nbsp;&nbsp;| : 9</div></span>
+      <span class="eq">⇔</span>
+      <span class="sys"><div><i>x</i> + <i>y</i> = 11</div><div>−<i>x</i> + <i>y</i> = 3</div></span>
+    </div>
+    <div class="step">Събираме: <span class="m">2<i>y</i> = 14 ⇒ <i>y</i> = 7</span>; &nbsp; <span class="m"><i>x</i> = 11 − 7 = 4</span>.</div>
+    <div class="check"><b>Проверка:</b> <span class="m">4 + 7 = 11</span> ✓; &nbsp; <span class="m">74 − 47 = 27</span> ✓</div>
+  </div>
+  <div class="answer" id="a9">Числото е 47.</div>
+</div>
+
+<!-- ============ 10 ============ -->
+<div class="task">
+  <h3>Задача 10</h3>
+  <p class="cond">Периметърът на правоъгълник е 46 cm. Ако намалим дължината му с 3 cm, а увеличим ширината му с 2 cm, ще получим квадрат. Намерете лицето на правоъгълника.</p>
+  <div class="btns"><button onclick="tg(this,'s10')">Покажи решението</button><button class="ans-btn" onclick="tg(this,'a10')">Покажи отговора</button></div>
+  <div class="solution" id="s10">
+    <div class="step">Нека дължината е <span class="m"><i>a</i></span> cm, а ширината – <span class="m"><i>b</i></span> cm.</div>
+    <div class="step">Квадратът има равни страни, затова <span class="m"><i>a</i> − 3 = <i>b</i> + 2</span>.</div>
+    <div class="row">
+      <span class="sys"><div>2<i>a</i> + 2<i>b</i> = 46 &nbsp;&nbsp;| : 2</div><div><i>a</i> − 3 = <i>b</i> + 2</div></span>
+      <span class="eq">⇔</span>
+      <span class="sys"><div><i>a</i> + <i>b</i> = 23</div><div><i>a</i> − <i>b</i> = 5</div></span>
+    </div>
+    <div class="step">Събираме: <span class="m">2<i>a</i> = 28 ⇒ <i>a</i> = 14</span> cm; &nbsp; <span class="m"><i>b</i> = 23 − 14 = 9</span> cm.</div>
+    <div class="step">Лице: <span class="m"><i>S</i> = <i>a</i> · <i>b</i> = 14 · 9 = 126</span> cm<sup>2</sup>.</div>
+    <div class="check"><b>Проверка:</b> <span class="m">2 · 14 + 2 · 9 = 46</span> ✓; &nbsp; <span class="m">14 − 3 = 11</span> и <span class="m">9 + 2 = 11</span> – квадрат ✓</div>
+  </div>
+  <div class="answer" id="a10">Страните са 14 cm и 9 cm, а лицето е 126 cm².</div>
+</div>
+
+<!-- ============ 11 ============ -->
+<div class="task">
+  <h3>Задача 11</h3>
+  <p class="cond">Моторна лодка изминава 36 km по течението на река за 2 часа, а същото разстояние срещу течението – за 3 часа. Намерете собствената скорост на лодката и скоростта на течението.</p>
+  <div class="btns"><button onclick="tg(this,'s11')">Покажи решението</button><button class="ans-btn" onclick="tg(this,'a11')">Покажи отговора</button></div>
+  <div class="solution" id="s11">
+    <div class="step">Нека собствената скорост на лодката е <span class="m"><i>x</i></span> km/h, а скоростта на течението – <span class="m"><i>y</i></span> km/h.</div>
+    <div class="step">По течението скоростта е <span class="m"><i>x</i> + <i>y</i></span>, а срещу течението – <span class="m"><i>x</i> − <i>y</i></span>. Използваме <span class="m"><i>S</i> = <i>v</i> · <i>t</i></span>.</div>
+    <div class="row">
+      <span class="sys"><div>2(<i>x</i> + <i>y</i>) = 36 &nbsp;&nbsp;| : 2</div><div>3(<i>x</i> − <i>y</i>) = 36 &nbsp;&nbsp;| : 3</div></span>
+      <span class="eq">⇔</span>
+      <span class="sys"><div><i>x</i> + <i>y</i> = 18</div><div><i>x</i> − <i>y</i> = 12</div></span>
+    </div>
+    <div class="step">Събираме: <span class="m">2<i>x</i> = 30 ⇒ <i>x</i> = 15</span>; &nbsp; <span class="m"><i>y</i> = 18 − 15 = 3</span>.</div>
+    <div class="check"><b>Проверка:</b> <span class="m">2 · (15 + 3) = 36</span> ✓; &nbsp; <span class="m">3 · (15 − 3) = 36</span> ✓</div>
+  </div>
+  <div class="answer" id="a11">Собствената скорост на лодката е 15 km/h, а скоростта на течението – 3 km/h.</div>
+</div>
+
+<!-- ============ 12 ============ -->
+<div class="task">
+  <h3>Задача 12</h3>
+  <p class="cond">Дадени са функциите <span class="m"><i>f</i>(<i>x</i>) = <i>x</i> + 2</span> и <span class="m"><i>g</i>(<i>x</i>) = −2<i>x</i> + 8</span>. Намерете координатите на пресечната точка на графиките им и лицето на триъгълника, заграден от двете графики и абсцисната ос, в квадратни мерни единици.</p>
+  <div class="btns"><button onclick="tg(this,'s12')">Покажи решението</button><button class="ans-btn" onclick="tg(this,'a12')">Покажи отговора</button></div>
+  <div class="solution" id="s12">
+    <p><b>1) Пресечна точка на графиките</b></p>
+    <div class="row">
+      <span class="sys"><div><i>y</i> = <i>x</i> + 2</div><div><i>y</i> = −2<i>x</i> + 8</div></span>
+      <span class="eq">⇒</span>
+      <span class="m"><i>x</i> + 2 = −2<i>x</i> + 8</span>
+    </div>
+    <div class="step m">3<i>x</i> = 6 &nbsp;⇒&nbsp; <i>x</i> = 2, &nbsp; <i>y</i> = 2 + 2 = 4</div>
+    <div class="step">Точка <span class="m"><b><i>C</i>(2; 4)</b></span>.</div>
+
+    <p><b>2) Пресечни точки с абсцисната ос (<i>y</i> = 0)</b></p>
+    <div class="step">• <span class="m"><i>f</i></span>: <span class="m"><i>x</i> + 2 = 0 ⇒ <i>x</i> = −2</span> → точка <span class="m"><b><i>A</i>(−2; 0)</b></span><br>
+    • <span class="m"><i>g</i></span>: <span class="m">−2<i>x</i> + 8 = 0 ⇒ <i>x</i> = 4</span> → точка <span class="m"><b><i>B</i>(4; 0)</b></span></div>
+
+    <svg viewBox="0 0 400 260" role="img" aria-label="Графики на f и g и триъгълник ABC" style="max-width:420px">
+      <g stroke="#e5e7eb" stroke-width="1">
+        <line x1="40" y1="0" x2="40" y2="260"/><line x1="80" y1="0" x2="80" y2="260"/><line x1="120" y1="0" x2="120" y2="260"/><line x1="160" y1="0" x2="160" y2="260"/><line x1="200" y1="0" x2="200" y2="260"/><line x1="240" y1="0" x2="240" y2="260"/><line x1="280" y1="0" x2="280" y2="260"/><line x1="320" y1="0" x2="320" y2="260"/><line x1="360" y1="0" x2="360" y2="260"/>
+        <line x1="0" y1="20" x2="400" y2="20"/><line x1="0" y1="60" x2="400" y2="60"/><line x1="0" y1="100" x2="400" y2="100"/><line x1="0" y1="140" x2="400" y2="140"/><line x1="0" y1="220" x2="400" y2="220"/>
+      </g>
+      <!-- начало (120,180), 1 ед. = 40px -->
+      <polygon points="40,180 280,180 200,20" fill="#bfdbfe" fill-opacity=".7"/>
+      <g stroke="#111" stroke-width="1.5"><line x1="0" y1="180" x2="395" y2="180"/><line x1="120" y1="258" x2="120" y2="5"/></g>
+      <polygon points="398,180 388,175 388,185" fill="#111"/><polygon points="120,2 115,12 125,12" fill="#111"/>
+      <text x="385" y="200" font-size="15">x</text><text x="127" y="15" font-size="15">y</text>
+      <g font-size="12" fill="#374151"><text x="30" y="196">−2</text><text x="124" y="196">0</text><text x="196" y="196">2</text><text x="276" y="196">4</text><text x="124" y="24">4</text><text x="124" y="104">2</text></g>
+      <!-- f: y=x+2 from x=-3 to 3.5 -->
+      <line x1="0" y1="220" x2="260" y2="-40" stroke="#dc2626" stroke-width="2.2"/>
+      <!-- g: y=-2x+8 from x=1.5 (y=5) to x=5 (y=-2) -->
+      <line x1="180" y1="-20" x2="320" y2="260" stroke="#2563eb" stroke-width="2.2"/>
+      <g font-size="15" font-weight="bold"><text x="10" y="200" fill="#dc2626">f</text><text x="308" y="250" fill="#2563eb">g</text></g>
+      <line x1="200" y1="20" x2="200" y2="180" stroke="#6b7280" stroke-dasharray="5 4"/>
+      <g fill="#111"><circle cx="40" cy="180" r="4"/><circle cx="280" cy="180" r="4"/><circle cx="200" cy="20" r="4"/></g>
+      <g font-size="15" font-weight="bold"><text x="30" y="170">A</text><text x="286" y="172">B</text><text x="208" y="18">C</text><text x="204" y="172">H</text></g>
+    </svg>
+
+    <p><b>3) Лице на триъгълника <i>ABC</i></b></p>
+    <div class="step">Основа <span class="m"><i>AB</i></span> лежи на оста <span class="m"><i>Ox</i></span>: <span class="m"><i>AB</i> = 4 − (−2) = 6</span>.</div>
+    <div class="step">Височината <span class="m"><i>CH</i></span> е разстоянието от <span class="m"><i>C</i></span> до оста <span class="m"><i>Ox</i></span>, т.е. ординатата на <span class="m"><i>C</i></span>: <span class="m"><i>CH</i> = 4</span>.</div>
+    <div class="step m"><i>S</i><sub><i>ABC</i></sub> = <span class="frac"><span><i>AB</i> · <i>CH</i></span><span>2</span></span> = <span class="frac"><span>6 · 4</span><span>2</span></span> = 12 кв. ед.</div>
+  </div>
+  <div class="answer" id="a12">Пресечната точка е C(2; 4); лицето е 12 кв. ед.</div>
+</div>
+
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <div class="sf-logo" aria-hidden="true">∑</div>
+        <div class="sf-brand-text">
+          <div class="sf-name">Мат Зона</div>
+          <div class="sf-tagline">Образователен портал по математика</div>
+        </div>
+      </div>
+      <ul class="sf-links" aria-label="Навигация във футъра">
+        <li><a href="../index.html">Начало</a></li>
+        <li><a href="../8-klas/index.html">8. клас</a></li>
+        <li><a href="../9-klas/index.html">9. клас</a></li>
+        <li><a href="../11-klas/index.html">11. клас</a></li>
+      </ul>
+    </div>
+    <div class="sf-copy">© 2026 Даниела Петрова · Учебни материали с образователна цел</div>
+  </div>
+</footer>
+
+<script>
+function tg(btn,id){
+  var el=document.getElementById(id);
+  var open=el.classList.toggle('show');
+  var isAns=btn.classList.contains('ans-btn');
+  btn.textContent=(open?'Скрий ':'Покажи ')+(isAns?'отговора':'решението');
+}
+function toggleAll(open){
+  document.querySelectorAll('.solution,.answer').forEach(function(el){el.classList.toggle('show',open);});
+  document.querySelectorAll('.btns button').forEach(function(b){
+    b.textContent=(open?'Скрий ':'Покажи ')+(b.classList.contains('ans-btn')?'отговора':'решението');
+  });
+}
+</script>
+<script src="../urok.js?v=20261129" defer></script>
+<script src="../totop.js?v=20261126m" defer></script>
+</body>
+</html>
