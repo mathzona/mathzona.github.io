@@ -19,12 +19,12 @@
 3. **Общи файлове** – в `<head>` след собствения `<style>` на урока и след `footer.css`:
    ```html
    <link rel="stylesheet" href="../footer.css?v=20261126m">
-   <link rel="stylesheet" href="../urok.css?v=20261209b">
+   <link rel="stylesheet" href="../urok.css?v=20261209c">
    ```
    а най-долу преди `</body>`:
    ```html
-   <script src="../urok.js?v=20261209b" defer></script>
-   <script src="../totop.js?v=20261126m" defer></script>
+   <script src="../urok.js?v=20261209c" defer></script>
+   <script src="../totop.js?v=20261209" defer></script>
    ```
 4. **Скелет на страницата:**
    ```html
