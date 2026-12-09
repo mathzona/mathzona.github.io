@@ -1,9 +1,11 @@
 /* Общо поведение на уроците (Мат Зона). Включва се с
-     <script src="../urok.js?v=20261129" defer></script>
+     <script src="../urok.js?v=20261209b" defer></script>
    1) Плаващи формули във фона: в <div class="bg" id="bg" data-sym='[…]'> се дава
       JSON списък с формули според темата на урока.
    2) Записва височината на лентата с точките (.tnav) в --navh, за да могат
-      заглавията и други залепващи елементи (напр. .bar) да застават под нея. */
+      заглавията и други залепващи елементи (напр. .bar) да застават под нея.
+   3) Бутон „Към края“ – кръгла стрелка надолу точно над бутона „нагоре“ (totop.js).
+      Скрива се, когато страницата е превъртяна почти до края. */
 (function(){
   var bg=document.getElementById('bg');
   if(bg){
@@ -28,5 +30,16 @@
   if(nav){
     var f=function(){document.documentElement.style.setProperty('--navh',nav.offsetHeight+'px')};
     f();addEventListener('resize',f);
+  }
+  if(!document.getElementById('toBottom')){
+    var d=document.createElement('button');d.id='toBottom';d.type='button';d.title='Към края';
+    d.setAttribute('aria-label','Към края на страницата');
+    d.innerHTML='<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    d.onclick=function(){var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({top:document.documentElement.scrollHeight,behavior:rm?'auto':'smooth'})};
+    document.body.appendChild(d);
+    var u=function(){var de=document.documentElement;
+      d.classList.toggle('show',de.scrollHeight-(window.scrollY+window.innerHeight)>400)};
+    addEventListener('scroll',u,{passive:true});addEventListener('resize',u);addEventListener('load',u);u();
   }
 })();
