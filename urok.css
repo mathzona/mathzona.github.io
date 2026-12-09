@@ -38,10 +38,15 @@ html{scroll-behavior:smooth;scroll-padding-top:calc(var(--navh,52px) + 10px)}
 
 /* футърът и бутонът „нагоре“ над фона */
 .site-footer{position:relative;z-index:1}
-#toTop svg,#toBottom svg{width:24px;height:24px;max-width:none;margin:0;background:none;border:0;border-radius:0}
+#toTop svg,#toBottom svg{width:18px;height:18px;max-width:none;margin:0;background:none;border:0;border-radius:0}
 /* бутон „Към края“ (urok.js) – над бутона „нагоре“ */
-#toBottom{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(max(18px,env(safe-area-inset-bottom)) + 64px);z-index:60;width:52px;height:52px;border-radius:50%;border:0;padding:0;background:var(--totop,#6366f1);color:#fff;cursor:pointer;box-shadow:0 8px 22px -8px rgba(0,0,0,.45);display:grid;place-items:center;opacity:0;transform:translateY(-12px);pointer-events:none;transition:opacity .2s,transform .2s}
+#toBottom{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(max(18px,env(safe-area-inset-bottom)) + 46px);z-index:60;width:38px;height:38px;border-radius:50%;border:0;padding:0;background:var(--totop,#6366f1);color:#fff;cursor:pointer;box-shadow:0 8px 22px -8px rgba(0,0,0,.45);display:grid;place-items:center;opacity:0;transform:translateY(-12px);pointer-events:none;transition:opacity .2s,transform .2s}
 #toBottom.show{opacity:1;transform:none;pointer-events:auto}#toBottom:hover{filter:brightness(1.1)}#toBottom:focus-visible{outline:3px solid #9db3d3;outline-offset:3px}
+/* двата бутона в уроците са малки и полупрозрачни, за да не закриват съдържанието */
+body #toTop{width:38px;height:38px}
+body #toTop.show,body #toBottom.show{opacity:.4}
+body #toTop.show:hover,body #toBottom.show:hover,body #toTop.show:focus-visible,body #toBottom.show:focus-visible{opacity:1}
+@media (hover:none){body #toTop.show:active,body #toBottom.show:active{opacity:.9}}
 @media print{#toBottom{display:none}}@media(prefers-reduced-motion:reduce){#toBottom{transition:none}}
 
 @media print{.tnav,.snav,.bg{display:none}}
