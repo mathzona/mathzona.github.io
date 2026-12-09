@@ -37,8 +37,7 @@ button:hover{background:var(--hl)}
 sub,sup{line-height:0}
 .apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin:8px 0}
 .app{background:var(--hl);border:1px solid var(--bd);border-radius:10px;padding:10px 14px}
-.app h3{margin:4px 0 6px}.app p{margin:6px 0}
-.ai{font-size:1.8rem;line-height:1}
+.app h3{margin:2px 0 6px}.app p{margin:6px 0}
 .calc{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
 .calc label{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .calc input,.calc select{font:inherit;padding:4px 8px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--tx);max-width:100%}
@@ -83,43 +82,43 @@ sub,sup{line-height:0}
 <section id="kade">
 <h2>2. Къде се използват логаритмите?</h2>
 <div class="apps">
-<div class="app"><div class="ai" aria-hidden="true">🔊</div><h3>Звук – децибели</h3>
+<div class="app"><h3>Звук – децибели</h3>
 <p>Силата на звука се мери в <b>децибели (dB)</b>:</p>
 <div class="big">L = 10 · lg(I / I<sub>0</sub>)</div>
 <p>I<sub>0</sub> е най-тихият звук, който чуваме. <b>+10 dB = 10 пъти</b> по-голям интензитет.</p>
 <p class="mu">Шепот ≈ 30 dB · разговор ≈ 60 dB · оживена улица ≈ 80 dB · рок концерт ≈ 110 dB · болка ≈ 130 dB.</p></div>
 
-<div class="app"><div class="ai" aria-hidden="true">🌍</div><h3>Земетресения – скала на Рихтер</h3>
+<div class="app"><h3>Земетресения – скала на Рихтер</h3>
 <p>Магнитудът е логаритъм от амплитудата на трептенията:</p>
 <div class="big">M = lg(A / A<sub>0</sub>)</div>
 <p>Земетресение с магнитуд 6 има <b>10 пъти</b> по-голяма амплитуда от земетресение с магнитуд 5 (и освобождава около 32 пъти повече енергия).</p></div>
 
-<div class="app"><div class="ai" aria-hidden="true">🧪</div><h3>Химия – киселинност (pH)</h3>
+<div class="app"><h3>Химия – киселинност (pH)</h3>
 <div class="big">pH = −lg[H<sup>+</sup>]</div>
 <p>[H<sup>+</sup>] е концентрацията на водородни йони. Чистата вода има pH = 7; под 7 – кисело (лимон ≈ 2), над 7 – основно (сапун ≈ 10). <b>По-малко pH = по-кисело</b>, всяка единица е 10 пъти.</p></div>
 
-<div class="app"><div class="ai" aria-hidden="true">💰</div><h3>Пари – сложна лихва</h3>
+<div class="app"><h3>Пари – сложна лихва</h3>
 <p>Ако влог расте с 5% годишно, след n години сумата е S·1,05<sup>n</sup>. Кога ще се удвои?</p>
 <div class="big">1,05<sup>n</sup> = 2 ⇒ n = lg 2 / lg 1,05 ≈ 14,2</div>
 <p>Банките и икономистите използват логаритми, за да пресметнат <b>колко време</b> е нужно.</p></div>
 
-<div class="app"><div class="ai" aria-hidden="true">🦠</div><h3>Биология – растеж на бактерии</h3>
+<div class="app"><h3>Биология – растеж на бактерии</h3>
 <p>Бактериите се делят и броят им се <b>удвоява</b> през равни интервали: 1, 2, 4, 8, … , 2<sup>n</sup>. Колко удвоявания до милион?</p>
 <div class="big">2<sup>n</sup> = 10<sup>6</sup> ⇒ n = 6 / lg 2 ≈ 20</div>
 <p>Същото важи за растежа на население и за разпространението на вируси.</p></div>
 
-<div class="app"><div class="ai" aria-hidden="true">🦴</div><h3>Археология – радиовъглероден метод</h3>
+<div class="app"><h3>Археология – радиовъглероден метод</h3>
 <p>Въглерод-14 в останките от живи организми намалява наполовина на всеки <b>5730 години</b> (период на полуразпад). Ако е останала <b>1/8</b> от количеството, са минали log<sub>2</sub> 8 = 3 периода, т.е. около <b>17 190 години</b>.</p></div>
 
-<div class="app"><div class="ai" aria-hidden="true">💻</div><h3>Информатика – битове и търсене</h3>
+<div class="app"><h3>Информатика – битове и търсене</h3>
 <p>Игра „Познай числото от 1 до 1000“ с въпроси „по-голямо ли е от …?“. Всеки въпрос разполовява възможностите, затова стигат</p>
 <div class="big">log<sub>2</sub> 1000 ≈ 10 въпроса</div>
 <p>Така търсят компютрите в подредени списъци (двоично търсене). Броят <b>битове</b>, нужни за n възможности, също е log<sub>2</sub> n.</p></div>
 
-<div class="app"><div class="ai" aria-hidden="true">🎵</div><h3>Музика – октави</h3>
+<div class="app"><h3>Музика – октави</h3>
 <p>Когато тонът се повиши с една <b>октава</b>, честотата се <b>удвоява</b> (ла = 440 Hz, ла от горната октава = 880 Hz). Ухото ни усеща <b>отношенията</b>, а не разликите – тоест чува „логаритмично“. Затова клавишите на пианото са разположени по логаритмична скала.</p></div>
 
-<div class="app"><div class="ai" aria-hidden="true">⭐</div><h3>Астрономия – яркост на звездите</h3>
+<div class="app"><h3>Астрономия – яркост на звездите</h3>
 <p>Звездната величина също е логаритмична скала: разлика от 5 величини означава 100 пъти разлика в яркостта. И нашите сетива (зрение, слух) реагират логаритмично – затова скалите са удобни за хората.</p></div>
 </div>
 
