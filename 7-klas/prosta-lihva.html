@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Проста лихва. Задачи от капитал – урок за 7 клас</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Arial,sans-serif;background:#f6f7f4;color:#222;line-height:1.6;font-size:17px}
+.wrap{padding:24px 18px 60px}
+section{background:#fff;border-radius:10px;padding:20px 24px;margin-bottom:26px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+section h2{color:#3f5e2a;border-left:6px solid #6b8f4e;padding-left:10px;margin-top:0}
+h3{color:#3f5e2a;margin-bottom:6px}
+.rule{border:2px solid #c0392b;border-radius:8px;padding:12px 16px;margin:14px 0;background:#fdf6f5}
+.formula{display:inline-block;border:2px solid #6b8f4e;border-radius:8px;padding:6px 14px;margin:4px 6px 4px 0;font-weight:700;background:#f2f7ee}
+.task{border-top:1px dashed #bbb;padding-top:14px;margin-top:18px}
+.task:first-of-type{border-top:none;margin-top:4px}
+.num{display:inline-block;min-width:30px;height:30px;line-height:30px;text-align:center;border-radius:50%;background:#6b8f4e;color:#fff;font-weight:700;margin-right:8px}
+.cond{font-weight:500}
+.sol{background:#f7faf5;border-left:4px solid #6b8f4e;padding:10px 16px;margin-top:10px;border-radius:0 8px 8px 0}
+.sol .lbl{color:#c0392b;font-style:italic;font-weight:600}
+details{margin-top:10px}
+summary{cursor:pointer;display:inline-block;padding:6px 14px;border-radius:6px;background:#6b8f4e;color:#fff;font-weight:600;list-style:none;user-select:none}
+summary::-webkit-details-marker{display:none}
+details[open] summary{background:#c0392b}
+details[open] summary .s{display:none}
+details:not([open]) summary .h{display:none}
+.ans{font-weight:700;color:#3f5e2a;margin-top:8px}
+table{border-collapse:collapse;margin:10px 0;font-size:.95em}
+th,td{border:1px solid #999;padding:5px 12px;text-align:center}
+th{background:#e3ecda}
+td:first-child{background:#f2f5ee;text-align:left}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;font-size:.92em;line-height:1.15}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+.fr>span:last-child{padding:0 3px}
+.eq{margin:4px 0 4px 18px}
+.note{color:#666;font-size:.93em}
+.ctrl{margin:0 0 10px}
+.ctrl button{padding:6px 12px;border:1px solid #6b8f4e;background:#fff;color:#3f5e2a;border-radius:6px;cursor:pointer;font-weight:600;margin-right:6px}
+@media print{.ctrl{display:none}details{display:block}section{box-shadow:none}}
+h1{color:#3f5e2a}
+.sub{color:#555;text-align:center;margin:-4px 0 0}
+@media (max-width:700px){.wrap{padding:14px 8px 40px}section{padding:16px 12px}table{display:block;max-width:100%;overflow-x:auto}th,td{padding:4px 7px}.eq{margin-left:8px}}
+</style>
+<link rel="stylesheet" href="../footer.css?v=20261126m">
+<link rel="stylesheet" href="../urok.css?v=20261209c">
+</head>
+<body>
+<div class="bg" id="bg" aria-hidden="true" data-sym='["L = p% · K","L = n · p% · K","L = m/12 · p% · K","K₁ = K + p% · K","Kₙ = K + n · p% · K","p% = p/100","0,6% = 0,006","4,5% = 0,045","1,03x = 21 115","K + 0,12K","x%","4x%","540x + 4320x","лв.","3/12 = 1/4","1,009K = 40 360","2x%","n години"]'></div>
+<div class="wrap urok">
+<nav class="snav" aria-label="Главно меню">
+  <a href="../index.html">Начало</a>
+  <a href="index.html">7. клас</a>
+</nav>
+<h1 style="text-align: center;">Проста лихва. Задачи от капитал</h1>
+<p class="sub">Математика – 7 клас</p>
+<nav class="tnav" aria-label="Съдържание на урока">
+<a href="#teoria">Теория</a><a href="#resheni">Решени задачи</a><a href="#uprazhnenie">Упражнение</a>
+</nav>
+<section id="teoria"><h2>Теория</h2>
+<p>Когато внасяме сума в банка, ние всъщност даваме на банката пари „назаем“. Затова в края на периода банката ни плаща възнаграждение – <b>лихва</b>. Когато вземем пари „назаем“ от банката (кредит), освен получената сума връщаме и лихва.</p>
+<table>
+<tr><th>Внасяне на пари</th><th>Вземане на пари</th></tr>
+<tr><td><b>Влог (депозит) K</b> – сума, която се внася в банката за определен срок.</td><td><b>Кредит K</b> – сума, която се взема назаем от банката за определен срок.</td></tr>
+<tr><td><b>Лихва L</b> – сумата, която банката плаща след изтичане на срока.</td><td><b>Лихва L</b> – сумата, която се плаща допълнително на банката.</td></tr>
+<tr><td colspan="2" style="text-align:left;background:#fff"><b>Лихвен процент p%</b> – определя размера на лихвата, обикновено за 1 година (годишен лихвен процент).</td></tr>
+</table>
+<div class="rule">
+<b>Лихва за 1 година:</b> <span class="formula">L = p% · K</span><br>
+<b>Лихва за n години:</b> <span class="formula">L = n · p% · K</span><br>
+<b>Лихва за m месеца:</b> <span class="formula">L = <span class="fr"><span>m</span><span>12</span></span> · p% · K</span><br>
+Този начин за определяне на лихвата се нарича <b>просто олихвяване</b> или <b>проста лихва</b>.
+</div>
+<div class="rule">
+<b>Начален капитал K</b> – първоначалният влог.<br>
+<b>Нараснал капитал</b> – размерът на влога след определен период:<br>
+<span class="formula">K₁ = K + p% · K</span> след 1 година &nbsp;
+<span class="formula">Kₙ = K + n · p% · K</span> след n години
+</div>
+<p class="note">Припомняне: p% = <span class="fr"><span>p</span><span>100</span></span>, например 0,6% = 0,006; 4,5% = 0,045; 6% = 0,06.</p>
+</section><section id="resheni"><h2>Решени задачи</h2><div class="task"><span class="num">1</span><span class="cond">Банка предлага 0,6% годишен лихвен процент за влоговете и 4,5% годишен процент за кредити. Колко лева е лихвата, която: а) ще получите след 1 година, ако внесете в банката 10 000 лв.; б) трябва да платите след 1 година, ако изтеглите от банката кредит 10 000 лв.?</span><div class="sol"><span class="lbl">Решение:</span><br><b>а)</b> K = 10 000 лв., p% = 0,6%:<div class="eq">L = p% · K = 0,6% · 10 000 = 0,006 · 10 000 = 60 лв.</div><b>б)</b> K = 10 000 лв., p% = 4,5%:<div class="eq">L = 4,5% · 10 000 = 0,045 · 10 000 = 450 лв.</div><div class="ans">Отговор: а) ще получим 60 лв.; б) ще платим 450 лв.</div></div></div><div class="task"><span class="num">2</span><span class="cond">Фирма тегли кредит от банката в размер на 200 хил. лв. и трябва да го изплати за 4 години, като е договорена 6% годишна проста лихва. Колко лева е лихвата, която ще плати фирмата?</span><div class="sol"><span class="lbl">Решение:</span><br>Използваме формулата L = n · p% · K, където n = 4, p% = 6% = 0,06, K = 200 000 лв.:<div class="eq">L = 4 · 0,06 · 200 000 = 0,24 · 200 000 = 48 000 лв.</div><div class="ans">Отговор: 48 000 лв.</div></div></div><div class="task"><span class="num">3</span><span class="cond">В банка са вложени 20 000 лв. при годишен лихвен процент 0,4%. Намерете размера на влога след една година.</span><div class="sol"><span class="lbl">Решение:</span><br>След 1 година влогът се увеличава с лихвата L = 0,4% · 20 000 = 0,004 · 20 000 = 80 лв.<br>Нарасналият капитал е K₁ = 20 000 + 80 = 20 080 лв.<div class="ans">Отговор: 20 080 лв.</div></div></div><div class="task"><span class="num">4</span><span class="cond">Г-жа Иванова вложила в инвестиционен фонд определена сума за срок от 1 година. След 1 година сумата станала 21 115 лв. Намерете: а) вложената сума, ако годишният лихвен процент бил 3%; б) годишния лихвен процент, ако г-жа Иванова вложила 20 600 лв.</span><div class="sol"><span class="lbl">Решение:</span><br><b>а)</b> Нека вложената сума е x лв. (x &gt; 0).<table><tr><th>Лихва (лв.)</th><th>Лихвен процент</th><th>Влог (лв.)</th></tr><tr><td>3% · x = 0,03x</td><td>3%</td><td>x</td></tr></table><div class="eq">x + 0,03x = 21 115</div><div class="eq">1,03x = 21 115</div><div class="eq">x = 20 500 лв.</div><b>б)</b> Нека годишният лихвен процент е p% (p &gt; 0).<table><tr><th>Лихва (лв.)</th><th>Лихвен процент</th><th>Влог (лв.)</th></tr><tr><td><span class="fr"><span>p</span><span>100</span></span> · 20 600 = 206p</td><td>p%</td><td>20 600</td></tr></table><div class="eq">20 600 + 206p = 21 115</div><div class="eq">206p = 515</div><div class="eq">p = 2,5</div><div class="ans">Отговор: а) 20 500 лв.; б) 2,5%</div></div></div><div class="task"><span class="num">5</span><span class="cond">Кредитна къща дава кредити при 6% годишна проста лихва. Търговец взел кредит със срок за погасяване 2 години и пресметнал, че трябва да върне 10 080 лв. Колко лева е бил кредитът?</span><div class="sol"><span class="lbl">Решение:</span><br>Нека кредитът е K лв. (K &gt; 0). За 2 години лихвата е L = 2 · 0,06 · K = 0,12K лв. Връща кредита и лихвата:<div class="eq">K + 0,12K = 10 080</div><div class="eq">1,12K = 10 080</div><div class="eq">K = 9000 лв.</div><div class="ans">Отговор: 9000 лв.</div></div></div><div class="task"><span class="num">6</span><span class="cond">Г-жа Х продала имот за 162 000 лв. и вложила една трета от сумата в банка, а останалата част – в инвестиционен фонд, който предлагал 4 пъти по-голям годишен лихвен процент от банката. След една година г-жа Х имала общо 164 916 лв. С колко лева лихвата от фонда е по-голяма от лихвата от банката?</span><div class="sol"><span class="lbl">Решение:</span><br><span class="fr"><span>1</span><span>3</span></span> · 162 000 = 54 000 лв. – в банката; 162 000 − 54 000 = 108 000 лв. – във фонда.<br>Нека лихвеният процент на банката е x% (x &gt; 0), а на фонда – 4x%.<table><tr><th></th><th>K, лв.</th><th>p%</th><th>L, лв.</th></tr><tr><td>Банка</td><td>54 000</td><td>x%</td><td><span class="fr"><span>x</span><span>100</span></span> · 54 000 = 540x</td></tr><tr><td>Фонд</td><td>108 000</td><td>4x%</td><td><span class="fr"><span>4x</span><span>100</span></span> · 108 000 = 4320x</td></tr></table>Сборът на двете лихви е равен на разликата между нарасналия и началния капитал:<div class="eq">540x + 4320x = 164 916 − 162 000</div><div class="eq">4860x = 2916</div><div class="eq">x = 0,6</div>Разликата между двете лихви е 4320x − 540x = 3780x = 3780 · 0,6 = 2268 лв.<div class="ans">Отговор: с 2268 лв.</div></div></div></section><section id="uprazhnenie"><h2>Задачи за упражнение</h2><div class="ctrl"><button onclick="setAll('uprazhnenie',true)">Покажи всички решения</button><button onclick="setAll('uprazhnenie',false)">Скрий всички решения</button></div><div class="task"><span class="num">1</span><span class="cond">Гражданин внесъл 15 000 лв. в банка при проста лихва от 0,4% годишно. Колко лева лихва ще получи след: а) 1 година; б) 3 месеца; в) 3 години?</span><details><summary><span class="s">Покажи решението</span><span class="h">Скрий решението</span></summary><div class="sol">Лихвата за 1 година: L = 0,4% · 15 000 = 0,004 · 15 000 = 60 лв.<br><b>а)</b> 60 лв.<br><b>б)</b> L = <span class="fr"><span>3</span><span>12</span></span> · 60 = <span class="fr"><span>1</span><span>4</span></span> · 60 = 15 лв.<br><b>в)</b> L = 3 · 60 = 180 лв.<div class="ans">Отговор: а) 60 лв.; б) 15 лв.; в) 180 лв.</div></div></details></div><div class="task"><span class="num">2</span><span class="cond">Простата лихва по депозит след 1 година е 55 лв. Колко лева е бил депозитът, ако годишният лихвен процент е 0,2%?</span><details><summary><span class="s">Покажи решението</span><span class="h">Скрий решението</span></summary><div class="sol">Нека депозитът е K лв. (K &gt; 0). От L = p% · K:<div class="eq">0,2% · K = 55</div><div class="eq">0,002K = 55</div><div class="eq">K = 55 : 0,002 = 27 500 лв.</div><div class="ans">Отговор: 27 500 лв.</div></div></details></div><div class="task"><span class="num">3</span><span class="cond">В инвестиционен фонд са вложени 50 000 лв. и след 1 година е изплатена проста лихва в размер на 4000 лв. Какъв е годишният лихвен процент?</span><details><summary><span class="s">Покажи решението</span><span class="h">Скрий решението</span></summary><div class="sol">Нека годишният лихвен процент е p% (p &gt; 0):<div class="eq"><span class="fr"><span>p</span><span>100</span></span> · 50 000 = 4000</div><div class="eq">500p = 4000</div><div class="eq">p = 8</div><div class="ans">Отговор: 8%</div></div></details></div><div class="task"><span class="num">4</span><span class="cond">Бизнесмен изтеглил кредит от банката със срок за погасяване 3 месеца при проста годишна лихва 3,6%. След 3 месеца той върнал 40 360 лв. Какъв е бил размерът на изтегления кредит?</span><details><summary><span class="s">Покажи решението</span><span class="h">Скрий решението</span></summary><div class="sol">Нека кредитът е K лв. (K &gt; 0). Лихвата за 3 месеца е L = <span class="fr"><span>3</span><span>12</span></span> · 0,036 · K = 0,009K. Върнал е кредита и лихвата:<div class="eq">K + 0,009K = 40 360</div><div class="eq">1,009K = 40 360</div><div class="eq">K = 40 000 лв.</div><div class="ans">Отговор: 40 000 лв.</div></div></details></div><div class="task"><span class="num">5</span><span class="cond">Брат и сестра продали наследствен имот за 100 000 лв. Те си разделили парите поравно и ги вложили за 1 година в две различни банки, като годишният лихвен процент в едната банка бил 2 пъти по-голям. Намерете годишните лихвени проценти в двете банки, ако след 1 година двамата общо имали 100 300 лв.</span><details><summary><span class="s">Покажи решението</span><span class="h">Скрий решението</span></summary><div class="sol">Всеки вложил 100 000 : 2 = 50 000 лв. Нека лихвеният процент в първата банка е x% (x &gt; 0), а във втората – 2x%.<table><tr><th></th><th>K, лв.</th><th>p%</th><th>L, лв.</th></tr><tr><td>I банка</td><td>50 000</td><td>x%</td><td><span class="fr"><span>x</span><span>100</span></span> · 50 000 = 500x</td></tr><tr><td>II банка</td><td>50 000</td><td>2x%</td><td><span class="fr"><span>2x</span><span>100</span></span> · 50 000 = 1000x</td></tr></table>Общата лихва е 100 300 − 100 000 = 300 лв.:<div class="eq">500x + 1000x = 300</div><div class="eq">1500x = 300</div><div class="eq">x = 0,2</div>Лихвените проценти са 0,2% и 2 · 0,2% = 0,4%.<div class="ans">Отговор: 0,2% и 0,4%</div></div></details></div></section>
+
+</div>
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <div class="sf-logo" aria-hidden="true">∑</div>
+        <div class="sf-brand-text">
+          <div class="sf-name">Мат Зона</div>
+          <div class="sf-tagline">Образователен портал по математика</div>
+        </div>
+      </div>
+      <ul class="sf-links" aria-label="Навигация във футъра">
+        <li><a href="../index.html">Начало</a></li>
+        <li><a href="../7-klas/index.html">7. клас</a></li>
+        <li><a href="../8-klas/index.html">8. клас</a></li>
+        <li><a href="../9-klas/index.html">9. клас</a></li>
+        <li><a href="../11-klas/index.html">11. клас</a></li>
+      </ul>
+    </div>
+    <div class="sf-copy">© 2026 Даниела Петрова · Учебни материали с образователна цел</div>
+  </div>
+</footer>
+<script>
+function setAll(id,open){document.querySelectorAll('#'+id+' details').forEach(d=>d.open=open)}
+</script>
+<script src="../urok.js?v=20261209c" defer></script>
+<script src="../totop.js?v=20261209" defer></script>
+</body>
+</html>
