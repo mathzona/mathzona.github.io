@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Тест: вектори, матрици и полиноми – урок за 11 клас</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>∑</text></svg>">
+<meta name="claude:search" content="Тест по вектори, матрици и полиноми за 11. клас (профилирана подготовка): координати на вектор, действия с вектори, дължина, среда на отсечка, колинеарност, успоредник; размер и елементи на матрица, видове матрици, равенство, събиране, умножение с число, матрични уравнения, транспониране, симетрични и кососиметрични матрици, следа; нули на полиноми, теорема на Безу, рационални корени, схема на Хорнер, кратност, биквадратни уравнения. Проверка с точки и оценка.">
+<style>
+:root{--bg:#fafaf7;--card:#fff;--tx:#1f2430;--mut:#5b6478;--ac:#1b64a8;--ac2:#e8f1fa;--ok:#1d7a4d;--okbg:#e6f5ec;--bd:#d9dde5;--hl:#c0392b;--hlbg:#fbeceb;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171d;--card:#1c2029;--tx:#e6e9ef;--mut:#9aa3b5;--ac:#6aaee8;--ac2:#1f2a3a;--ok:#5ccb92;--okbg:#17271f;--bd:#333a48;--hl:#ff7a6b;--hlbg:#2e1c1b;color-scheme:dark}}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:19px/1.7 Georgia,"Times New Roman",serif}
+main{padding:20px 16px 60px}
+h1{font:700 2rem/1.2 system-ui,Arial,sans-serif;margin:.3em 0}
+h2{font:700 1.4rem/1.3 system-ui,Arial,sans-serif;color:var(--ac);margin:2em 0 .5em;border-bottom:2px solid var(--bd);padding-bottom:.2em}
+p{margin:.6em 0}
+.lead{color:var(--mut);text-align:center}
+.box{background:var(--card);border:1px solid var(--bd);border-left:5px solid var(--ac);border-radius:8px;padding:10px 16px;margin:14px 0}
+.box ul{margin:.3em 0;padding-left:1.2em}
+.ex{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px 16px;margin:16px 0;font-size:1.05em}
+.ex>b.t{font-family:system-ui,Arial,sans-serif;color:var(--ac);font-size:1.1em;margin-right:4px}
+.ex .pt{float:right;font:600 13px system-ui,Arial,sans-serif;color:var(--mut)}
+.ex.good{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}
+.ex.bad{border-color:var(--hl);box-shadow:inset 4px 0 0 var(--hl)}
+m,.mb{display:inline-block;vertical-align:middle;border-left:2px solid currentColor;border-right:2px solid currentColor;border-radius:14px/50%;padding:4px 5px;margin:0 4px;white-space:normal}
+m table,.mb table{border-collapse:collapse}
+m td{padding:2px 10px;text-align:center;min-width:1.4em;font:600 1.05em Georgia,serif}
+.mb td{padding:3px 5px}
+.v{position:relative;display:inline-block;font-style:normal}
+.v::before{content:"→";position:absolute;top:-.72em;left:0;right:0;text-align:center;font-size:.72em;line-height:1}
+button{font:600 15px system-ui,Arial,sans-serif;background:var(--ac);color:#fff;border:0;border-radius:8px;padding:10px 18px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin-top:8px}
+.q .opts button{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:var(--ac2);color:var(--tx);border:2px solid var(--bd);font:400 17px/1.5 Georgia,serif;padding:8px 12px;min-height:48px}
+.q .opts button .l{font:700 14px system-ui,Arial,sans-serif;color:var(--ac);flex:none}
+.q .opts button.sel{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac)}
+.q .opts button.ok{background:var(--okbg);border-color:var(--ok)}
+.q .opts button.no{background:var(--hlbg);border-color:var(--hl)}
+.q .opts button:disabled{cursor:default;opacity:1}
+.inp{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:10px;font:17px system-ui,Arial,sans-serif}
+.inp input{width:78px;font:600 17px system-ui,Arial,sans-serif;padding:6px 8px;border:2px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);text-align:center}
+.inp input.ok{border-color:var(--ok);background:var(--okbg)}
+.inp input.no{border-color:var(--hl);background:var(--hlbg)}
+.fb{font:600 15px system-ui,Arial,sans-serif;margin-top:8px}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--hl)}
+.dt{display:none;background:var(--okbg);border-left:4px solid var(--ok);border-radius:6px;padding:4px 14px;margin-top:8px;font-size:.97em}
+.done .dt{display:block}
+.bar{position:sticky;top:var(--navh,52px);z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:8px 12px;margin:10px 0;font:600 15px system-ui,Arial,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.bar .prog{flex:1;min-width:150px}
+.bar .track{height:8px;background:var(--ac2);border-radius:4px;overflow:hidden;margin-top:4px}
+.bar .track i{display:block;height:100%;width:0;background:var(--ac);transition:width .3s}
+.tools{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:18px 0}
+.tools button.alt{background:transparent;color:var(--ac);border:2px solid var(--ac)}
+#res{display:none;text-align:center;background:var(--card);border:2px solid var(--ac);border-radius:12px;padding:16px;margin:16px 0;font-family:system-ui,Arial,sans-serif}
+#res .big{font-size:2.4rem;font-weight:800;color:var(--ac);line-height:1.2}
+#res table{margin:10px auto;border-collapse:collapse;font-size:15px}
+#res td{border:1px solid var(--bd);padding:4px 12px}
+#warn{color:var(--hl);font:600 15px system-ui,Arial,sans-serif;text-align:center;min-height:1.2em}
+.scale{border-collapse:collapse;font:15px system-ui,Arial,sans-serif;margin:6px 0}
+.scale td{border:1px solid var(--bd);padding:3px 10px}
+@media(max-width:600px){body{font-size:17px}.opts{grid-template-columns:1fr 1fr}m td{padding:2px 7px}}
+@media(max-width:600px){.opts:has(m td:nth-child(3)),.opts:has(m tr:nth-child(3)){grid-template-columns:1fr}}
+@media(max-width:360px){.opts{grid-template-columns:1fr}}
+</style>
+<link rel="stylesheet" href="../footer.css?v=20261126m">
+<link rel="stylesheet" href="../urok.css?v=20261209c">
+</head>
+<body>
+<div class="bg" id="bg" aria-hidden="true" data-sym='["→AB = (x_B − x_A; y_B − y_A)","|→a| = √(x² + y²)","→a = x·→i + y·→j","x₁y₂ − x₂y₁ = 0","λ·→a","→AB = →DC","A = (aᵢⱼ)","m × n","Aᵀ","(Aᵀ)ᵀ = A","Aᵀ = A","Aᵀ = −A","tr A","2X + A = B","3A − 2B","aᵢⱼ = bᵢⱼ","P(a) = 0","P(x) = (x − a)·Q(x)","p | a₀, q | aₙ","y = x²"]'></div>
+<main class="urok">
+<nav class="snav" aria-label="Главно меню">
+  <a href="../index.html">Начало</a>
+  <a href="profil.html">11. клас – профилирана</a>
+</nav>
+<h1 style="text-align: center;">Тест: вектори, матрици и полиноми</h1>
+<p class="lead">Координати на вектор · Въведение в матриците · Нули на полиноми · Рационални корени · Уравнения от четна степен</p>
+<nav class="tnav" aria-label="Съдържание на урока">
+<a href="#ukazania">Указания</a><a href="#vektori">Вектори</a><a href="#matrici">Матрици</a><a href="#polinomi">Полиноми</a><a href="#zadachi">Задачи</a><a href="#rezultat">Резултат</a>
+</nav>
+
+<div class="bar"><div class="prog"><span id="cnt">Отговорени: 0 от 36</span><div class="track"><i id="trk"></i></div></div><button id="check2" type="button">Провери теста</button></div>
+
+<section id="ukazania">
+<h2>Указания</h2>
+<div class="box">
+<ul>
+<li><b>Част 1 – Вектори</b>, <b>Част 2 – Матрици</b> и <b>Част 3 – Полиноми</b>: 28 въпроса с избираем отговор (по 1 точка). Само един отговор е верен.</li>
+<li><b>Част 4 – Задачи</b>: 8 задачи, в които записвате числото (числата) в полетата (по 2 точки). Отрицателните числа се пишат със знак минус, напр. −2.</li>
+<li>Максимум: <b>44 точки</b>. Когато сте готови, натиснете „Провери теста“ – ще видите точките, оценката и решението на всеки въпрос.</li>
+</ul>
+<p>Оценка = 2 + 4 · (точки : 44), закръглена до 2 знака.</p>
+<table class="scale"><tr><td>под 3,00</td><td>Слаб 2</td><td>3,00 – 3,49</td><td>Среден 3</td></tr><tr><td>3,50 – 4,49</td><td>Добър 4</td><td>4,50 – 5,49</td><td>Много добър 5</td></tr><tr><td colspan="2">5,50 – 6,00</td><td colspan="2">Отличен 6</td></tr></table>
+</div>
+</section>
+
+<section id="vektori">
+<h2>Част 1. Вектори</h2>
+
+<div class="ex q" data-g="v" data-c="0"><span class="pt">1 т.</span><b class="t">1.</b> Какви са координатите на вектора <span class="v">a</span> = 4<span class="v">i</span> − 3<span class="v">j</span>?
+<div class="opts"><button>(4; −3)</button><button>(−3; 4)</button><button>(4; 3)</button><button>(−4; 3)</button></div>
+<div class="fb"></div><div class="dt"><p>Коефициентът пред <span class="v">i</span> е абсцисата, а пред <span class="v">j</span> – ординатата: <span class="v">a</span>(4; −3).</p></div></div>
+
+<div class="ex q" data-g="v" data-c="2"><span class="pt">1 т.</span><b class="t">2.</b> Дадени са A(2; −1) и B(−3; 4). Координатите на <span class="v">AB</span> са:
+<div class="opts"><button>(5; −5)</button><button>(−1; 3)</button><button>(−5; 5)</button><button>(−5; 3)</button></div>
+<div class="fb"></div><div class="dt"><p>„Край минус начало“: <span class="v">AB</span> = (−3 − 2; 4 − (−1)) = (−5; 5).</p></div></div>
+
+<div class="ex q" data-g="v" data-c="1"><span class="pt">1 т.</span><b class="t">3.</b> Ако <span class="v">AB</span> = (3; −7), то <span class="v">BA</span> е:
+<div class="opts"><button>(3; 7)</button><button>(−3; 7)</button><button>(7; −3)</button><button>(−3; −7)</button></div>
+<div class="fb"></div><div class="dt"><p><span class="v">BA</span> = −<span class="v">AB</span>: всички координати сменят знака си, (−3; 7).</p></div></div>
+
+<div class="ex q" data-g="v" data-c="3"><span class="pt">1 т.</span><b class="t">4.</b> Дадени са <span class="v">a</span>(1; −2) и <span class="v">b</span>(−3; 4). Координатите на 2<span class="v">a</span> − <span class="v">b</span> са:
+<div class="opts"><button>(−1; 0)</button><button>(5; 0)</button><button>(−1; −8)</button><button>(5; −8)</button></div>
+<div class="fb"></div><div class="dt"><p>2<span class="v">a</span> = (2; −4); 2<span class="v">a</span> − <span class="v">b</span> = (2 − (−3); −4 − 4) = (5; −8).</p></div></div>
+
+<div class="ex q" data-g="v" data-c="1"><span class="pt">1 т.</span><b class="t">5.</b> Дължината на вектора <span class="v">a</span>(−6; 8) е:
+<div class="opts"><button>14</button><button>10</button><button>2</button><button>100</button></div>
+<div class="fb"></div><div class="dt"><p>|<span class="v">a</span>| = √((−6)² + 8²) = √(36 + 64) = √100 = 10.</p></div></div>
+
+<div class="ex q" data-g="v" data-c="0"><span class="pt">1 т.</span><b class="t">6.</b> Разстоянието между точките A(1; 2) и B(4; −2) е:
+<div class="opts"><button>5</button><button>7</button><button>1</button><button>25</button></div>
+<div class="fb"></div><div class="dt"><p><span class="v">AB</span> = (3; −4), AB = √(9 + 16) = √25 = 5.</p></div></div>
+
+<div class="ex q" data-g="v" data-c="2"><span class="pt">1 т.</span><b class="t">7.</b> Средата M на отсечката AB, където A(−4; 3) и B(2; 7), е:
+<div class="opts"><button>M(3; 2)</button><button>M(−2; 10)</button><button>M(−1; 5)</button><button>M(−3; 2)</button></div>
+<div class="fb"></div><div class="dt"><p>M((−4 + 2)/2; (3 + 7)/2) = M(−1; 5).</p></div></div>
+
+<div class="ex q" data-g="v" data-c="1"><span class="pt">1 т.</span><b class="t">8.</b> Кой вектор е колинеарен с <span class="v">a</span>(2; −3)?
+<div class="opts"><button>(3; −2)</button><button>(−4; 6)</button><button>(4; 6)</button><button>(−2; −3)</button></div>
+<div class="fb"></div><div class="dt"><p>Условие x₁·y₂ − x₂·y₁ = 0: 2 · 6 − (−4) · (−3) = 12 − 12 = 0. Наистина (−4; 6) = −2 · <span class="v">a</span>.</p></div></div>
+
+<div class="ex q" data-g="v" data-c="3"><span class="pt">1 т.</span><b class="t">9.</b> ABCD е успоредник с A(0; 0), B(5; 1) и C(7; 4). Връх D е:
+<div class="opts"><button>D(12; 5)</button><button>D(3; 2)</button><button>D(−2; 3)</button><button>D(2; 3)</button></div>
+<div class="fb"></div><div class="dt"><p><span class="v">AB</span> = <span class="v">DC</span>: (5; 1) = (7 − x; 4 − y), откъдето x = 2, y = 3. Проверка: <span class="v">AD</span> = (2; 3) = <span class="v">BC</span> ✓.</p></div></div>
+
+<div class="ex q" data-g="v" data-c="0"><span class="pt">1 т.</span><b class="t">10.</b> Дадени са <span class="v">AB</span>(−2; 5) и B(1; 1). Точката A е:
+<div class="opts"><button>A(3; −4)</button><button>A(−1; 6)</button><button>A(−3; 4)</button><button>A(3; 4)</button></div>
+<div class="fb"></div><div class="dt"><p>x<sub>B</sub> − x<sub>A</sub> = −2 ⇒ x<sub>A</sub> = 1 + 2 = 3; y<sub>B</sub> − y<sub>A</sub> = 5 ⇒ y<sub>A</sub> = 1 − 5 = −4. A(3; −4).</p></div></div>
+</section>
+
+<section id="matrici">
+<h2>Част 2. Матрици</h2>
+
+<div class="ex q" data-g="m" data-c="0"><span class="pt">1 т.</span><b class="t">11.</b> Какъв е размерът на матрицата <m>2,0,-1,4;3,5,1,0</m>?
+<div class="opts"><button>2 × 4</button><button>4 × 2</button><button>1 × 8</button><button>2 × 3</button></div>
+<div class="fb"></div><div class="dt"><p>2 реда и 4 колони – първо редовете, после колоните: 2 × 4.</p></div></div>
+
+<div class="ex q" data-g="m" data-c="1"><span class="pt">1 т.</span><b class="t">12.</b> За A = <m>3,-1,2;0,7,-5;4,6,1</m> елементът <i>a</i><sub>23</sub> е:
+<div class="opts"><button>6</button><button>−5</button><button>7</button><button>2</button></div>
+<div class="fb"></div><div class="dt"><p><i>a</i><sub>23</sub> е в ред 2, колона 3: −5. (Числото 6 е <i>a</i><sub>32</sub>.)</p></div></div>
+
+<div class="ex q" data-g="m" data-c="2"><span class="pt">1 т.</span><b class="t">13.</b> Коя е матрицата 2 × 2 с елементи <i>a<sub>ij</sub></i> = <i>i</i> − 2<i>j</i>?
+<div class="opts"><button><m>-1,0;-3,-2</m></button><button><m>1,3;0,2</m></button><button><m>-1,-3;0,-2</m></button><button><m>-1,-2;0,-3</m></button></div>
+<div class="fb"></div><div class="dt"><p><i>a</i><sub>11</sub> = 1 − 2 = −1, <i>a</i><sub>12</sub> = 1 − 4 = −3, <i>a</i><sub>21</sub> = 2 − 2 = 0, <i>a</i><sub>22</sub> = 2 − 4 = −2.</p></div></div>
+
+<div class="ex q" data-g="m" data-c="1"><span class="pt">1 т.</span><b class="t">14.</b> Коя от матриците е <b>горна триъгълна</b>?
+<div class="opts"><button><m>2,0,0;1,5,0;3,4,1</m></button><button><m>1,4,2;0,3,5;0,0,6</m></button><button><m>1,2,3;4,5,6;0,0,0</m></button><button><m>0,1,2;0,0,3;1,0,0</m></button></div>
+<div class="fb"></div><div class="dt"><p>Горна триъгълна: нули <b>под</b> главния диагонал. Първата матрица е долна триъгълна, а в третата и четвъртата под диагонала има ненулеви елементи (4 и 1).</p></div></div>
+
+<div class="ex q" data-g="m" data-c="3"><span class="pt">1 т.</span><b class="t">15.</b> Ако <m>2x-1,5;0,y+2</m> = <m>7,5;0,-1</m>, то:
+<div class="opts"><button><i>x</i> = 3, <i>y</i> = 1</button><button><i>x</i> = 4, <i>y</i> = 1</button><button><i>x</i> = 3, <i>y</i> = −3</button><button><i>x</i> = 4, <i>y</i> = −3</button></div>
+<div class="fb"></div><div class="dt"><p>Равни матрици – равни елементи на еднакви места: 2<i>x</i> − 1 = 7 ⇒ <i>x</i> = 4; <i>y</i> + 2 = −1 ⇒ <i>y</i> = −3.</p></div></div>
+
+<div class="ex q" data-g="m" data-c="0"><span class="pt">1 т.</span><b class="t">16.</b> Колко е A + B за A = <m>2,-3;1,0</m> и B = <m>-4,5;2,-6</m>?
+<div class="opts"><button><m>-2,2;3,-6</m></button><button><m>6,-8;-1,6</m></button><button><m>-2,2;3,6</m></button><button><m>-2,-8;3,-6</m></button></div>
+<div class="fb"></div><div class="dt"><p>Поелементно: 2 + (−4) = −2; −3 + 5 = 2; 1 + 2 = 3; 0 + (−6) = −6.</p></div></div>
+
+<div class="ex q" data-g="m" data-c="0"><span class="pt">1 т.</span><b class="t">17.</b> A е матрица 2 × 3, а B е матрица 3 × 2. Кое действие <b>не е</b> определено?
+<div class="opts"><button>A + B</button><button>A + B<sup>T</sup></button><button>A<sup>T</sup> + B</button><button>3A − 2B<sup>T</sup></button></div>
+<div class="fb"></div><div class="dt"><p>Събираме само матрици с еднакъв размер. A (2 × 3) и B (3 × 2) са с различни размери, а B<sup>T</sup> е 2 × 3 и A<sup>T</sup> е 3 × 2 – там размерите съвпадат.</p></div></div>
+
+<div class="ex q" data-g="m" data-c="2"><span class="pt">1 т.</span><b class="t">18.</b> Решете уравнението 2X + A = B, ако A = <m>1,-2;3,0</m> и B = <m>5,4;-1,6</m>.
+<div class="opts"><button>X = <m>3,1;1,3</m></button><button>X = <m>4,6;-4,6</m></button><button>X = <m>2,3;-2,3</m></button><button>X = <m>2,3;2,3</m></button></div>
+<div class="fb"></div><div class="dt"><p>2X = B − A = <m>4,6;-4,6</m>, откъдето X = ½(B − A) = <m>2,3;-2,3</m>.</p></div></div>
+
+<div class="ex q" data-g="m" data-c="1"><span class="pt">1 т.</span><b class="t">19.</b> Коя е транспонираната на A = <m>1,2,3;4,5,6</m>?
+<div class="opts"><button><m>4,5,6;1,2,3</m></button><button><m>1,4;2,5;3,6</m></button><button><m>1,2;3,4;5,6</m></button><button><m>6,5,4;3,2,1</m></button></div>
+<div class="fb"></div><div class="dt"><p>Редовете на A стават колони на A<sup>T</sup>; A е 2 × 3, затова A<sup>T</sup> е 3 × 2.</p></div></div>
+
+<div class="ex q" data-g="m" data-c="3"><span class="pt">1 т.</span><b class="t">20.</b> Коя от матриците е <b>кососиметрична</b> (A<sup>T</sup> = −A)?
+<div class="opts"><button><m>0,3;3,0</m></button><button><m>1,3;-3,1</m></button><button><m>0,-3;-3,0</m></button><button><m>0,3;-3,0</m></button></div>
+<div class="fb"></div><div class="dt"><p>Трябва <i>a<sub>ji</sub></i> = −<i>a<sub>ij</sub></i>, а диагоналът да е от нули: 3 и −3 са противоположни, диагоналът е 0. Първата и третата са симетрични, а втората няма нули по диагонала.</p></div></div>
+</section>
+
+<section id="polinomi">
+<h2>Част 3. Полиноми</h2>
+
+<div class="ex q" data-g="p" data-c="2"><span class="pt">1 т.</span><b class="t">21.</b> Кое от числата е нула на полинома P(<i>x</i>) = <i>x</i>³ − 2<i>x</i>² − 5<i>x</i> + 6?
+<div class="opts"><button>−1</button><button>2</button><button>3</button><button>−3</button></div>
+<div class="fb"></div><div class="dt"><p>P(3) = 27 − 18 − 15 + 6 = 0. За останалите: P(−1) = 8, P(2) = −4, P(−3) = −24.</p></div></div>
+
+<div class="ex q" data-g="p" data-c="0"><span class="pt">1 т.</span><b class="t">22.</b> Какъв е остатъкът при деление на P(<i>x</i>) = <i>x</i>³ + 3<i>x</i>² − <i>x</i> + 5 на <i>x</i> + 2?
+<div class="opts"><button>11</button><button>23</button><button>5</button><button>−11</button></div>
+<div class="fb"></div><div class="dt"><p>По теоремата на Безу остатъкът е P(−2), защото <i>x</i> + 2 = <i>x</i> − (−2): P(−2) = −8 + 12 + 2 + 5 = 11. (23 е P(2) – честа грешка.)</p></div></div>
+
+<div class="ex q" data-g="p" data-c="0"><span class="pt">1 т.</span><b class="t">23.</b> За коя стойност на <i>a</i> полиномът P(<i>x</i>) = <i>x</i>³ + <i>ax</i>² − 4<i>x</i> + 4 се дели на <i>x</i> − 2?
+<div class="opts"><button><i>a</i> = −1</button><button><i>a</i> = 1</button><button><i>a</i> = −2</button><button><i>a</i> = 4</button></div>
+<div class="fb"></div><div class="dt"><p>Дели се ⇔ P(2) = 0: 8 + 4<i>a</i> − 8 + 4 = 0 ⇒ 4<i>a</i> = −4 ⇒ <i>a</i> = −1.</p></div></div>
+
+<div class="ex q" data-g="p" data-c="3"><span class="pt">1 т.</span><b class="t">24.</b> Кое число <b>не може</b> да бъде рационален корен на 3<i>x</i>³ − 2<i>x</i>² + <i>x</i> − 4 = 0?
+<div class="opts"><button>4/3</button><button>−2/3</button><button>4</button><button>3/2</button></div>
+<div class="fb"></div><div class="dt"><p>Ако <i>p</i>/<i>q</i> е корен, то <i>p</i> дели 4, а <i>q</i> дели 3. При 3/2 знаменателят 2 не дели старшия коефициент 3, затова 3/2 не може да е корен. Другите са кандидати (дали са корени, се проверява със заместване).</p></div></div>
+
+<div class="ex q" data-g="p" data-c="0"><span class="pt">1 т.</span><b class="t">25.</b> Числото 1 е корен на <i>x</i>³ − 2<i>x</i>² − 5<i>x</i> + 6. Какво е частното при деление на <i>x</i> − 1 (по схемата на Хорнер)?
+<div class="opts"><button><i>x</i>² − <i>x</i> − 6</button><button><i>x</i>² − 3<i>x</i> − 2</button><button><i>x</i>² + <i>x</i> − 6</button><button><i>x</i>² − <i>x</i> + 6</button></div>
+<div class="fb"></div><div class="dt"><p>Хорнер с <i>a</i> = 1: 1; −2 + 1 · 1 = −1; −5 + 1 · (−1) = −6; 6 + 1 · (−6) = 0. Частното е <i>x</i>² − <i>x</i> − 6, остатъкът е 0.</p></div></div>
+
+<div class="ex q" data-g="p" data-c="1"><span class="pt">1 т.</span><b class="t">26.</b> Каква е кратността на нулата <i>x</i> = −2 на полинома P(<i>x</i>) = (<i>x</i> − 1)³(<i>x</i> + 2)²(<i>x</i> − 4)?
+<div class="opts"><button>1</button><button>2</button><button>3</button><button>6</button></div>
+<div class="fb"></div><div class="dt"><p>Множителят (<i>x</i> + 2) = (<i>x</i> − (−2)) е на степен 2, значи −2 е двукратна нула (графиката докосва оста O<i>x</i>).</p></div></div>
+
+<div class="ex q" data-g="p" data-c="2"><span class="pt">1 т.</span><b class="t">27.</b> Кои са корените на биквадратното уравнение <i>x</i>⁴ − 5<i>x</i>² + 4 = 0?
+<div class="opts"><button>1 и 4</button><button>±1 и ±4</button><button>±1 и ±2</button><button>1 и 2</button></div>
+<div class="fb"></div><div class="dt"><p>Полагаме <i>y</i> = <i>x</i>² ≥ 0: <i>y</i>² − 5<i>y</i> + 4 = 0, <i>y</i> = 1 или <i>y</i> = 4. Тогава <i>x</i>² = 1 ⇒ <i>x</i> = ±1 и <i>x</i>² = 4 ⇒ <i>x</i> = ±2.</p></div></div>
+
+<div class="ex q" data-g="p" data-c="1"><span class="pt">1 т.</span><b class="t">28.</b> Колко реални корена има уравнението <i>x</i>⁴ + 3<i>x</i>² − 4 = 0?
+<div class="opts"><button>0</button><button>2</button><button>4</button><button>1</button></div>
+<div class="fb"></div><div class="dt"><p><i>y</i> = <i>x</i>²: <i>y</i>² + 3<i>y</i> − 4 = 0 ⇒ <i>y</i> = 1 или <i>y</i> = −4. Отхвърляме <i>y</i> = −4 (<i>x</i>² ≥ 0). От <i>x</i>² = 1 ⇒ <i>x</i> = ±1 – два корена.</p></div></div>
+</section>
+
+<section id="zadachi">
+<h2>Част 4. Задачи със запис на отговора</h2>
+
+<div class="ex o" data-g="v"><span class="pt">2 т.</span><b class="t">29.</b> Дадени са A(−1; 3) и B(5; −5). Намерете дължината на <span class="v">AB</span>.
+<div class="inp"><label>|<span class="v">AB</span>| = <input inputmode="decimal" autocomplete="off" data-a="10" aria-label="Дължина на AB"></label></div>
+<div class="fb"></div><div class="dt"><p><span class="v">AB</span> = (5 − (−1); −5 − 3) = (6; −8); |<span class="v">AB</span>| = √(36 + 64) = √100 = 10.</p></div></div>
+
+<div class="ex o" data-g="v"><span class="pt">2 т.</span><b class="t">30.</b> За коя стойност на <i>m</i> векторите <span class="v">a</span>(<i>m</i>; 4) и <span class="v">b</span>(3; −6) са колинеарни?
+<div class="inp"><label><i>m</i> = <input inputmode="decimal" autocomplete="off" data-a="-2" aria-label="m"></label></div>
+<div class="fb"></div><div class="dt"><p><i>m</i> · (−6) − 3 · 4 = 0 ⇒ −6<i>m</i> = 12 ⇒ <i>m</i> = −2. Проверка: <span class="v">a</span>(−2; 4) = −⅔ · <span class="v">b</span> ✓.</p></div></div>
+
+<div class="ex o" data-g="v"><span class="pt">2 т.</span><b class="t">31.</b> Дадени са <span class="v">a</span>(2; −1) и <span class="v">b</span>(−1; 3). Намерете координатите на <span class="v">c</span> = 3<span class="v">a</span> + 2<span class="v">b</span>.
+<div class="inp"><span><span class="v">c</span>(</span><input inputmode="decimal" autocomplete="off" data-a="4" aria-label="Абсциса на c"><span>;</span><input inputmode="decimal" autocomplete="off" data-a="3" aria-label="Ордината на c"><span>)</span></div>
+<div class="fb"></div><div class="dt"><p>3<span class="v">a</span> = (6; −3), 2<span class="v">b</span> = (−2; 6); <span class="v">c</span> = (6 − 2; −3 + 6) = (4; 3).</p></div></div>
+
+<div class="ex o" data-g="m"><span class="pt">2 т.</span><b class="t">32.</b> Намерете следата на матрицата A = <m>4,-1,0;2,-3,5;7,1,6</m>.
+<div class="inp"><label>tr A = <input inputmode="decimal" autocomplete="off" data-a="7" aria-label="Следа на A"></label></div>
+<div class="fb"></div><div class="dt"><p>Следата е сборът по главния диагонал: 4 + (−3) + 6 = 7.</p></div></div>
+
+<div class="ex o" data-g="m"><span class="pt">2 т.</span><b class="t">33.</b> Намерете <i>x</i> и <i>y</i>, за които матрицата <m>1,x+y,2;7,0,x-y;2,3,4</m> е симетрична.
+<div class="inp"><label><i>x</i> = <input inputmode="decimal" autocomplete="off" data-a="5" aria-label="x"></label><label><i>y</i> = <input inputmode="decimal" autocomplete="off" data-a="2" aria-label="y"></label></div>
+<div class="fb"></div><div class="dt"><p>Симетрична ⇔ <i>a<sub>ij</sub></i> = <i>a<sub>ji</sub></i>: <i>x</i> + <i>y</i> = 7 (<i>a</i><sub>12</sub> = <i>a</i><sub>21</sub>) и <i>x</i> − <i>y</i> = 3 (<i>a</i><sub>23</sub> = <i>a</i><sub>32</sub>). Събираме: 2<i>x</i> = 10, <i>x</i> = 5, <i>y</i> = 2.</p></div></div>
+
+<div class="ex o" data-g="m"><span class="pt">2 т.</span><b class="t">34.</b> Пресметнете 3A − 2B за A = <m>2,-1;0,3</m> и B = <m>1,-4;5,2</m>.
+<div class="inp"><span>3A − 2B =</span><span class="mb"><table><tr><td><input inputmode="decimal" autocomplete="off" data-a="4" aria-label="Ред 1, колона 1"></td><td><input inputmode="decimal" autocomplete="off" data-a="5" aria-label="Ред 1, колона 2"></td></tr><tr><td><input inputmode="decimal" autocomplete="off" data-a="-10" aria-label="Ред 2, колона 1"></td><td><input inputmode="decimal" autocomplete="off" data-a="5" aria-label="Ред 2, колона 2"></td></tr></table></span></div>
+<div class="fb"></div><div class="dt"><p>3A = <m>6,-3;0,9</m>, 2B = <m>2,-8;10,4</m>; 3A − 2B = <m>6-2,-3+8;0-10,9-4</m> = <m>4,5;-10,5</m>.</p></div></div>
+
+<div class="ex o" data-g="p"><span class="pt">2 т.</span><b class="t">35.</b> Намерете остатъка при деление на P(<i>x</i>) = 2<i>x</i>⁴ − <i>x</i>³ + 3<i>x</i> − 1 на <i>x</i> − 2.
+<div class="inp"><label>Остатък = <input inputmode="decimal" autocomplete="off" data-a="29" aria-label="Остатък"></label></div>
+<div class="fb"></div><div class="dt"><p>По теоремата на Безу остатъкът е P(2) = 2 · 16 − 8 + 6 − 1 = 29.</p></div></div>
+
+<div class="ex o set" data-g="p"><span class="pt">2 т.</span><b class="t">36.</b> Решете уравнението <i>x</i>³ − 7<i>x</i> + 6 = 0. Запишете трите корена (в произволен ред).
+<div class="inp"><label><i>x</i>₁ = <input inputmode="decimal" autocomplete="off" data-a="-3" aria-label="Първи корен"></label><label><i>x</i>₂ = <input inputmode="decimal" autocomplete="off" data-a="1" aria-label="Втори корен"></label><label><i>x</i>₃ = <input inputmode="decimal" autocomplete="off" data-a="2" aria-label="Трети корен"></label></div>
+<div class="fb"></div><div class="dt"><p>Кандидати за цели корени: делителите на 6 – ±1, ±2, ±3, ±6. P(1) = 1 − 7 + 6 = 0 ✔. Хорнер с <i>a</i> = 1: 1; 1; −6; 0, т.е. <i>x</i>³ − 7<i>x</i> + 6 = (<i>x</i> − 1)(<i>x</i>² + <i>x</i> − 6) = (<i>x</i> − 1)(<i>x</i> − 2)(<i>x</i> + 3). Корени: −3, 1, 2.</p></div></div>
+</section>
+
+<section id="rezultat">
+<h2>Резултат</h2>
+<p id="warn" aria-live="polite"></p>
+<div id="res" aria-live="polite"></div>
+<div class="tools"><button id="check" type="button">Провери теста</button><button id="reset" type="button" class="alt">Започни отначало</button></div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <div class="sf-logo" aria-hidden="true">∑</div>
+        <div class="sf-brand-text">
+          <div class="sf-name">Мат Зона</div>
+          <div class="sf-tagline">Образователен портал по математика</div>
+        </div>
+      </div>
+      <ul class="sf-links" aria-label="Навигация във футъра">
+        <li><a href="../index.html">Начало</a></li>
+        <li><a href="../8-klas/index.html">8. клас</a></li>
+        <li><a href="../9-klas/index.html">9. клас</a></li>
+        <li><a href="../11-klas/index.html">11. клас</a></li>
+      </ul>
+    </div>
+    <div class="sf-copy">© 2026 Даниела Петрова · Учебни материали с образователна цел</div>
+  </div>
+</footer>
+<script>
+document.querySelectorAll('m').forEach(function(el){
+  var h='<table>';
+  el.textContent.split(';').forEach(function(r){h+='<tr>'+r.split(',').map(function(c){return '<td>'+c.trim().replace(/^-/,'−').replace(/([a-z0-9])-([a-z0-9])/gi,'$1 − $2').replace(/\+/g,' + ')+'</td>'}).join('')+'</tr>'});
+  el.innerHTML=h+'</table>';
+});
+(function(){
+  var Q=[].slice.call(document.querySelectorAll('.q')),O=[].slice.call(document.querySelectorAll('.o')),
+      TOTAL=Q.length+O.length,MAX=Q.length+2*O.length,checked=false,L='АБВГ';
+  Q.forEach(function(q){
+    [].forEach.call(q.querySelectorAll('.opts button'),function(b,i){
+      b.type='button';b.insertAdjacentHTML('afterbegin','<span class="l">'+L[i]+')</span>');
+      b.setAttribute('aria-pressed','false');
+      b.onclick=function(){
+        if(checked)return;
+        [].forEach.call(q.querySelectorAll('.opts button'),function(x){x.classList.remove('sel');x.setAttribute('aria-pressed','false')});
+        b.classList.add('sel');b.setAttribute('aria-pressed','true');q.dataset.s=i;upd();
+      };
+    });
+  });
+  O.forEach(function(o){[].forEach.call(o.querySelectorAll('input'),function(x){x.oninput=upd})});
+  function num(v){v=v.trim().replace(/[−–]/g,'-').replace(',','.').replace(/\s/g,'');return v===''||isNaN(v)?null:parseFloat(v)}
+  function answered(){
+    var n=Q.filter(function(q){return q.dataset.s!==undefined}).length;
+    O.forEach(function(o){if([].every.call(o.querySelectorAll('input'),function(x){return x.value.trim()!==''}))n++});
+    return n;
+  }
+  function upd(){var n=answered();document.getElementById('cnt').textContent='Отговорени: '+n+' от '+TOTAL;document.getElementById('trk').style.width=(100*n/TOTAL)+'%'}
+  function grade(g){return g<3?'Слаб 2':g<3.5?'Среден 3':g<4.5?'Добър 4':g<5.5?'Много добър 5':'Отличен 6'}
+  function check(){
+    var warn=document.getElementById('warn'),n=answered();
+    if(!checked&&n<TOTAL&&warn.dataset.w!=='1'){
+      warn.dataset.w='1';
+      warn.textContent='Имате '+(TOTAL-n)+' въпроса без отговор. Натиснете „Провери теста“ още веднъж, ако искате да предадете теста така.';
+      document.getElementById('rezultat').scrollIntoView();return;
+    }
+    warn.textContent='';checked=true;
+    var P={v:0,m:0,p:0},M={v:0,m:0,p:0};
+    Q.forEach(function(q){
+      var c=+q.dataset.c,s=q.dataset.s===undefined?-1:+q.dataset.s,bs=q.querySelectorAll('.opts button'),fb=q.querySelector('.fb');
+      [].forEach.call(bs,function(b){b.disabled=true});
+      bs[c].classList.add('ok');
+      M[q.dataset.g]++;
+      if(s===c){P[q.dataset.g]++;q.classList.add('good');fb.className='fb ok';fb.textContent='Вярно! +1 т.'}
+      else{if(s>=0)bs[s].classList.add('no');q.classList.add('bad');fb.className='fb no';fb.textContent=(s<0?'Няма отговор.':'Грешно.')+' Верният отговор е '+L[c]+').'}
+      q.classList.add('done');
+    });
+    O.forEach(function(o){
+      var ok=true,ins=[].slice.call(o.querySelectorAll('input')),fb=o.querySelector('.fb'),
+          pool=ins.map(function(x){return parseFloat(x.dataset.a)});
+      M[o.dataset.g]+=2;
+      ins.forEach(function(x,i){
+        var v=num(x.value),r;
+        if(o.classList.contains('set')){var j=v===null?-1:pool.findIndex(function(a){return Math.abs(a-v)<1e-9});r=j>=0;if(r)pool.splice(j,1)}
+        else r=v!==null&&Math.abs(v-parseFloat(x.dataset.a))<1e-9;
+        x.classList.add(r?'ok':'no');x.readOnly=true;if(!r)ok=false;
+      });
+      if(ok){P[o.dataset.g]+=2;o.classList.add('good');fb.className='fb ok';fb.textContent='Вярно! +2 т.'}
+      else{o.classList.add('bad');fb.className='fb no';fb.textContent='Грешно. Верният отговор: '+ins.map(function(x){return x.dataset.a.replace('-','−')}).join('; ')+'.'}
+      o.classList.add('done');
+    });
+    var p=P.v+P.m+P.p,g=Math.round((2+4*p/MAX)*100)/100,r=document.getElementById('res');
+    r.innerHTML='<div>Вашият резултат</div><div class="big">'+p+' / '+MAX+' т.</div><div style="font-size:1.3rem;font-weight:700">'+grade(g)+' ('+g.toFixed(2).replace('.',',')+')</div>'+
+      '<table><tr><td>Вектори</td><td>'+P.v+' / '+M.v+' т.</td></tr><tr><td>Матрици</td><td>'+P.m+' / '+M.m+' т.</td></tr><tr><td>Полиноми</td><td>'+P.p+' / '+M.p+' т.</td></tr></table>'+
+      '<div>Под всеки въпрос е показано решението. Грешните отговори са оцветени в червено.</div>';
+    r.style.display='block';
+    document.getElementById('check').disabled=document.getElementById('check2').disabled=true;
+    document.getElementById('check').style.opacity=document.getElementById('check2').style.opacity=.5;
+    document.getElementById('rezultat').scrollIntoView();
+  }
+  function reset(){
+    checked=false;document.getElementById('warn').dataset.w='';document.getElementById('warn').textContent='';
+    Q.concat(O).forEach(function(e){e.classList.remove('good','bad','done');delete e.dataset.s;e.querySelector('.fb').textContent=''});
+    document.querySelectorAll('.opts button').forEach(function(b){b.disabled=false;b.classList.remove('sel','ok','no');b.setAttribute('aria-pressed','false')});
+    document.querySelectorAll('.o input').forEach(function(x){x.value='';x.readOnly=false;x.classList.remove('ok','no')});
+    document.getElementById('res').style.display='none';
+    ['check','check2'].forEach(function(id){var b=document.getElementById(id);b.disabled=false;b.style.opacity=''});
+    upd();document.getElementById('ukazania').scrollIntoView();
+  }
+  document.getElementById('check').onclick=check;
+  document.getElementById('check2').onclick=check;
+  document.getElementById('reset').onclick=reset;
+  upd();
+})();
+</script>
+<script src="../urok.js?v=20261209c" defer></script>
+<script src="../totop.js?v=20261209" defer></script>
+</body>
+</html>
