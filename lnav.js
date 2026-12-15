@@ -1,6 +1,6 @@
 // Падащите менюта в навигацията: отворено е само едно; затварят се при щракване извън тях и с Esc.
 (function () {
-  var dd = document.querySelectorAll('.lnav details');
+  var dd = document.querySelectorAll('.lnav details, .nav-dd');
   if (!dd.length) return;
   dd.forEach(function (d) {
     d.addEventListener('toggle', function () {

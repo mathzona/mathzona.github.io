@@ -267,3 +267,17 @@ body.klas::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:no
   .t-dot{opacity:1}
   .t-line{stroke-dasharray:none}
 }
+
+/* падащо меню „Класове“ в хедъра на началната страница */
+.main-nav{align-items:center}
+.nav-dd{position:relative}
+.nav-dd>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;color:var(--muted);font-weight:600;padding:8px 14px;border-radius:10px;white-space:nowrap;transition:background .2s,color .2s}
+.nav-dd>summary::-webkit-details-marker{display:none}
+.nav-dd>summary::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.nav-dd[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
+.nav-dd>summary:hover,.nav-dd>summary:focus-visible,.nav-dd[open]>summary{background:var(--bg);color:var(--primary);outline:none}
+.nav-dd-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:20;min-width:210px;padding:8px;background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.main-nav .nav-dd-menu a{display:block;padding:10px 14px;border-radius:10px;color:var(--text);font-size:1rem;font-weight:600}
+.main-nav .nav-dd-menu a:hover,.main-nav .nav-dd-menu a:focus-visible{background:var(--bg);color:var(--primary)}
+.main-nav .nav-dd-menu a.nav-dd-all{margin-top:6px;padding-top:12px;border-top:1px solid var(--border);border-radius:0 0 10px 10px;color:var(--primary);text-align:center;font-weight:700}
+@media (max-width:760px){.nav-dd>summary{padding:6px 8px;font-size:.88rem}}
