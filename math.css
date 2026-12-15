@@ -154,6 +154,22 @@ body.klas::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:no
 .lnav a{display:inline-flex;align-items:center;gap:7px;padding:9px 18px;border-radius:9px;color:var(--text);font-weight:600;font-size:.9rem;line-height:1.4;text-decoration:none;transition:background .15s,color .15s}
 .lnav a:hover,.lnav a:focus-visible{background:#f2f4f7;color:var(--ink);outline:none}
 .lnav .sep{display:none}
+/* падащи менюта в навигацията */
+.lnav details{position:static}
+.lnav summary{display:inline-flex;align-items:center;gap:6px;padding:9px 18px;border-radius:9px;color:var(--text);font-weight:600;font-size:.9rem;line-height:1.4;cursor:pointer;list-style:none;user-select:none;transition:background .15s,color .15s}
+.lnav summary::-webkit-details-marker{display:none}
+.lnav summary::after{content:"";width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid currentColor;margin-left:2px;transition:transform .15s}
+.lnav summary:hover,.lnav summary:focus-visible{background:#f2f4f7;color:var(--ink);outline:none}
+.lnav details[open]>summary{background:var(--accent);color:#fff}
+.lnav details[open]>summary::after{transform:rotate(180deg)}
+.lnav .dd-menu{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);width:min(440px,calc(100vw - 24px));max-height:min(70vh,520px);overflow:auto;z-index:30;
+  padding:6px;border-radius:14px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-md);text-align:left}
+.lnav .dd-h{margin:0;padding:10px 14px 10px;border-bottom:1px solid var(--line);color:var(--faint);font-size:.8rem;font-weight:600}
+.lnav .dd-menu ol{margin:0;padding:4px 0;list-style:none;counter-reset:dd}
+.lnav .dd-menu li{counter-increment:dd}
+.lnav .dd-menu a{display:flex;gap:12px;padding:10px 14px;border-radius:9px;font-weight:600;font-size:.9rem}
+.lnav .dd-menu a::before{content:counter(dd) ".";min-width:1.4em;color:var(--faint);font-weight:500}
+.lnav .dd-menu a[aria-current]{background:var(--accent-soft);color:var(--accent)}
 
 .klas .intro{position:relative;overflow:hidden;text-align:center;border-radius:14px;padding:clamp(24px,4vw,40px) clamp(20px,4vw,48px);
   background:rgba(255,255,255,.75);border:1px solid var(--line);box-shadow:var(--shadow-xs)}
@@ -237,7 +253,7 @@ body.klas::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:no
   .main-nav{gap:0}
   .main-nav a{padding:6px 8px;font-size:.88rem}
   .klas .wrap{padding:0 16px}
-  .lnav a{padding:8px 12px}
+  .lnav a,.lnav summary{padding:8px 12px}
 }
 @media (max-width:420px){.logo-text{font-size:1.1rem}.card{padding:22px}}
 @media (max-width:340px){.logo-text{display:none}}

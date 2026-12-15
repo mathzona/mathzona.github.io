@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../math.css?v=20261126m">
+<link rel="stylesheet" href="../math.css?v=20261215a">
 <link rel="stylesheet" href="../footer.css?v=20261126m">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>∑</text></svg>">
 </head>
@@ -140,18 +140,28 @@
 <div class="wrap">
   <nav class="lnav" aria-label="Уроци">
     <a href="../index.html">🏠 Начало</a>
-    <span class="sep" aria-hidden="true">·</span>
-    <a href="linejni-funkcii.html">Линейни функции</a>
-    <span class="sep" aria-hidden="true">·</span>
-    <a href="sistemi-sabirane.html">Системи чрез събиране</a>
-    <span class="sep" aria-hidden="true">·</span>
-    <a href="grafichno-reshavane-sistemi.html">Графично решаване на системи</a>
-    <span class="sep" aria-hidden="true">·</span>
-    <a href="sistemi-uprazhnenie.html">Упражнение: системи</a>
-    <span class="sep" aria-hidden="true">·</span>
-    <a href="modelirane-sas-sistemi.html">Моделиране със системи</a>
-    <span class="sep" aria-hidden="true">·</span>
-    <a href="modelirane-sistemi-uprazhnenie.html">Упражнение: текстови задачи</a>
+    <details>
+      <summary>Функции</summary>
+      <div class="dd-menu">
+        <p class="dd-h">Линейна функция и графика</p>
+        <ol>
+          <li><a href="linejni-funkcii.html">Линейни функции</a></li>
+        </ol>
+      </div>
+    </details>
+    <details>
+      <summary>Системи уравнения</summary>
+      <div class="dd-menu">
+        <p class="dd-h">Решаване на системи и текстови задачи със системи</p>
+        <ol>
+          <li><a href="sistemi-sabirane.html">Системи чрез събиране</a></li>
+          <li><a href="grafichno-reshavane-sistemi.html">Графично решаване на системи</a></li>
+          <li><a href="sistemi-uprazhnenie.html">Упражнение: системи</a></li>
+          <li><a href="modelirane-sas-sistemi.html">Моделиране със системи</a></li>
+          <li><a href="modelirane-sistemi-uprazhnenie.html">Упражнение: текстови задачи</a></li>
+        </ol>
+      </div>
+    </details>
   </nav>
 
   <section class="intro">
@@ -264,5 +274,6 @@
 </footer>
 
 <script src="../totop.js?v=20261209" defer></script>
+<script src="../lnav.js?v=20261215" defer></script>
 </body>
 </html>
