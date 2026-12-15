@@ -1,13 +1,13 @@
 /* Бутони „Към началото“ и „Към края“ – малки полупрозрачни кръгли стрелки в долния десен ъгъл
-   (стрелката надолу е над стрелката нагоре). Добавят се във всяка страница с
+   (стрелката нагоре е над стрелката надолу). Добавят се във всяка страница с
    <script src="…/totop.js" defer></script>. Цветът се задава с --totop (по подразбиране лилав).
    „Нагоре“ се появява, след като страницата е превъртяна надолу; „Към края“ се скрива близо до края. */
 (function(){
   if(document.getElementById("toTop"))return;
   const st=document.createElement("style");
   st.textContent=`#toTop,#toBottom{position:fixed;right:max(16px,env(safe-area-inset-right));z-index:60;width:38px;height:38px;border-radius:50%;border:0;padding:0;background:var(--totop,#6366f1);color:#fff;cursor:pointer;box-shadow:0 6px 16px -8px rgba(0,0,0,.45);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
-#toTop{bottom:max(18px,env(safe-area-inset-bottom));transform:translateY(12px)}
-#toBottom{bottom:calc(max(18px,env(safe-area-inset-bottom)) + 46px);transform:translateY(-12px)}
+#toTop{bottom:calc(max(18px,env(safe-area-inset-bottom)) + 46px);transform:translateY(-12px)}
+#toBottom{bottom:max(18px,env(safe-area-inset-bottom));transform:translateY(12px)}
 #toTop.show,#toBottom.show{opacity:.4;transform:none;pointer-events:auto}
 #toTop.show:hover,#toBottom.show:hover,#toTop.show:focus-visible,#toBottom.show:focus-visible{opacity:1}
 @media(hover:none){#toTop.show:active,#toBottom.show:active{opacity:.9}}
