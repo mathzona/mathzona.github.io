@@ -24,7 +24,7 @@
    а най-долу преди `</body>`:
    ```html
    <script src="../urok.js?v=20261209c" defer></script>
-   <script src="../totop.js?v=20261209" defer></script>
+   <script src="../totop.js?v=20261215" defer></script>
    ```
 4. **Скелет на страницата:**
    ```html
