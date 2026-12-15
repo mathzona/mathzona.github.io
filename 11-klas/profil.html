@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../math.css?v=20261126m">
+<link rel="stylesheet" href="../math.css?v=20261215a">
 <link rel="stylesheet" href="../footer.css?v=20261126m">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>∑</text></svg>">
 </head>
@@ -140,22 +140,38 @@
 <div class="wrap">
   <nav class="lnav" aria-label="Уроци">
     <a href="../index.html">🏠 Начало</a>
-    <span class="sep" aria-hidden="true">·</span>
     <a href="index.html">11. клас</a>
-    <span class="sep" aria-hidden="true">·</span>
     <a href="oop.html">📘 ООП</a>
-    <span class="sep" aria-hidden="true">·</span>
-    <a href="nuli-na-polinomi.html">Нули на полиноми</a>
-    <span class="sep" aria-hidden="true">·</span>
-    <a href="koordinati-na-vektor.html">Координати на вектор</a>
-    <span class="sep" aria-hidden="true">·</span>
-    <a href="racionalni-koreni.html">Рационални корени</a>
-    <span class="sep" aria-hidden="true">·</span>
-    <a href="visha-chetna-stepen.html">Уравнения от четна степен</a>
-    <span class="sep" aria-hidden="true">·</span>
-    <a href="matrici.html">Матрици</a>
-    <span class="sep" aria-hidden="true">·</span>
-    <a href="uprazhnenie-matrici.html">Матрици – упражнение</a>
+    <details>
+      <summary>Полиноми и уравнения</summary>
+      <div class="dd-menu">
+        <p class="dd-h">Нули на полиноми, рационални корени и уравнения от по-висока степен</p>
+        <ol>
+          <li><a href="nuli-na-polinomi.html">Нули на полиноми</a></li>
+          <li><a href="racionalni-koreni.html">Рационални корени</a></li>
+          <li><a href="visha-chetna-stepen.html">Уравнения от четна степен</a></li>
+        </ol>
+      </div>
+    </details>
+    <details>
+      <summary>Вектори</summary>
+      <div class="dd-menu">
+        <p class="dd-h">Координати на вектор</p>
+        <ol>
+          <li><a href="koordinati-na-vektor.html">Координати на вектор</a></li>
+        </ol>
+      </div>
+    </details>
+    <details>
+      <summary>Матрици</summary>
+      <div class="dd-menu">
+        <p class="dd-h">Матрици – въведение и упражнение</p>
+        <ol>
+          <li><a href="matrici.html">Матрици</a></li>
+          <li><a href="uprazhnenie-matrici.html">Матрици – упражнение</a></li>
+        </ol>
+      </div>
+    </details>
   </nav>
 
   <section class="intro">
@@ -251,5 +267,6 @@
 </footer>
 
 <script src="../totop.js?v=20261209" defer></script>
+<script src="../lnav.js?v=20261215" defer></script>
 </body>
 </html>
