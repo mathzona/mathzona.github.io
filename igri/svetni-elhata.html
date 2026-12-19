@@ -196,9 +196,24 @@ document.body.insertAdjacentHTML('beforeend','<svg width="0" height="0" style="p
 const KEY='mz-elha-1';let G=null,mode=1,tmp=null;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(G))}catch(e){}};
 const POS=[[200,118],[176,160],[224,158],[200,208],[158,244],[242,242],[200,256],[146,300],[254,300],[200,310],[116,320],[284,320]];
-function orn(t,i,ok){const[x,y]=POS[i],g={v:'<path d="M0 2l4 9 10 1-7.500 7 2 10L0 24l-8.500 5 2-10L-14 12l10-1Z" fill="#ffd866"/><path d="M0 2l4 9 10 1-7.500 7 2 10L0 24Z" fill="#eaa52c"/>',m:'<path d="M-11 6h22v20h-22z" fill="#f0f4f8"/><path d="M2 6h9v20H2z" fill="#cfd9e4"/><path d="M-2.500 6h5v20h-5zM-11 13h22v5h-22z" fill="#c8233f"/>',p:'<circle cy="15" r="12" fill="#e2304c"/><path d="M4 4A12 12 0 0 1 0 27Q12 18 4 4Z" fill="#a81531"/><ellipse cx="-4" cy="10" rx="3" ry="4" fill="#ffb9b4"/><path d="M-3 0h6v4h-6z" fill="#f7b93e"/>'}[t];
+/* 12 различни играчки – по една за всяка задача */
+const ORN=[
+'<circle cy="15" r="12" fill="#e2304c"/><path d="M4 4A12 12 0 0 1 0 27Q12 18 4 4Z" fill="#a81531"/><path d="M-11.500 12Q0 18 11.500 12V17Q0 23-11.500 17Z" fill="#fff"/><path d="M-3 0h6v4h-6z" fill="#f7b93e"/>',
+'<circle cy="26" r="3.500" fill="#a86a12"/><path d="M0 2Q9 3 9 14 9 20 13 24H-13Q-9 20-9 14-9 3 0 2Z" fill="#ffd866"/><path d="M0 2Q9 3 9 14 9 20 13 24H4Q7 12 0 2Z" fill="#eaa52c"/><path d="M0 4Q-11-5-11 3T0 4Q11-5 11 3T0 4Z" fill="#c8233f"/>',
+'<path d="M5 29V9Q5 2-2 2T-9 9" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M5 29V9Q5 2-2 2T-9 9" fill="none" stroke="#d81f3f" stroke-width="7" stroke-dasharray="4.500 4.500"/>',
+'<path d="M-12 9h24v19h-24z" fill="#3f7fd0"/><path d="M3 9h9v19H3z" fill="#2c61a8"/><path d="M-2.500 9h5v19h-5zM-12 16h24v4h-24z" fill="#ffd866"/><path d="M0 9Q-12 5-7 1T0 9Q12 5 7 1T0 9Z" fill="none" stroke="#ffd866" stroke-width="2.500"/>',
+'<path d="M-8 8V21Q-8 29 0 29T8 21V19Q15 17 14 11T8 12V8Z" fill="#b04ad0"/><path d="M-10 2H10V9H-10Z" fill="#fff"/><path d="M0 13v10M-4.500 15.500l9 5M4.500 15.500l-9 5" stroke="#fff" stroke-width="1.600" stroke-linecap="round"/>',
+'<path d="M0 28Q-14 17-13 9-11 1-4 3-1 4 0 8 1 4 4 3 11 1 13 9 14 17 0 28Z" fill="#ff7fa5"/><path d="M0 28Q14 17 13 9 11 1 4 3 12 14 0 28Z" fill="#e0527f"/><ellipse cx="-7" cy="10" rx="2.500" ry="3.500" fill="#ffd3e0"/>',
+'<g fill="none" stroke="#b86a2c" stroke-linecap="round" stroke-width="7"><path d="M-9 15H9M-1 17l-5 10M1 17l5 10"/></g><circle cy="6" r="7.500" fill="#b86a2c"/><g fill="#fff"><circle cx="-2.800" cy="5" r="1.200"/><circle cx="2.800" cy="5" r="1.200"/><circle cy="14.500" r="1.400"/><circle cy="19" r="1.400"/></g><path d="M-3 8.500Q0 11 3 8.500M-10 12.500v5M10 12.500v5" fill="none" stroke="#fff" stroke-width="1.400" stroke-linecap="round"/>',
+'<circle cy="21" r="9" fill="#fff"/><path d="M4 13A9 9 0 0 1 0 30Q9 22 4 13Z" fill="#cfdbe8"/><circle cy="9" r="6.500" fill="#fff"/><path d="M-7 12H7V15.500H-7ZM2 14h4v8H2z" fill="#2f74c9"/><path d="M-8 4H8V2H5V-4H-5V2H-8Z" fill="#34101d"/><circle cx="-2.300" cy="8" r="1"/><circle cx="2.300" cy="8" r="1"/><path d="M0 9.500l6 1.500-6 .5Z" fill="#f0812b"/>',
+'<path d="M-7 6H6V17Q14 19 13 25 12 29 6 29H-2Q-7 29-7 23Z" fill="#d81f3f"/><path d="M6 17Q14 19 13 25 12 29 7 29 5 22 6 17Z" fill="#ffd866"/><path d="M-9 1H8V8H-9Z" fill="#fff"/>',
+'<path d="M-4 4Q0-3 4 4" fill="none" stroke="#34101d" stroke-width="2"/><path d="M-9 9L0 2 9 9ZM-10 25H10V29H-10Z" fill="#34101d"/><path d="M-8 9H8V25H-8Z" fill="#ffe9a8"/><path d="M0 12Q6 19 0 23-6 19 0 12Z" fill="#f0812b"/><path d="M-8 9V25M8 9V25" stroke="#34101d" stroke-width="2"/>',
+'<path d="M0 4Q4 10 9 14 11 20 0 32-11 20-9 14-4 10 0 4Z" fill="#35b6c9"/><path d="M0 4Q4 10 9 14 11 20 0 32 6 18 0 4Z" fill="#1c8396"/><path d="M-9.300 15L-4.500 19 0 15 4.500 19 9.300 15" fill="none" stroke="#fff" stroke-width="2"/><path d="M-3 0h6v5h-6z" fill="#f7b93e"/>',
+'<path d="M-12 8V23Q0 31 12 23V8Z" fill="#f0812b"/><path d="M-12 10L-6 25 0 12 6 25 12 10" fill="none" stroke="#fff" stroke-width="1.800"/><path d="M-12 21Q0 29 12 21V24.500Q0 32-12 24.500Z" fill="#3d7a2c"/><ellipse cy="8" rx="12" ry="4.500" fill="#fffaf6" stroke="#3d7a2c" stroke-width="2.500"/>',
+];
+function orn(i,ok){const[x,y]=POS[i],g=ORN[i];
  return`<g transform="translate(${x} ${y})"><g class="orn ${ok?'':'dim'}"><circle class="glow" cy="15" r="30" fill="url(#gl)"/>${g}</g></g>`}
-function scene(){const s=$('#score'),n=G?G.log.length:0;$('#orns').innerHTML=G?G.log.map((l,i)=>orn(l.t,i,l.ok)).join(''):'';
+function scene(){const s=$('#score'),n=G?G.log.length:0;$('#orns').innerHTML=G?G.log.map((l,i)=>orn(i,l.ok)).join(''):'';
  const o=[...document.querySelectorAll('.orn')];o.forEach((e,i)=>{if(i<n-1||!G.fresh)e.classList.add('in')});if(G&&G.fresh){G.fresh=0;setTimeout(()=>o.forEach(e=>e.classList.add('in')),60)}
  const fin=n===12;$('#scene').classList.toggle('fin',fin);$('#scene').classList.toggle('lit',fin&&G.log.filter(l=>l.ok).length>=9);
  s.hidden=!G;if(G)s.innerHTML=G.names.map((x,i)=>`<div class="${G.names.length>1&&(!fin||G.cur)&&G.turn===i?'on':''}"><span>${esc(x)}</span><b>${G.pts[i]} т.</b></div>`).join('')}
@@ -206,7 +221,7 @@ let ac=null;function chime(ok){if(!G||!G.snd)return;try{ac=ac||new AudioContext(
 const put=(h,f)=>{main.innerHTML=h;if(innerWidth<900)scrollTo({top:f?$('.side').offsetTop-8:0})};
 
 /* ---------- екрани ---------- */
-function home(){G=null;scene();put(`<h1>Светни елхата!</h1><p class="lead">До Коледа елхата трябва да светне. Реши 12 задачи с вектори, матрици и полиноми: за всяка вярна закачаш играчка.</p>
+function home(){G=null;scene();put(`<h1>Светни елхата!</h1><p class="lead">До Коледа елхата трябва да светне. Реши 12 задачи с вектори, матрици и полиноми: за всяка вярна закачаш различна играчка.</p>
 <fieldset><legend>Кой играе?</legend><button class="mode" id="m1" aria-pressed="${mode===1}">Един играч</button><button class="mode" id="m2" aria-pressed="${mode===2}">Двама играчи</button></fieldset>
 <label for="n0" id="l0"></label><input id="n0" maxlength="16" autocomplete="off"><div id="w1"><label for="n1">Играч 2</label><input id="n1" maxlength="16" autocomplete="off" placeholder="Играч 2"></div>
 <div class="row"><button class="btn" id="go">Към елхата</button></div>
