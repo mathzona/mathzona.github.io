@@ -206,12 +206,12 @@ const put=(h,f)=>{main.innerHTML=h;if(innerWidth<900)scrollTo({top:f?$('.side').
 /* ---------- екрани ---------- */
 function home(){G=null;scene();put(`<h1>Светни елхата!</h1><p class="lead">До Коледа елхата трябва да светне. Реши 12 задачи с вектори, матрици и полиноми: за всяка вярна закачаш играчка.</p>
 <fieldset><legend>Кой играе?</legend><button class="mode" id="m1" aria-pressed="${mode===1}">Един играч</button><button class="mode" id="m2" aria-pressed="${mode===2}">Два отбора</button></fieldset>
-<label for="n0" id="l0"></label><input id="n0" maxlength="16" autocomplete="off"><div id="w1"><label for="n1">Отбор 2</label><input id="n1" maxlength="16" autocomplete="off" placeholder="Еленчетата"></div>
+<label for="n0" id="l0"></label><input id="n0" maxlength="16" autocomplete="off"><div id="w1"><label for="n1">Играч 2</label><input id="n1" maxlength="16" autocomplete="off" placeholder="Играч 2"></div>
 <div class="row"><button class="btn" id="go">Към елхата</button></div>
 <ul class="rules"><li>Във всяка работилница има 4 задачи: за 10, 20, 30 и 40 точки.</li><li>Верен отговор от първия опит без подсказка носи пълните точки, иначе половината. Имаш два опита.</li><li>При 9 или повече верни задачи светва и звездата.</li></ul>`);
- const sync=()=>{$('#m1').setAttribute('aria-pressed',mode===1);$('#m2').setAttribute('aria-pressed',mode===2);$('#l0').textContent=mode===1?'Име':'Отбор 1';$('#n0').placeholder=mode===1?'Помощник':'Джуджетата';$('#w1').hidden=mode===1};sync();
+ const sync=()=>{$('#m1').setAttribute('aria-pressed',mode===1);$('#m2').setAttribute('aria-pressed',mode===2);$('#l0').textContent=mode===1?'Име':'Играч 1';$('#n0').placeholder=mode===1?'Играч':'Играч 1';$('#w1').hidden=mode===1};sync();
  $('#m1').onclick=()=>{mode=1;sync()};$('#m2').onclick=()=>{mode=2;sync()};
- $('#go').onclick=()=>{const a=$('#n0').value.trim()||$('#n0').placeholder,b=$('#n1').value.trim()||'Еленчетата';G={names:mode===1?[a]:[a,b],pts:mode===1?[0]:[0,0],turn:0,log:[],cur:null,snd:1};hub()}}
+ $('#go').onclick=()=>{const a=$('#n0').value.trim()||$('#n0').placeholder,b=$('#n1').value.trim()||'Играч 2';G={names:mode===1?[a]:[a,b],pts:mode===1?[0]:[0,0],turn:0,log:[],cur:null,snd:1};hub()}}
 /* Нова игра по всяко време; второто натискане потвърждава, за да не се изгубят точките случайно. */
 function again(){const b=$('#re');b.onclick=()=>{if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Точките се губят. Натисни пак';return}try{localStorage.removeItem(KEY)}catch(e){}home();scrollTo(0,0)}}
 const done=t=>G.log.filter(l=>l.t===t);
