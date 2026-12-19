@@ -32,7 +32,9 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .score b{display:block;font-size:22px}.score span{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .score .on{background:var(--gold);color:var(--ink)}
 .orn{opacity:0;transform:scale(.2);transform-box:fill-box;transform-origin:50% 0;transition:transform .6s cubic-bezier(.3,1.8,.5,1),opacity .3s}
-.orn.in{opacity:1;transform:none}.orn.dim{filter:grayscale(1);opacity:.45}
+.orn.in{opacity:1;transform:none}.orn.new{animation:hang 1.3s both}.orn.new .glow{animation:flash 2.2s .7s both}
+@keyframes hang{0%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.5)}25%,45%{opacity:1;transform:translate(var(--dx),var(--dy)) scale(3.6)}80%{transform:scale(.85)}90%{transform:scale(1.15)}}@keyframes flash{0%,100%{opacity:0}35%{opacity:1}}
+.orn.dim{filter:grayscale(1);opacity:.45}
 .glow{opacity:0}.fin .orn.in:not(.dim) .glow{opacity:.95;animation:tw 1.6s infinite alternate}
 #star{fill:#a98a70;transition:fill .8s}#halo{opacity:0;transition:opacity .8s}.lit #star{fill:#ffd866}.lit #halo{opacity:.9}
 @keyframes tw{to{opacity:.12}}
@@ -212,9 +214,9 @@ const ORN=[
 '<path d="M-12 8V23Q0 31 12 23V8Z" fill="#f0812b"/><path d="M-12 10L-6 25 0 12 6 25 12 10" fill="none" stroke="#fff" stroke-width="1.800"/><path d="M-12 21Q0 29 12 21V24.500Q0 32-12 24.500Z" fill="#3d7a2c"/><ellipse cy="8" rx="12" ry="4.500" fill="#fffaf6" stroke="#3d7a2c" stroke-width="2.500"/>',
 ];
 function orn(i,ok){const[x,y]=POS[i],g=ORN[i];
- return`<g transform="translate(${x} ${y})"><g class="orn ${ok?'':'dim'}"><circle class="glow" cy="15" r="30" fill="url(#gl)"/>${g}</g></g>`}
+ return`<g transform="translate(${x} ${y})"><g class="orn ${ok?'':'dim'}" style="--dx:${200-x}px;--dy:${170-y}px"><circle class="glow" cy="15" r="30" fill="url(#gl)"/>${g}</g></g>`}
 function scene(){const s=$('#score'),n=G?G.log.length:0;$('#orns').innerHTML=G?G.log.map((l,i)=>orn(i,l.ok)).join(''):'';
- const o=[...document.querySelectorAll('.orn')];o.forEach((e,i)=>{if(i<n-1||!G.fresh)e.classList.add('in')});if(G&&G.fresh){G.fresh=0;setTimeout(()=>o.forEach(e=>e.classList.add('in')),60)}
+ const o=[...document.querySelectorAll('.orn')];o.forEach((e,i)=>{if(i<n-1||!G.fresh)e.classList.add('in')});if(G&&G.fresh){G.fresh=0;setTimeout(()=>o.forEach((e,i)=>e.classList.add('in',...(i===n-1?['new']:[]))),250)}
  const fin=n===12;$('#scene').classList.toggle('fin',fin);$('#scene').classList.toggle('lit',fin&&G.log.filter(l=>l.ok).length>=9);
  s.hidden=!G;if(G)s.innerHTML=G.names.map((x,i)=>`<div class="${G.names.length>1&&(!fin||G.cur)&&G.turn===i?'on':''}"><span>${esc(x)}</span><b>${G.pts[i]} т.</b></div>`).join('')}
 const put=(h,f)=>{main.innerHTML=h;if(innerWidth<900)scrollTo({top:f?$('.side').offsetTop-8:0})};
@@ -232,7 +234,7 @@ function home(){G=null;scene();put(`<h1>Светни елхата!</h1><p class=
 function again(){const b=$('#re');b.onclick=()=>{if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Точките се губят. Натисни пак';return}try{localStorage.removeItem(KEY)}catch(e){}home();scrollTo(0,0)}}
 const done=t=>G.log.filter(l=>l.t===t);
 function hub(){G.cur=null;save();scene();if(G.log.length===12)return end();const two=G.names.length>1;
- put(`<h2>${two?'Ред е на '+esc(G.names[G.turn]):G.log.length?'Накъде сега?':'Избери работилница'}</h2><div class="doors">${Object.entries(T).map(([k,t])=>{const d=done(k),n=d.length;return`<button class="door" data-t="${k}" ${n>3?'disabled':''}>${t.i}<span><b>${t.n}</b>${t.t}: ${n>3?'готово':t.d[n]}<span class="pips" aria-label="Решени ${n} от 4">${[0,1,2,3].map(i=>`<i class="${d[i]?d[i].ok?'y':'n':''}"></i>`).join('')}</span></span><em>${n>3?'':(n+1)*10+' т.'}</em></button>`}).join('')}</div><div class="row"><button class="btn alt" id="re">Започни отначало</button></div>`,G.log.length);
+ put(`<h2>${two?'Ред е на '+esc(G.names[G.turn]):G.log.length?'Накъде сега?':'Избери работилница'}</h2><div class="doors">${Object.entries(T).map(([k,t])=>{const d=done(k),n=d.length;return`<button class="door" data-t="${k}" ${n>3?'disabled':''}>${t.i}<span><b>${t.n}</b>${t.t}: ${n>3?'готово':t.d[n]}<span class="pips" aria-label="Решени ${n} от 4">${[0,1,2,3].map(i=>`<i class="${d[i]?d[i].ok?'y':'n':''}"></i>`).join('')}</span></span><em>${n>3?'':(n+1)*10+' т.'}</em></button>`}).join('')}</div><div class="row"><button class="btn alt" id="re">Започни отначало</button></div>`);
  document.querySelectorAll('.door').forEach(b=>b.onclick=()=>{const t=b.dataset.t,l=done(t).length;G.cur={...gen[t][l](),t,l,tries:0,help:0,st:0};save();task()});
  again()}
 
