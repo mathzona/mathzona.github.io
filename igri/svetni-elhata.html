@@ -199,7 +199,7 @@ function orn(t,i,ok){const[x,y]=POS[i],g={v:'<path d="M0 2l4 9 10 1-7.500 7 2 10
 function scene(){const s=$('#score'),n=G?G.log.length:0;$('#orns').innerHTML=G?G.log.map((l,i)=>orn(l.t,i,l.ok)).join(''):'';
  const o=[...document.querySelectorAll('.orn')];o.forEach((e,i)=>{if(i<n-1||!G.fresh)e.classList.add('in')});if(G&&G.fresh){G.fresh=0;setTimeout(()=>o.forEach(e=>e.classList.add('in')),60)}
  const fin=n===12;$('#scene').classList.toggle('fin',fin);$('#scene').classList.toggle('lit',fin&&G.log.filter(l=>l.ok).length>=9);
- s.hidden=!G;if(G)s.innerHTML=G.names.map((x,i)=>`<div class="${G.names.length>1&&!fin&&G.turn===i?'on':''}"><span>${esc(x)}</span><b>${G.pts[i]} т.</b></div>`).join('')}
+ s.hidden=!G;if(G)s.innerHTML=G.names.map((x,i)=>`<div class="${G.names.length>1&&(!fin||G.cur)&&G.turn===i?'on':''}"><span>${esc(x)}</span><b>${G.pts[i]} т.</b></div>`).join('')}
 let ac=null;function chime(ok){if(!G||!G.snd)return;try{ac=ac||new AudioContext();(ok?[784,988,1175,1568]:[330,262]).forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.12;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.13,t);g.gain.exponentialRampToValueAtTime(.001,t+.7);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.7)})}catch(e){}}
 const put=(h,f)=>{main.innerHTML=h;if(innerWidth<900)scrollTo({top:f?$('.side').offsetTop-8:0})};
 
@@ -241,7 +241,7 @@ function task(){const c=G.cur;tmp={v:c.ans.map(()=>''),a:0,s:c.k==='lamp'?[]:nul
  if(c.k==='cell')h+=`<div class="eq">${mat(c.A.map((r,y)=>r.map((v,x)=>`<button class="gift" data-c="${y+1},${x+1}" style="--c:${['#c8233f','#17654a','#8f1d3a','#2a6f97'][(x+y*3)%4]}">${M(v)}</button>`)))}</div>`;
  if(c.k==='lamp')h+=`<div class="lamps">${c.L.map(v=>`<button class="lamp" data-l="${v}" aria-pressed="false"><svg viewBox="0 0 58 78" aria-hidden="true"><path d="M0 6H58" stroke="#2a8a62" stroke-width="4"/><path d="M22 6h14v16H22z" fill="#17654a"/><path class="g" d="M29 20C50 20 50 46 29 76 8 46 8 20 29 20Z"/></svg><span>${frac(v)}</span></button>`).join('')}</div>`;
  if(c.k==='num')h+=`<div class="pad" id="pad">${[1,2,3,4,5,'±',6,7,8,9,0,'⌫'].map(k=>`<button data-k="${k}" ${k==='±'?'aria-label="Смени знака"':k==='⌫'?'aria-label="Изтрий"':''}>${k}</button>`).join('')}</div>`;
- scene();put(`<div class="top"><span>${T[c.t].n}</span><span>${(c.l+1)*10} точки</span></div><p class="q">${c.q}</p>${h}<div id="fb" role="status"></div><div class="row" id="acts"><button class="btn" id="chk">${c.t==='v'?'Полети':c.t==='p'?'Включи':'Провери'}</button><button class="btn alt" id="hnt">Подсказка</button></div><div class="row"><button class="btn alt" id="re">Започни отначало</button></div>`,1);again();
+ scene();put(`<div class="top"><span>${c.tb?esc(G.names[G.turn]):T[c.t].n}</span><span>${c.tb?'Решаваща задача':(c.l+1)*10+' точки'}</span></div><p class="q">${c.q}</p>${h}<div id="fb" role="status"></div><div class="row" id="acts"><button class="btn" id="chk">${c.t==='v'?'Полети':c.t==='p'?'Включи':'Провери'}</button>${c.tb?'':'<button class="btn alt" id="hnt">Подсказка</button>'}</div><div class="row"><button class="btn alt" id="re">Започни отначало</button></div>`,1);again();
  document.querySelectorAll('.box').forEach(b=>b.onclick=()=>{tmp.a=+b.dataset.i;paint()});
  document.querySelectorAll('#pad button').forEach(b=>b.onclick=()=>key(b.dataset.k));
  document.querySelectorAll('.gift').forEach(b=>b.onclick=()=>{if(c.st)return;tmp.s=b.dataset.c.split(',').map(Number);paint()});
@@ -249,7 +249,7 @@ function task(){const c=G.cur;tmp={v:c.ans.map(()=>''),a:0,s:c.k==='lamp'?[]:nul
  const g=$('#grid');if(g&&c.k==='tap'){const cl=v=>Math.max(-6,Math.min(6,v));
   g.onclick=e=>{if(c.st)return;const r=g.getBoundingClientRect(),q=440/r.width;tmp.s=[cl(Math.round(((e.clientX-r.left)*q-220)/31)),cl(Math.round((220-(e.clientY-r.top)*q)/31))];paint()};
   g.onkeydown=e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(!d||c.st)return;e.preventDefault();const s=tmp.s||[0,0];tmp.s=[cl(s[0]+d[0]),cl(s[1]+d[1])];paint()}}
- $('#chk').onclick=check;$('#hnt').onclick=()=>{c.help=1;$('#hnt').disabled=true;say('',c.hint);save()};
+ $('#chk').onclick=check;if(!c.tb)$('#hnt').onclick=()=>{c.help=1;$('#hnt').disabled=true;say('',c.hint);save()};
  if(c.st)finish(c.st===1,1);else{if(c.help){$('#hnt').disabled=true;say('',c.hint)}paint()}}
 const say=(k,h)=>{$('#fb').innerHTML=`<div class="fb ${k}">${h}</div>`};
 function key(k){const c=G.cur;if(!c||c.st||c.k!=='num')return;let v=tmp.v[tmp.a];
@@ -268,6 +268,7 @@ function check(){const c=G.cur;if(!c||c.st)return;let ok,msg='';const s=tmp.s;
  else if(c.k==='tap'){ok=s.join()===c.ans.join();if(!ok)msg=`Точката ${m(pt(...s))} не е вярната.`}
  else if(c.k==='cell'){ok=s.join()===c.ans.join();if(!ok)msg=`Това е ${m(`a<sub>${s.join('')}</sub>`)}: ред ${s[0]}, колона ${s[1]}.`}
  else{const w=s.find(v=>!c.ans.includes(v));ok=w===undefined&&s.length===c.ans.length;if(!ok)msg=w!==undefined?`Лампичката ${m(frac(w))} гърми: ${m(`P(${frac(w)}) = ${String(val(c.c,w)).replace('-','−').replace('.',',')}`)}, а не 0.`:'Избраните са верни, но има още нули.'}
+ if(c.tb)return tbAns(ok);
  if(ok)return finish(true);c.tries++;if(c.tries>1)return finish(false);chime(0);paint();say('err',`${msg} Имаш още един опит.`);save()}
 function finish(ok,again){const c=G.cur,full=(c.l+1)*10,p=ok?(c.tries||c.help?full/2:full):0;c.st=ok?1:2;
  if(!again){G.pts[G.turn]+=p;G.log.push({t:c.t,ok:ok?1:0,by:G.turn});chime(ok);save();$('#score').innerHTML=$('#score').innerHTML.replace(/<b>\d+/g,(()=>{let i=0;return()=>'<b>'+G.pts[i++]})())}
@@ -283,11 +284,23 @@ function finish(ok,again){const c=G.cur,full=(c.l+1)*10,p=ok?(c.tries||c.help?fu
  say((ok?'good':'err')+' why',`<b>${ok?`Вярно! +${p} т.`:'Този път не се получи. Ето решението:'}</b><p class="m">${c.why}</p>`);
  $('#acts').innerHTML=`<button class="btn" id="nx">${ok?'Закачи играчката':'Продължи'}</button>`;
  $('#nx').onclick=()=>{G.fresh=1;if(G.names.length>1)G.turn=1-G.turn;hub()};$('#nx').focus({preventScroll:true});$('#acts').scrollIntoView({block:'nearest',behavior:'smooth'})}
-function end(){const two=G.names.length>1,n=G.log.filter(l=>l.ok).length,[a,b]=G.pts;
- put(`<h2>${two?a===b?'Равен резултат!':'Печели '+esc(G.names[a>b?0:1])+'!':n>=9?'Звездата светна. Весела Коледа!':'Елхата е украсена!'}</h2><p class="lead">${n} от 12 задачи са верни. ${n>=9?two?'Звездата светна. Весела Коледа!':'Страхотна работа, '+esc(G.names[0])+'.':'За звездата трябват 9. Опитай пак: задачите ще са нови.'}</p>
+/* Решаваща задача при равенство: един и същ вид с различни числа, по един опит, без подсказка.
+   Решенията се показват едва след като отговорят и двамата; първият се сменя на всеки кръг. */
+function tbStart(){const o=G.tb,round=o?o.round+1:0,t=until(()=>P(['v','m','p']),x=>!o||x!==o.t),l=R(1,2),a=gen[t][l](),b=until(()=>gen[t][l](),x=>x.k===a.k&&x.ans.length===a.ans.length&&x.ans.join()!==a.ans.join());
+ G.tb={round,t,l,cs:[a,b],res:[null,null],show:0};tbTask(round%2)}
+function tbTask(i){const o=G.tb;G.turn=i;G.cur={...o.cs[i],t:o.t,l:o.l,tb:1,tries:0,help:0,st:0};save();task()}
+function tbAns(ok){const o=G.tb;o.res[G.turn]=ok?1:0;G.cur=null;if(!o.res.includes(null)){o.show=1;if(o.res[0]!==o.res[1])G.win=o.res[0]?0:1}save();scene();end()}
+function tbScreen(){const o=G.tb,i=o.res.indexOf(null);
+ if(i>=0){put(`<h2>Сега е ред на ${esc(G.names[i])}</h2><p class="lead">Отговорът на ${esc(G.names[1-i])} е записан. Задачата е от същия вид, но с други числа. Има един опит, без подсказка.</p><div class="row"><button class="btn" id="tg">Към задачата</button></div>`,1);$('#tg').onclick=()=>tbTask(i);return}
+ chime(G.win!=null);put(`<h2>${G.win!=null?'Печели '+esc(G.names[G.win])+'!':'Още сте наравно!'}</h2><p class="lead">${G.win!=null?'Решаващата задача определи победителя.':o.res[0]?'И двамата решихте задачата.':'И двамата сгрешихте.'}</p>${[0,1].map(j=>`<div class="fb why ${o.res[j]?'good':'err'}"><b>${esc(G.names[j])}: ${o.res[j]?'вярно':'грешно'}</b><p>${o.cs[j].q}</p>${o.cs[j].big?`<p class="m">${o.cs[j].big}</p>`:''}${o.cs[j].pre?`<p class="m">${o.cs[j].pre}</p>`:''}${o.cs[j].T?`<p>${mat(o.cs[j].T.map(x=>x.map(v=>v==='#'?'?':v)))}</p>`:''}<p class="m">${o.cs[j].why}</p></div>`).join('')}<div class="row"><button class="btn" id="tg">${G.win!=null?'Към резултата':'Следваща решаваща задача'}</button></div>`,1);
+ $('#tg').onclick=()=>{if(G.win!=null){o.show=0;save();hub()}else tbStart()}}
+function end(){const tie=G.names.length>1&&G.pts[0]===G.pts[1];if(tie&&G.tb&&(G.win==null||G.tb.show))return tbScreen();
+ const two=G.names.length>1,n=G.log.filter(l=>l.ok).length,[a,b]=G.pts;
+ put(`<h2>${two?tie&&G.win==null?'Равен резултат!':'Печели '+esc(G.names[tie?G.win:a>b?0:1])+'!':n>=9?'Звездата светна. Весела Коледа!':'Елхата е украсена!'}</h2><p class="lead">${tie?G.win==null?'Една решаваща задача ще определи победителя: един и същ вид за двамата, с различни числа, по един опит без подсказка. ':'Победител след решаваща задача. ':''}${n} от 12 задачи са верни. ${n>=9?two?'Звездата светна. Весела Коледа!':'Страхотна работа, '+esc(G.names[0])+'.':'За звездата трябват 9. Опитай пак: задачите ще са нови.'}</p>
 <div class="tot">${G.names.map((x,i)=>`<div><b>${G.pts[i]}</b>${two?esc(x):'от 300 точки'}</div>`).join('')}</div>
 <ul class="res">${Object.entries(T).map(([k,t])=>{const r=done(k).filter(l=>l.ok).length;return`<li><b>${t.t}</b><span>${r} от 4</span></li>`}).join('')}</ul>
-<div class="row"><button class="btn" id="re">Нова игра</button></div>`);
+<div class="row">${tie&&G.win==null?'<button class="btn" id="tb">Решаваща задача</button>':''}<button class="btn ${tie&&G.win==null?'alt':''}" id="re">Нова игра</button></div>`);
+ if($('#tb'))$('#tb').onclick=tbStart;
  $('#re').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}home()}}
 addEventListener('keydown',e=>{if(!G||!G.cur||G.cur.st||G.cur.k!=='num'||e.ctrlKey||e.metaKey||e.altKey)return;
  if(/^\d$/.test(e.key))key(e.key);else if(e.key==='-')key('±');else if(e.key==='Backspace'){e.preventDefault();key('⌫')}
