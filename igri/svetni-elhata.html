@@ -105,6 +105,7 @@ sup,sub{font-size:.65em;line-height:0}
 #sl{transition:transform 1.100s cubic-bezier(.4,0,.3,1)}
 .fb{margin-top:14px;padding:12px 16px;border-radius:14px;background:var(--tint)}.fb.good{background:#d8efe2}.fb.err{background:#fadbd7}.fb p{margin:6px 0 0}
 .res{list-style:none;margin:16px 0 0;padding:0}.res li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:12px 0;border-top:1px solid var(--line)}
+.sol{border-top:1px solid var(--line);padding-top:14px}.sol summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:var(--tint);font-weight:800}
 .tot{display:flex;gap:26px;margin-top:14px}.tot b{display:block;font:400 46px/1 "Yeseva One",Georgia,serif;color:var(--wine)}
 @media(max-width:380px){.box{width:50px}.gift{width:52px}.door{grid-template-columns:58px 1fr auto;gap:10px}.door svg{width:58px}}
 </style>
@@ -271,7 +272,8 @@ function check(){const c=G.cur;if(!c||c.st)return;let ok,msg='';const s=tmp.s;
  if(c.tb)return tbAns(ok);
  if(ok)return finish(true);c.tries++;if(c.tries>1)return finish(false);chime(0);paint();say('err',`${msg} Имаш още един опит.`);save()}
 function finish(ok,again){const c=G.cur,full=(c.l+1)*10,p=ok?(c.tries||c.help?full/2:full):0;c.st=ok?1:2;
- if(!again){G.pts[G.turn]+=p;G.log.push({t:c.t,ok:ok?1:0,by:G.turn});chime(ok);save();$('#score').innerHTML=$('#score').innerHTML.replace(/<b>\d+/g,(()=>{let i=0;return()=>'<b>'+G.pts[i++]})())}
+ if(!again){G.pts[G.turn]+=p;const{q,big,pre,T:tt,A,why}=c;G.log.push({t:c.t,ok:ok?1:0,by:G.turn,s:G.names.length>1?{q,big,pre,T:tt,A,why}:0});chime(ok);save();$('#score').innerHTML=$('#score').innerHTML.replace(/<b>\d+/g,(()=>{let i=0;return()=>'<b>'+G.pts[i++]})())}
+ if(G.names.length>1){$('#chk').disabled=true;if($('#hnt'))$('#hnt').disabled=true;if(c.fly&&!again)setTimeout(()=>{if(G&&G.cur===c)duo(ok,p)},1300);else duo(ok,p);return}
  if(c.k==='num'){tmp.v=c.ans.map(String);tmp.m=c.ans.map(()=>true);const e=$('#pad');if(e)e.hidden=true}
  else tmp.s=[...c.ans];
  paint();
@@ -292,13 +294,17 @@ function tbTask(i){const o=G.tb;G.turn=i;G.cur={...o.cs[i],t:o.t,l:o.l,tb:1,trie
 function tbAns(ok){const o=G.tb;o.res[G.turn]=ok?1:0;G.cur=null;if(!o.res.includes(null)){o.show=1;if(o.res[0]!==o.res[1])G.win=o.res[0]?0:1}save();scene();end()}
 function tbScreen(){const o=G.tb,i=o.res.indexOf(null);
  if(i>=0){put(`<h2>Сега е ред на ${esc(G.names[i])}</h2><p class="lead">Отговорът на ${esc(G.names[1-i])} е записан. Задачата е от същия вид, но с други числа. Има един опит, без подсказка.</p><div class="row"><button class="btn" id="tg">Към задачата</button></div>`,1);$('#tg').onclick=()=>tbTask(i);return}
- chime(G.win!=null);put(`<h2>${G.win!=null?'Печели '+esc(G.names[G.win])+'!':'Още сте наравно!'}</h2><p class="lead">${G.win!=null?'Решаващата задача определи победителя.':o.res[0]?'И двамата решихте задачата.':'И двамата сгрешихте.'}</p>${[0,1].map(j=>`<div class="fb why ${o.res[j]?'good':'err'}"><b>${esc(G.names[j])}: ${o.res[j]?'вярно':'грешно'}</b><p>${o.cs[j].q}</p>${o.cs[j].big?`<p class="m">${o.cs[j].big}</p>`:''}${o.cs[j].pre?`<p class="m">${o.cs[j].pre}</p>`:''}${o.cs[j].T?`<p>${mat(o.cs[j].T.map(x=>x.map(v=>v==='#'?'?':v)))}</p>`:''}<p class="m">${o.cs[j].why}</p></div>`).join('')}<div class="row"><button class="btn" id="tg">${G.win!=null?'Към резултата':'Следваща решаваща задача'}</button></div>`,1);
+ chime(G.win!=null);put(`<h2>${G.win!=null?'Печели '+esc(G.names[G.win])+'!':'Още сте наравно!'}</h2><p class="lead">${G.win!=null?'Решаващата задача определи победителя.':o.res[0]?'И двамата решихте задачата.':'И двамата сгрешихте.'}</p>${[0,1].map(j=>card(o.cs[j],G.names[j],o.res[j])).join('')}<div class="row"><button class="btn" id="tg">${G.win!=null?'Към резултата':'Следваща решаваща задача'}</button></div>`,1);
  $('#tg').onclick=()=>{if(G.win!=null){o.show=0;save();hub()}else tbStart()}}
+/* При двама: след отговора се вижда само дали е верен. Решенията са на крайния екран. */
+function duo(ok,p){const last=G.log.length===12;put(`<h2>${ok?`Вярно! +${p} т.`:'Този път не се получи'}</h2><p class="lead">${last?'Това беше последната задача.':`Сега е ред на ${esc(G.names[1-G.turn])}.`} Решенията се показват накрая, за да е честно за двамата.</p><div class="row"><button class="btn" id="nx">${ok?'Закачи играчката':'Продължи'}</button></div>`,1);
+ $('#nx').onclick=()=>{G.fresh=1;G.turn=1-G.turn;hub()};$('#nx').focus({preventScroll:true})}
+const card=(c,who,ok)=>`<div class="fb why ${ok?'good':'err'}"><b>${esc(who)}: ${ok?'вярно':'грешно'}</b><p>${c.q}</p>${c.big?`<p class="m">${c.big}</p>`:''}${c.pre?`<p class="m">${c.pre}</p>`:''}${c.A?`<p>${mat(c.A)}</p>`:''}${c.T?`<p>${mat(c.T.map(x=>x.map(v=>v==='#'?'?':v)))}</p>`:''}<p class="m">${c.why}</p></div>`;
 function end(){const tie=G.names.length>1&&G.pts[0]===G.pts[1];if(tie&&G.tb&&(G.win==null||G.tb.show))return tbScreen();
  const two=G.names.length>1,n=G.log.filter(l=>l.ok).length,[a,b]=G.pts;
  put(`<h2>${two?tie&&G.win==null?'Равен резултат!':'Печели '+esc(G.names[tie?G.win:a>b?0:1])+'!':n>=9?'Звездата светна. Весела Коледа!':'Елхата е украсена!'}</h2><p class="lead">${tie?G.win==null?'Една решаваща задача ще определи победителя: един и същ вид за двамата, с различни числа, по един опит без подсказка. ':'Победител след решаваща задача. ':''}${n} от 12 задачи са верни. ${n>=9?two?'Звездата светна. Весела Коледа!':'Страхотна работа, '+esc(G.names[0])+'.':'За звездата трябват 9. Опитай пак: задачите ще са нови.'}</p>
 <div class="tot">${G.names.map((x,i)=>`<div><b>${G.pts[i]}</b>${two?esc(x):'от 300 точки'}</div>`).join('')}</div>
-<ul class="res">${Object.entries(T).map(([k,t])=>{const r=done(k).filter(l=>l.ok).length;return`<li><b>${t.t}</b><span>${r} от 4</span></li>`}).join('')}</ul>
+<ul class="res">${Object.entries(T).map(([k,t])=>{const r=done(k).filter(l=>l.ok).length;return`<li><b>${t.t}</b><span>${r} от 4</span></li>`}).join('')}</ul>${two&&!(tie&&G.win==null)&&G.log[0].s?`<details class="sol"><summary>Виж решенията</summary>${G.log.map(l=>card(l.s,G.names[l.by],l.ok)).join('')}</details>`:''}
 <div class="row">${tie&&G.win==null?'<button class="btn" id="tb">Решаваща задача</button>':''}<button class="btn ${tie&&G.win==null?'alt':''}" id="re">Нова игра</button></div>`);
  if($('#tb'))$('#tb').onclick=tbStart;
  $('#re').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}home()}}
