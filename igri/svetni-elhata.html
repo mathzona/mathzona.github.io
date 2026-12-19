@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Светни елхата! – Мат Зона</title>
-<meta name="description" content="Коледна игра по математика за 11. клас, профилирана подготовка: 12 задачи за полиноми, вектори и матрици. Играчът управлява шейна по координатна мрежа, подрежда подаръци в матрица и светва лампички за нулите на полином, а всеки верен отговор закача играчка на елхата. За един играч или два отбора.">
+<meta name="description" content="Коледна игра по математика за 11. клас, профилирана подготовка: 12 задачи за полиноми, вектори и матрици. Играчът управлява шейна по координатна мрежа, подрежда подаръци в матрица и светва лампички за нулите на полином, а всеки верен отговор закача играчка на елхата. За един или двама играчи.">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&family=STIX+Two+Text:ital,wght@0,500;0,700;1,500&family=Yeseva+One&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--berry:#3d0b20;--wine:#8f1d3a;--snow:#fffaf6;--ink:#34101d;--soft:#7a5561;--line:#ead9d5;--tint:#f8ece7;--gold:#f7b93e;--pine:#17654a;--bad:#b3261e}
@@ -206,7 +206,7 @@ const put=(h,f)=>{main.innerHTML=h;if(innerWidth<900)scrollTo({top:f?$('.side').
 
 /* ---------- екрани ---------- */
 function home(){G=null;scene();put(`<h1>Светни елхата!</h1><p class="lead">До Коледа елхата трябва да светне. Реши 12 задачи с вектори, матрици и полиноми: за всяка вярна закачаш играчка.</p>
-<fieldset><legend>Кой играе?</legend><button class="mode" id="m1" aria-pressed="${mode===1}">Един играч</button><button class="mode" id="m2" aria-pressed="${mode===2}">Два отбора</button></fieldset>
+<fieldset><legend>Кой играе?</legend><button class="mode" id="m1" aria-pressed="${mode===1}">Един играч</button><button class="mode" id="m2" aria-pressed="${mode===2}">Двама играчи</button></fieldset>
 <label for="n0" id="l0"></label><input id="n0" maxlength="16" autocomplete="off"><div id="w1"><label for="n1">Играч 2</label><input id="n1" maxlength="16" autocomplete="off" placeholder="Играч 2"></div>
 <div class="row"><button class="btn" id="go">Към елхата</button></div>
 <ul class="rules"><li>Във всяка работилница има 4 задачи: за 10, 20, 30 и 40 точки.</li><li>Верен отговор от първия опит без подсказка носи пълните точки, иначе половината. Имаш два опита.</li><li>При 9 или повече верни задачи светва и звездата.</li></ul>`);
