@@ -36,6 +36,18 @@ html{scroll-behavior:smooth;scroll-padding-top:calc(var(--navh,52px) + 10px)}
 @keyframes u-fl{from{transform:translateY(0) rotate(var(--r0))}to{transform:translateY(-115vh) rotate(var(--r1))}}
 @media (prefers-reduced-motion:reduce){.bg span{animation:none;bottom:auto}}
 
+/* тесни екрани: дългите формули се пренасят пред знака (=, ⇔, ≈ …), а таблица,
+   която не се побира, се плъзга сама, без да мести страницата (виж urok.js) */
+.m.dl>.sg{white-space:nowrap}
+@media (max-width:900px){
+  .urok .m.dl{white-space:normal}
+  .urok .tsc{overflow-x:auto;max-width:100%}
+}
+@media (max-width:480px){
+  .urok .tsc{font-size:.9em}
+  .urok .tsc :is(th,td){padding-left:6px;padding-right:6px}
+}
+
 /* футърът и бутоните „нагоре“/„към края“ (totop.js) над фона */
 .site-footer{position:relative;z-index:1}
 #toTop svg,#toBottom svg{width:18px;height:18px;max-width:none;margin:0;background:none;border:0;border-radius:0}
