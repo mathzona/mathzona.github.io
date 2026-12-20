@@ -19,7 +19,7 @@
 3. **Общи файлове** – в `<head>` след собствения `<style>` на урока и след `footer.css`:
    ```html
    <link rel="stylesheet" href="../footer.css?v=20261126m">
-   <link rel="stylesheet" href="../urok.css?v=20261220">
+   <link rel="stylesheet" href="../urok.css?v=20261220b">
    ```
    а най-долу преди `</body>`:
    ```html
