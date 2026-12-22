@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="bg"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Упражнение върху моделиране с квадратни уравнения – урок за 8 клас</title>
+<style>
+:root{--ink:#22201f;--mut:#655f5c;--red:#b3213f;--blue:#1f5f99;--green:#2f6b36;--line:#ddd6d2;--yel:#fff3c4;--pink:#fbeef0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+main{padding:0 18px}
+h1{text-align:center;text-wrap:balance;font-size:clamp(28px,5.5vw,42px);line-height:1.15;margin:0 0 8px}
+h2{font-size:28px;line-height:1.2;margin:52px 0 14px;padding-bottom:8px;border-bottom:3px solid var(--red)}
+h3{font-size:20px;margin:30px 0 8px;color:var(--red)}
+p{margin:8px 0}
+a{color:var(--red);padding:6px 0}
+.m{font-family:"Cambria Math",Cambria,"Times New Roman",Georgia,serif;font-size:1.12em;white-space:nowrap}
+.m i{padding-right:.04em}
+sup,sub{font-size:.68em;line-height:0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;font-size:.88em;margin:0 .15em}
+.fr>span{padding:0 .25em}.fr>span+span{border-top:1.3px solid;padding-top:.08em}
+.sq{display:inline-flex;vertical-align:middle;align-items:stretch;margin:0 .06em;line-height:1.2}
+.sq>svg{width:.55em;flex:none;overflow:visible}
+.sq path{fill:none;stroke:currentColor;stroke-width:1.3px;vector-effect:non-scaling-stroke}
+.sq>span{border-top:1.3px solid;padding:.08em .12em 0 .08em;display:inline-block}
+.def{background:var(--yel);padding:14px 18px;border-radius:8px;margin:16px 0}
+.rem{border:2px dashed var(--red);border-radius:10px;padding:14px 18px;margin:22px 0}
+.tri{text-align:center;padding:16px 10px;border:1px solid var(--line);border-radius:10px;margin:18px 0}
+.tri>.m{font-size:34px}
+.bp+sup{position:relative;top:-.9em}
+.bp{font-size:2em;line-height:.5;vertical-align:middle;font-weight:300;display:inline-block;transform:translateY(-.06em)}
+.tri div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;font-size:15px;line-height:1.35;margin-top:8px}
+.tri b{display:block}
+.ca{color:var(--red)}.cb{color:var(--blue)}.cc{color:var(--green)}
+.tri>.m .ca,.tri>.m .cb,.tri>.m .cc{font-weight:700}
+table{width:100%;border-collapse:collapse;margin:16px 0}
+th,td{border:1px solid #cdb96b;padding:9px 10px;text-align:left;vertical-align:middle}
+th{background:#f6dd7a}td{background:#fffbea}
+.it{border-top:1px solid var(--line);padding:12px 0}
+.q{font-size:1.06em;margin:0}
+.wk{background:#faf8f7;border-radius:8px;padding:8px 16px;margin-top:8px}
+.ans{color:var(--green)}
+.warn{background:var(--pink);border-radius:6px;padding:8px 12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;align-items:start}
+button,summary{font-family:inherit;font-size:16px;font-weight:600;cursor:pointer}
+button{background:#fff;color:var(--red);border:2px solid var(--red);border-radius:8px;min-height:44px;padding:8px 16px;margin:4px 8px 4px 0}
+button.pri{background:var(--red);color:#fff}
+summary{color:var(--red);padding:9px 0;width:max-content;max-width:100%}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.sol>div{background:#faf8f7;border-radius:8px;padding:8px 14px}
+fieldset{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:16px 0}
+legend{float:left;width:100%;padding:0;margin-bottom:8px}
+.ops{clear:both;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+label{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-height:48px;cursor:pointer}
+input{width:20px;height:20px;accent-color:var(--red);flex:none;margin:0}
+label:has(:checked){border-color:var(--red)}
+label.ok{background:#e8f4e8;border-color:var(--green)}label.no{background:var(--pink);border-color:var(--red)}
+.fb{font-weight:600;margin:8px 0 0}.fb:empty{display:none}
+#res{font-size:20px;font-weight:700}
+main{padding-bottom:60px}
+.fbx{text-align:center;padding:18px 10px;border:2px solid var(--red);border-radius:12px;margin:18px 0;background:#fff}
+.fbx>.m{font-size:30px}
+.fbx p{margin:4px 0;color:var(--mut);font-size:15px}
+.eq{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.note{border:1px solid var(--ink);border-radius:6px;padding:6px 12px;font-size:15px;display:inline-block;margin:6px 0}
+.st td:first-child{text-align:center;font-weight:700;width:2.2em}
+.st td:last-child{background:#eef5fb}.st th:last-child{background:#cfe2f3}
+.fig{display:block;max-width:100%;height:auto;margin:12px auto}
+.flow{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;margin:18px 0}
+.flow>span{border:2px solid var(--line);background:#fffbea;border-radius:10px;padding:8px 16px;max-width:100%}
+.flow>b{color:var(--red);font-size:15px}
+ul{padding-left:22px}
+@media(max-width:620px){.fbx>.m{font-size:23px}.grid,.ops{grid-template-columns:minmax(0,1fr)}table{font-size:14px}th,td{padding:7px 6px}}
+@media print{button{display:none}.it,fieldset{break-inside:avoid}}
+</style>
+<link rel="stylesheet" href="../footer.css?v=20261126m">
+<link rel="stylesheet" href="../urok.css?v=20261220b">
+</head>
+<body>
+<div class="bg" id="bg" aria-hidden="true" data-sym='["n² + (n + 1)² = 2n + 243", "n(n − 1)/2 = 120", "x(x + 5) = 84", "(x + 2)² + x² = 74", "h = −x² + 1,5x + 1", "√74", "n = 16", "x > 0", "a² + b² = c²", "x₁ = 7/4", "S = 35", "n(n − 1) = 380", "15x² = 60", "2n² = 242", "x² + 9x − 286 = 0", "n² − 2n − 195 = 0", "9/16", "2 : 3"]'></div>
+<main class="urok">
+<nav class="snav" aria-label="Главно меню">
+  <a href="../index.html">Начало</a>
+  <a href="index.html">8. клас</a>
+</nav>
+<h1 style="text-align: center;">Упражнение върху моделиране с квадратни уравнения</h1>
+<nav class="tnav" aria-label="Съдържание на урока">
+<a href="#teoria">Теория</a><a href="#resheni">Решени задачи</a><a href="#uprazhnenie">Упражнение</a><a href="#test">Тест</a>
+</nav>
+<section id="teoria"><h2>Кратка теория</h2>
+<div class="fbx">условие → <b>уравнение</b> → <b>корени</b> → <b>проверка на смисъла</b> → отговор</div>
+<h3>Кратък преговор на стъпките</h3>
+<table class="st"><thead><tr><th>№</th><th>Действие</th><th>Пример: <span class="m"><i>x</i></span> е страна на правоъгълник</th></tr></thead><tbody>
+<tr><td>1</td><td>Избираме неизвестно, определяме какви стойности може да приема, и съставяме уравнение.</td><td><span class="m"><i>x</i>&nbsp;&gt;&nbsp;0</span>; <span class="m"><i>x</i>(<i>x</i>&nbsp;+&nbsp;5)&nbsp;=&nbsp;84</span></td></tr>
+<tr><td>2</td><td>Решаваме уравнението.</td><td><span class="m"><i>x</i><sub>1</sub>&nbsp;=&nbsp;7</span>, <span class="m"><i>x</i><sub>2</sub>&nbsp;=&nbsp;−12</span></td></tr>
+<tr><td>3</td><td>Отхвърляме корените, които нямат смисъл.</td><td><span class="m">−12&nbsp;&lt;&nbsp;0</span> отпада</td></tr>
+<tr><td>4</td><td>Отговаряме точно на въпроса и правим проверка.</td><td>страните са 7 и 12; <span class="m">7·12&nbsp;=&nbsp;84</span></td></tr>
+</tbody></table>
+<h3>Знания, които ще използваме</h3>
+<ul><li>брой двойки от <span class="m"><i>n</i></span> предмета: <span class="m"><span class="fr"><span><i>n</i>(<i>n</i>&nbsp;−&nbsp;1)</span><span>2</span></span></span>;</li><li>Питагорова теорема: <span class="m"><i>a</i><sup>2</sup>&nbsp;+&nbsp;<i>b</i><sup>2</sup>&nbsp;=&nbsp;<i>c</i><sup>2</sup></span>;</li><li>катет в правоъгълен триъгълник: <span class="m"><i>a</i><sup>2</sup>&nbsp;=&nbsp;<i>c</i>·<i>a</i><sub>1</sub></span>, където <span class="m"><i>a</i><sub>1</sub></span> е проекцията на катета върху хипотенузата;</li><li>последователни четни числа: разликата им е 2, а нечетното между тях е <span class="m"><i>n</i></span>, т.е. те са <span class="m"><i>n</i>&nbsp;−&nbsp;1</span> и <span class="m"><i>n</i>&nbsp;+&nbsp;1</span>.</li></ul>
+<div class="rem"><b>Запомнете!</b> Мерните единици трябва да са еднакви. Ако формулата е в метри, а данните – в сантиметри, първо превръщаме.</div>
+</section>
+<section id="resheni"><h2>Решени задачи</h2>
+<article><h3>Задача 1</h3><p>Сборът от квадратите на две последователни естествени числа е с 242 по-голям от сбора на самите числа. Намерете ги.</p><div class="wk"><p>Нека числата са <span class="m"><i>n</i></span> и <span class="m"><i>n</i>&nbsp;+&nbsp;1</span>: <span class="m"><i>n</i><sup>2</sup>&nbsp;+&nbsp;(<i>n</i>&nbsp;+&nbsp;1)<sup>2</sup>&nbsp;=&nbsp;<i>n</i>&nbsp;+&nbsp;(<i>n</i>&nbsp;+&nbsp;1)&nbsp;+&nbsp;242</span>.</p><p><span class="m">2<i>n</i><sup>2</sup>&nbsp;+&nbsp;2<i>n</i>&nbsp;+&nbsp;1&nbsp;=&nbsp;2<i>n</i>&nbsp;+&nbsp;243</span>, т.е. <span class="m">2<i>n</i><sup>2</sup>&nbsp;=&nbsp;242</span>, <span class="m"><i>n</i><sup>2</sup>&nbsp;=&nbsp;121</span>, <span class="m"><i>n</i>&nbsp;=&nbsp;±11</span>.</p><p>Числото е естествено, т.е. <span class="m"><i>n</i>&nbsp;=&nbsp;11</span>. Проверка: <span class="m">121&nbsp;+&nbsp;144&nbsp;=&nbsp;265&nbsp;=&nbsp;23&nbsp;+&nbsp;242</span>.</p><p class="ans"><b>Отговор:</b> 11 и 12</p></div></article>
+<article><h3>Задача 2</h3><p>Върху окръжност са отбелязани няколко точки и са начертани всички отсечки с краища в тях. Отсечките са 120. Колко са точките?</p><div class="wk"><p>Нека точките са <span class="m"><i>n</i></span>. Всеки две точки определят една отсечка, т.е. отсечките са <span class="m"><span class="fr"><span><i>n</i>(<i>n</i>&nbsp;−&nbsp;1)</span><span>2</span></span></span>.</p><p><span class="m"><span class="fr"><span><i>n</i>(<i>n</i>&nbsp;−&nbsp;1)</span><span>2</span></span>&nbsp;=&nbsp;120</span>, т.е. <span class="m"><i>n</i><sup>2</sup>&nbsp;−&nbsp;<i>n</i>&nbsp;−&nbsp;240&nbsp;=&nbsp;0</span>.</p><p><span class="m"><i>D</i>&nbsp;=&nbsp;1&nbsp;+&nbsp;960&nbsp;=&nbsp;961&nbsp;=&nbsp;31<sup>2</sup></span>, <span class="m"><i>n</i><sub>1,2</sub>&nbsp;=&nbsp;<span class="fr"><span>1&nbsp;±&nbsp;31</span><span>2</span></span></span>, т.е. 16 и <span class="m">−15</span> (отпада).</p><p class="ans"><b>Отговор:</b> 16 точки</p></div></article>
+<article><h3>Задача 3</h3><p>Таблица съдържа 84 числа – по едно във всяка клетка. Редовете ѝ са с 5 повече от стълбовете. Колко реда и колко стълба има?</p><div class="wk"><p>Нека стълбовете са <span class="m"><i>x</i></span> (естествено число). Редовете са <span class="m"><i>x</i>&nbsp;+&nbsp;5</span>.</p><p><span class="m"><i>x</i>(<i>x</i>&nbsp;+&nbsp;5)&nbsp;=&nbsp;84</span>, т.е. <span class="m"><i>x</i><sup>2</sup>&nbsp;+&nbsp;5<i>x</i>&nbsp;−&nbsp;84&nbsp;=&nbsp;0</span>.</p><p><span class="m"><i>D</i>&nbsp;=&nbsp;25&nbsp;+&nbsp;336&nbsp;=&nbsp;361&nbsp;=&nbsp;19<sup>2</sup></span>, <span class="m"><i>x</i><sub>1,2</sub>&nbsp;=&nbsp;<span class="fr"><span>−5&nbsp;±&nbsp;19</span><span>2</span></span></span>, т.е. 7 и <span class="m">−12</span> (отпада).</p><p>Редовете са <span class="m">7&nbsp;+&nbsp;5&nbsp;=&nbsp;12</span>.</p><p class="ans"><b>Отговор:</b> 12 реда и 7 стълба</p></div></article>
+<article><h3>Задача 4</h3><p>Едната страна на правоъгълник е с 2 cm по-дълга от другата, а диагоналът му е <span class="m"><span class="sq"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12.5L2.4 11L5.4 19L9.9 .6"/></svg><span>74</span></span></span> cm. Намерете лицето на правоъгълника.</p><svg class="fig" viewBox="0 0 320 214" width="320" role="img" aria-label="Правоъгълник ABCD с диагонал BD, страни x и x + 2"><rect x="60" y="34" width="200" height="136" fill="#fbeef0" stroke="#22201f" stroke-width="2"/><path d="M60 34L260 170" stroke="#b3213f" stroke-width="2.4"/><path d="M60 156h14v14" fill="none" stroke="#22201f"/><g font-family="Georgia,serif" font-size="18" font-style="italic" fill="#22201f"><text x="40" y="188">A</text><text x="266" y="188">B</text><text x="266" y="30">C</text><text x="40" y="30">D</text><text x="38" y="108">x</text><text x="138" y="194">x + 2</text><text x="170" y="94" fill="#b3213f" font-style="normal">√74</text></g></svg><div class="wk"><p>Нека <span class="m"><i>A</i><i>D</i>&nbsp;=&nbsp;<i>x</i></span> cm и <span class="m"><i>A</i><i>B</i>&nbsp;=&nbsp;<i>x</i>&nbsp;+&nbsp;2</span> cm, <span class="m"><i>x</i>&nbsp;&gt;&nbsp;0</span>. За правоъгълния триъгълник <span class="m"><i>A</i><i>B</i><i>D</i></span> прилагаме Питагоровата теорема.</p><p><span class="m">(<i>x</i>&nbsp;+&nbsp;2)<sup>2</sup>&nbsp;+&nbsp;<i>x</i><sup>2</sup>&nbsp;=&nbsp;74</span>, т.е. <span class="m">2<i>x</i><sup>2</sup>&nbsp;+&nbsp;4<i>x</i>&nbsp;−&nbsp;70&nbsp;=&nbsp;0</span>, <span class="m"><i>x</i><sup>2</sup>&nbsp;+&nbsp;2<i>x</i>&nbsp;−&nbsp;35&nbsp;=&nbsp;0</span>.</p><p><span class="m"><i>D</i><sub>1</sub>&nbsp;=&nbsp;1&nbsp;+&nbsp;35&nbsp;=&nbsp;36</span>, <span class="m"><i>x</i><sub>1,2</sub>&nbsp;=&nbsp;−1&nbsp;±&nbsp;6</span>, т.е. 5 и <span class="m">−7</span> (отпада).</p><p>Страните са 5 cm и 7 cm, а лицето е <span class="m">5·7&nbsp;=&nbsp;35</span>.</p><p class="ans"><b>Отговор:</b> <span class="m">35&nbsp;cm<sup>2</sup></span></p></div></article>
+<article><h3>Задача 5</h3><p>Жаба скача от пън, висок 1 m, към блато. Височината ѝ над земята (в метри) е <span class="m"><i>h</i>&nbsp;=&nbsp;−<i>x</i><sup>2</sup>&nbsp;+&nbsp;1,5<i>x</i>&nbsp;+&nbsp;1</span>, където <span class="m"><i>x</i></span> е разстоянието в метри от основата на пъна, измерено по земята. На какво разстояние от пъна е жабата, когато е на височина 56,25 cm?</p><svg class="fig" viewBox="0 0 360 236" width="360" role="img" aria-label="Траектория на скока – парабола от височина 1 m"><path d="M20 200H345" stroke="#22201f" stroke-width="2"/><path d="M262 200q42 -14 78 0q-36 16 -78 0z" fill="#7cc4d8"/><rect x="26" y="89.5" width="28" height="110.5" fill="#a9713d" stroke="#6b431c" stroke-width="2"/><polyline points="40.0,89.5 46.1,81.5 52.2,74.0 58.3,67.1 64.4,60.8 70.5,55.0 76.6,49.7 82.7,45.0 88.8,40.9 94.9,37.3 101.0,34.2 107.1,31.8 113.2,29.8 119.3,28.4 125.4,27.6 131.5,27.3 137.6,27.6 143.7,28.4 149.8,29.8 155.9,31.8 162.0,34.2 168.1,37.3 174.2,40.9 180.3,45.0 186.4,49.7 192.5,55.0 198.6,60.8 204.7,67.1 210.8,74.0 216.9,81.5 223.0,89.5 229.1,98.1 235.2,107.2 241.3,116.8 247.4,127.1 253.5,137.8 259.6,149.2 265.7,161.0 271.8,173.5 277.9,186.5 284.0,200.0" fill="none" stroke="#2f6b36" stroke-width="2.6"/><path d="M253.5 200V137.8" stroke="#b3213f" stroke-width="2" stroke-dasharray="5 4"/><circle cx="253.5" cy="137.8" r="7" fill="#2f6b36"/><path d="M40 216H253.5" stroke="#b3213f" stroke-width="2"/><path d="M40 211v10M253.5 211v10" stroke="#b3213f" stroke-width="2"/><g font-family="Georgia,serif" font-size="17"><text x="140" y="233" font-style="italic" fill="#b3213f">x</text><text x="238" y="170" font-style="italic" fill="#b3213f">h</text><text x="28" y="140" fill="#fff" font-size="12">1 m</text></g></svg><div class="wk"><p>Превръщаме в метри: 56,25 cm <span class="m">=&nbsp;0,5625</span> m <span class="m">=&nbsp;<span class="fr"><span>9</span><span>16</span></span></span> m.</p><p><span class="m">−<i>x</i><sup>2</sup>&nbsp;+&nbsp;<span class="fr"><span>3</span><span>2</span></span><i>x</i>&nbsp;+&nbsp;1&nbsp;=&nbsp;<span class="fr"><span>9</span><span>16</span></span></span>. Умножаваме с <span class="m">−16</span> и подреждаме: <span class="m">16<i>x</i><sup>2</sup>&nbsp;−&nbsp;24<i>x</i>&nbsp;−&nbsp;7&nbsp;=&nbsp;0</span>.</p><p><span class="m"><i>k</i>&nbsp;=&nbsp;−12</span>, <span class="m"><i>D</i><sub>1</sub>&nbsp;=&nbsp;144&nbsp;+&nbsp;112&nbsp;=&nbsp;256&nbsp;=&nbsp;16<sup>2</sup></span>, <span class="m"><i>x</i><sub>1,2</sub>&nbsp;=&nbsp;<span class="fr"><span>12&nbsp;±&nbsp;16</span><span>16</span></span></span>, т.е. <span class="m"><i>x</i><sub>1</sub>&nbsp;=&nbsp;<span class="fr"><span>7</span><span>4</span></span></span> и <span class="m"><i>x</i><sub>2</sub>&nbsp;=&nbsp;−<span class="fr"><span>1</span><span>4</span></span></span>.</p><p>Разстоянието е положително, затова <span class="m"><i>x</i><sub>2</sub></span> отпада. <span class="m"><span class="fr"><span>7</span><span>4</span></span>&nbsp;=&nbsp;1,75</span></p><p class="ans"><b>Отговор:</b> 1,75 m</p></div></article>
+</section>
+<section id="uprazhnenie"><h2>Задачи за упражнение</h2>
+<p>Решете задачите самостоятелно и после сравнете с решенията.</p>
+<button type="button" data-all="uprazhnenie">Покажи всички решения</button>
+<article><h3>Задача 6</h3><p>Сборът на две последователни четни числа е със 195 по-малък от квадрата на нечетното число между тях. Намерете нечетното число.</p><details class="sol"><summary>Решение</summary><div><p>Нека нечетното число е <span class="m"><i>n</i></span>. Четните са <span class="m"><i>n</i>&nbsp;−&nbsp;1</span> и <span class="m"><i>n</i>&nbsp;+&nbsp;1</span>, а сборът им е <span class="m">2<i>n</i></span>.</p><p><span class="m">2<i>n</i>&nbsp;=&nbsp;<i>n</i><sup>2</sup>&nbsp;−&nbsp;195</span>, т.е. <span class="m"><i>n</i><sup>2</sup>&nbsp;−&nbsp;2<i>n</i>&nbsp;−&nbsp;195&nbsp;=&nbsp;0</span>.</p><p><span class="m"><i>k</i>&nbsp;=&nbsp;−1</span>, <span class="m"><i>D</i><sub>1</sub>&nbsp;=&nbsp;1&nbsp;+&nbsp;195&nbsp;=&nbsp;196&nbsp;=&nbsp;14<sup>2</sup></span>, <span class="m"><i>n</i><sub>1,2</sub>&nbsp;=&nbsp;1&nbsp;±&nbsp;14</span>, т.е. 15 и <span class="m">−13</span>.</p><p>Четните числа може да са и отрицателни, затова подхождат и двата корена.</p><p>Проверка: <span class="m">14&nbsp;+&nbsp;16&nbsp;=&nbsp;30&nbsp;=&nbsp;225&nbsp;−&nbsp;195</span> и <span class="m">−14&nbsp;−&nbsp;12&nbsp;=&nbsp;−26&nbsp;=&nbsp;169&nbsp;−&nbsp;195</span>.</p><p class="ans"><b>Отговор:</b> 15 или <span class="m">−13</span></p></div></details></article>
+<article><h3>Задача 7</h3><p>Разликата на две естествени числа е 10, а сборът от квадратите им е с 662 по-голям от сбора им. Намерете числата.</p><details class="sol"><summary>Решение</summary><div><p>Нека по-малкото е <span class="m"><i>x</i></span>, а другото <span class="m"><i>x</i>&nbsp;+&nbsp;10</span>: <span class="m"><i>x</i><sup>2</sup>&nbsp;+&nbsp;(<i>x</i>&nbsp;+&nbsp;10)<sup>2</sup>&nbsp;=&nbsp;<i>x</i>&nbsp;+&nbsp;(<i>x</i>&nbsp;+&nbsp;10)&nbsp;+&nbsp;662</span>.</p><p><span class="m">2<i>x</i><sup>2</sup>&nbsp;+&nbsp;20<i>x</i>&nbsp;+&nbsp;100&nbsp;=&nbsp;2<i>x</i>&nbsp;+&nbsp;672</span>, т.е. <span class="m">2<i>x</i><sup>2</sup>&nbsp;+&nbsp;18<i>x</i>&nbsp;−&nbsp;572&nbsp;=&nbsp;0</span>, <span class="m"><i>x</i><sup>2</sup>&nbsp;+&nbsp;9<i>x</i>&nbsp;−&nbsp;286&nbsp;=&nbsp;0</span>.</p><p><span class="m"><i>D</i>&nbsp;=&nbsp;81&nbsp;+&nbsp;1144&nbsp;=&nbsp;1225&nbsp;=&nbsp;35<sup>2</sup></span>, <span class="m"><i>x</i><sub>1,2</sub>&nbsp;=&nbsp;<span class="fr"><span>−9&nbsp;±&nbsp;35</span><span>2</span></span></span>, т.е. 13 и <span class="m">−22</span> (отпада).</p><p>Проверка: <span class="m">169&nbsp;+&nbsp;529&nbsp;=&nbsp;698&nbsp;=&nbsp;36&nbsp;+&nbsp;662</span>.</p><p class="ans"><b>Отговор:</b> 13 и 23</p></div></details></article>
+<article><h3>Задача 8</h3><p>В шахматен турнир всеки участник изиграл по една партия с всеки от останалите. Партиите били общо 190. Колко са участниците?</p><details class="sol"><summary>Решение</summary><div><p>Нека участниците са <span class="m"><i>n</i></span>: <span class="m"><span class="fr"><span><i>n</i>(<i>n</i>&nbsp;−&nbsp;1)</span><span>2</span></span>&nbsp;=&nbsp;190</span>, т.е. <span class="m"><i>n</i><sup>2</sup>&nbsp;−&nbsp;<i>n</i>&nbsp;−&nbsp;380&nbsp;=&nbsp;0</span>.</p><p><span class="m"><i>D</i>&nbsp;=&nbsp;1&nbsp;+&nbsp;1520&nbsp;=&nbsp;1521&nbsp;=&nbsp;39<sup>2</sup></span>, <span class="m"><i>n</i><sub>1,2</sub>&nbsp;=&nbsp;<span class="fr"><span>1&nbsp;±&nbsp;39</span><span>2</span></span></span>, т.е. 20 и <span class="m">−19</span> (отпада).</p><p class="ans"><b>Отговор:</b> 20 участници</p></div></details></article>
+<article><h3>Задача 9</h3><p>В правоъгълен триъгълник височината към хипотенузата я дели на отсечки, които се отнасят както 2 : 3. По-големият катет е <span class="m">2<span class="sq"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12.5L2.4 11L5.4 19L9.9 .6"/></svg><span>15</span></span></span> cm. Намерете хипотенузата.</p><svg class="fig" viewBox="0 0 320 190" width="320" role="img" aria-label="Правоъгълен триъгълник с височина към хипотенузата, отсечки 2x и 3x"><path d="M20 150H280L124 22.6z" fill="#fbeef0" stroke="#22201f" stroke-width="2"/><path d="M124 22.6V150" stroke="#b3213f" stroke-width="2"/><path d="M124 138h12v12" fill="none" stroke="#b3213f"/><g font-family="Georgia,serif" font-size="17" fill="#22201f"><text x="60" y="174">2<tspan font-style="italic">x</tspan></text><text x="190" y="174">3<tspan font-style="italic">x</tspan></text><text x="212" y="78">2√15</text></g></svg><details class="sol"><summary>Решение</summary><div><p>Нека отсечките са <span class="m">2<i>x</i></span> и <span class="m">3<i>x</i></span> cm, <span class="m"><i>x</i>&nbsp;&gt;&nbsp;0</span>. Хипотенузата е <span class="m">5<i>x</i></span>.</p><p>По-големият катет има по-голяма проекция върху хипотенузата, т.е. <span class="m">3<i>x</i></span>.</p><p>Квадратът на катета е произведението на хипотенузата и проекцията му: <span class="m">(2<span class="sq"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12.5L2.4 11L5.4 19L9.9 .6"/></svg><span>15</span></span>)<sup>2</sup>&nbsp;=&nbsp;5<i>x</i>·3<i>x</i></span>.</p><p><span class="m">60&nbsp;=&nbsp;15<i>x</i><sup>2</sup></span>, т.е. <span class="m"><i>x</i><sup>2</sup>&nbsp;=&nbsp;4</span>, <span class="m"><i>x</i>&nbsp;=&nbsp;2</span> (стойността <span class="m">−2</span> отпада).</p><p>Хипотенузата е <span class="m">5·2&nbsp;=&nbsp;10</span>.</p><p class="ans"><b>Отговор:</b> 10 cm</p></div></details></article>
+</section>
+<section id="test"><h2>Тест</h2>
+<p>8 въпроса с по един верен отговор. Всеки верен отговор носи 1 точка.</p>
+<form id="tf"><fieldset data-c="1"><legend><b>1.</b> Сборът от квадратите на две последователни естествени числа е 85. Числата са:</legend><div class="ops"><label><input type="radio" name="q1" id="q10" value="0"><span><b>А)</b> 5 и 6</span></label><label><input type="radio" name="q1" id="q11" value="1"><span><b>Б)</b> 6 и 7</span></label><label><input type="radio" name="q1" id="q12" value="2"><span><b>В)</b> 7 и 8</span></label><label><input type="radio" name="q1" id="q13" value="3"><span><b>Г)</b> 2 и 9</span></label></div><p class="fb" role="status"></p><details class="sol"><summary>Подробно решение</summary><div><p><span class="m"><i>n</i><sup>2</sup>&nbsp;+&nbsp;(<i>n</i>&nbsp;+&nbsp;1)<sup>2</sup>&nbsp;=&nbsp;85</span>, т.е. <span class="m"><i>n</i><sup>2</sup>&nbsp;+&nbsp;<i>n</i>&nbsp;−&nbsp;42&nbsp;=&nbsp;0</span>, корени 6 и <span class="m">−7</span>. Проверка: <span class="m">36&nbsp;+&nbsp;49&nbsp;=&nbsp;85</span>.</p><p class="ans"><b>Отговор:</b> Б) 6 и 7</p></div></details></fieldset>
+<fieldset data-c="2"><legend><b>2.</b> В турнир всеки играе с всеки по веднъж. Мачовете са 45. Отборите са:</legend><div class="ops"><label><input type="radio" name="q2" id="q20" value="0"><span><b>А)</b> 9</span></label><label><input type="radio" name="q2" id="q21" value="1"><span><b>Б)</b> 15</span></label><label><input type="radio" name="q2" id="q22" value="2"><span><b>В)</b> 10</span></label><label><input type="radio" name="q2" id="q23" value="3"><span><b>Г)</b> 45</span></label></div><p class="fb" role="status"></p><details class="sol"><summary>Подробно решение</summary><div><p><span class="m"><span class="fr"><span><i>n</i>(<i>n</i>&nbsp;−&nbsp;1)</span><span>2</span></span>&nbsp;=&nbsp;45</span>, т.е. <span class="m"><i>n</i><sup>2</sup>&nbsp;−&nbsp;<i>n</i>&nbsp;−&nbsp;90&nbsp;=&nbsp;0</span>, корени 10 и <span class="m">−9</span>.</p><p class="ans"><b>Отговор:</b> В) 10</p></div></details></fieldset>
+<fieldset data-c="3"><legend><b>3.</b> Единият катет на правоъгълен триъгълник е с 1 cm по-дълъг от другия, а хипотенузата е 5 cm. Катетите са:</legend><div class="ops"><label><input type="radio" name="q3" id="q30" value="0"><span><b>А)</b> 2 cm и 3 cm</span></label><label><input type="radio" name="q3" id="q31" value="1"><span><b>Б)</b> 4 cm и 5 cm</span></label><label><input type="radio" name="q3" id="q32" value="2"><span><b>В)</b> 1 cm и 2 cm</span></label><label><input type="radio" name="q3" id="q33" value="3"><span><b>Г)</b> 3 cm и 4 cm</span></label></div><p class="fb" role="status"></p><details class="sol"><summary>Подробно решение</summary><div><p><span class="m"><i>x</i><sup>2</sup>&nbsp;+&nbsp;(<i>x</i>&nbsp;+&nbsp;1)<sup>2</sup>&nbsp;=&nbsp;25</span>, т.е. <span class="m"><i>x</i><sup>2</sup>&nbsp;+&nbsp;<i>x</i>&nbsp;−&nbsp;12&nbsp;=&nbsp;0</span>, корени 3 и <span class="m">−4</span>.</p><p class="ans"><b>Отговор:</b> Г) 3 cm и 4 cm</p></div></details></fieldset>
+<fieldset data-c="0"><legend><b>4.</b> Лицето на правоъгълник е <span class="m">54&nbsp;cm<sup>2</sup></span>, а едната му страна е с 3 cm по-малка от другата. Периметърът му е:</legend><div class="ops"><label><input type="radio" name="q4" id="q40" value="0"><span><b>А)</b> 30 cm</span></label><label><input type="radio" name="q4" id="q41" value="1"><span><b>Б)</b> 15 cm</span></label><label><input type="radio" name="q4" id="q42" value="2"><span><b>В)</b> 27 cm</span></label><label><input type="radio" name="q4" id="q43" value="3"><span><b>Г)</b> 54 cm</span></label></div><p class="fb" role="status"></p><details class="sol"><summary>Подробно решение</summary><div><p><span class="m"><i>x</i>(<i>x</i>&nbsp;+&nbsp;3)&nbsp;=&nbsp;54</span>, т.е. <span class="m"><i>x</i><sup>2</sup>&nbsp;+&nbsp;3<i>x</i>&nbsp;−&nbsp;54&nbsp;=&nbsp;0</span>, корени 6 и <span class="m">−9</span>. Страните са 6 cm и 9 cm, а периметърът: <span class="m">2·(6&nbsp;+&nbsp;9)&nbsp;=&nbsp;30</span>.</p><p class="ans"><b>Отговор:</b> А) 30 cm</p></div></details></fieldset>
+<fieldset data-c="2"><legend><b>5.</b> Височината на топка (в метри) след <span class="m"><i>t</i></span> секунди е <span class="m"><i>h</i>&nbsp;=&nbsp;−5<i>t</i><sup>2</sup>&nbsp;+&nbsp;20<i>t</i></span>. Топката е на височина 15 m:</legend><div class="ops"><label><input type="radio" name="q5" id="q50" value="0"><span><b>А)</b> само след 1 s</span></label><label><input type="radio" name="q5" id="q51" value="1"><span><b>Б)</b> само след 3 s</span></label><label><input type="radio" name="q5" id="q52" value="2"><span><b>В)</b> след 1 s и след 3 s</span></label><label><input type="radio" name="q5" id="q53" value="3"><span><b>Г)</b> никога</span></label></div><p class="fb" role="status"></p><details class="sol"><summary>Подробно решение</summary><div><p><span class="m">−5<i>t</i><sup>2</sup>&nbsp;+&nbsp;20<i>t</i>&nbsp;=&nbsp;15</span>, т.е. <span class="m"><i>t</i><sup>2</sup>&nbsp;−&nbsp;4<i>t</i>&nbsp;+&nbsp;3&nbsp;=&nbsp;0</span>, корени 1 и 3. И двата имат смисъл: топката се изкачва, а после пада.</p><p class="ans"><b>Отговор:</b> В) след 1 s и след 3 s</p></div></details></fieldset>
+<fieldset data-c="1"><legend><b>6.</b> Нечетното число <span class="m"><i>n</i></span> е между две последователни четни числа. Тяхното произведение е:</legend><div class="ops"><label><input type="radio" name="q6" id="q60" value="0"><span><b>А)</b> <span class="m"><i>n</i><sup>2</sup></span></span></label><label><input type="radio" name="q6" id="q61" value="1"><span><b>Б)</b> <span class="m"><i>n</i><sup>2</sup>&nbsp;−&nbsp;1</span></span></label><label><input type="radio" name="q6" id="q62" value="2"><span><b>В)</b> <span class="m"><i>n</i><sup>2</sup>&nbsp;+&nbsp;1</span></span></label><label><input type="radio" name="q6" id="q63" value="3"><span><b>Г)</b> <span class="m"><i>n</i><sup>2</sup>&nbsp;−&nbsp;4</span></span></label></div><p class="fb" role="status"></p><details class="sol"><summary>Подробно решение</summary><div><p><span class="m">(<i>n</i>&nbsp;−&nbsp;1)(<i>n</i>&nbsp;+&nbsp;1)&nbsp;=&nbsp;<i>n</i><sup>2</sup>&nbsp;−&nbsp;1</span>.</p><p class="ans"><b>Отговор:</b> Б) <span class="m"><i>n</i><sup>2</sup>&nbsp;−&nbsp;1</span></p></div></details></fieldset>
+<fieldset data-c="0"><legend><b>7.</b> В зала има 180 стола. Редовете са с 3 по-малко от столовете на един ред. Редовете са:</legend><div class="ops"><label><input type="radio" name="q7" id="q70" value="0"><span><b>А)</b> 12</span></label><label><input type="radio" name="q7" id="q71" value="1"><span><b>Б)</b> 15</span></label><label><input type="radio" name="q7" id="q72" value="2"><span><b>В)</b> 18</span></label><label><input type="radio" name="q7" id="q73" value="3"><span><b>Г)</b> 10</span></label></div><p class="fb" role="status"></p><details class="sol"><summary>Подробно решение</summary><div><p>Ако редовете са <span class="m"><i>x</i></span>: <span class="m"><i>x</i>(<i>x</i>&nbsp;+&nbsp;3)&nbsp;=&nbsp;180</span>, т.е. <span class="m"><i>x</i><sup>2</sup>&nbsp;+&nbsp;3<i>x</i>&nbsp;−&nbsp;180&nbsp;=&nbsp;0</span>, корени 12 и <span class="m">−15</span>. Проверка: <span class="m">12·15&nbsp;=&nbsp;180</span>.</p><p class="ans"><b>Отговор:</b> А) 12</p></div></details></fieldset>
+<fieldset data-c="3"><legend><b>8.</b> Колко са страните на изпъкнал многоъгълник с 9 диагонала? (Диагоналите на <span class="m"><i>n</i></span>-ъгълник са <span class="m"><span class="fr"><span><i>n</i>(<i>n</i>&nbsp;−&nbsp;3)</span><span>2</span></span></span>.)</legend><div class="ops"><label><input type="radio" name="q8" id="q80" value="0"><span><b>А)</b> 5</span></label><label><input type="radio" name="q8" id="q81" value="1"><span><b>Б)</b> 9</span></label><label><input type="radio" name="q8" id="q82" value="2"><span><b>В)</b> 3</span></label><label><input type="radio" name="q8" id="q83" value="3"><span><b>Г)</b> 6</span></label></div><p class="fb" role="status"></p><details class="sol"><summary>Подробно решение</summary><div><p><span class="m"><i>n</i>(<i>n</i>&nbsp;−&nbsp;3)&nbsp;=&nbsp;18</span>, т.е. <span class="m"><i>n</i><sup>2</sup>&nbsp;−&nbsp;3<i>n</i>&nbsp;−&nbsp;18&nbsp;=&nbsp;0</span>, корени 6 и <span class="m">−3</span>.</p><p class="ans"><b>Отговор:</b> Г) 6</p></div></details></fieldset>
+<p id="res" role="status"></p>
+<button class="pri" type="submit">Провери теста</button><button type="reset">Започни отначало</button><button type="button" data-all="test">Покажи всички решения</button></form></section>
+</main>
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <div class="sf-logo" aria-hidden="true">∑</div>
+        <div class="sf-brand-text">
+          <div class="sf-name">Мат Зона</div>
+          <div class="sf-tagline">Образователен портал по математика</div>
+        </div>
+      </div>
+      <ul class="sf-links" aria-label="Навигация във футъра">
+        <li><a href="../index.html">Начало</a></li>
+        <li><a href="../7-klas/index.html">7. клас</a></li>
+        <li><a href="../8-klas/index.html">8. клас</a></li>
+        <li><a href="../9-klas/index.html">9. клас</a></li>
+        <li><a href="../10-klas/index.html">10. клас</a></li>
+        <li><a href="../11-klas/index.html">11. клас</a></li>
+        <li><a href="../igri/index.html">Математически игри</a></li>
+      </ul>
+    </div>
+    <div class="sf-copy">© 2026 Даниела Петрова · Учебни материали с образователна цел</div>
+  </div>
+</footer>
+<script>{
+const f=document.getElementById('tf'),res=document.getElementById('res'),fs=[...f.querySelectorAll('fieldset')];
+const clear=()=>{res.textContent='';fs.forEach(s=>{s.querySelector('.fb').textContent='';s.querySelectorAll('label').forEach(l=>l.className='')})};
+f.addEventListener('submit',e=>{e.preventDefault();clear();let n=0,miss=0;
+ fs.forEach(s=>{const c=s.querySelector('input:checked'),fb=s.querySelector('.fb');
+  if(!c){miss++;fb.textContent='Няма избран отговор.';return}
+  const ok=c.value===s.dataset.c;if(ok)n++;
+  c.closest('label').className=ok?'ok':'no';fb.textContent=ok?'Вярно.':'Грешно. Вижте подробното решение.'});
+ res.textContent=`Резултат: ${n} от ${fs.length} точки`+(miss?`, без отговор: ${miss}`:'')});
+f.addEventListener('change',e=>{if(e.target.type==='radio'){const s=e.target.closest('fieldset');s.querySelector('.fb').textContent='';s.querySelectorAll('label').forEach(l=>l.className='');res.textContent=''}});
+const btns=[...document.querySelectorAll('[data-all]')];
+const sync=b=>{const d=[...document.querySelectorAll('#'+b.dataset.all+' details')];const all=d.every(x=>x.open);b.textContent=all?'Скрий всички решения':'Покажи всички решения';return[d,all]};
+btns.forEach(b=>{b.addEventListener('click',()=>{const[d,all]=sync(b);d.forEach(x=>x.open=!all);sync(b)});
+ document.querySelectorAll('#'+b.dataset.all+' details').forEach(x=>x.addEventListener('toggle',()=>sync(b)))});
+f.addEventListener('reset',()=>{clear();document.querySelectorAll('#test details').forEach(x=>x.open=false)});
+}</script>
+<script src="../urok.js?v=20261220" defer></script>
+<script src="../totop.js?v=20261215" defer></script>
+</body>
+</html>
