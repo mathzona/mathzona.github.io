@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="bg"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Задачи за самоконтрол – окръжност – урок за 8 клас</title>
+<style>
+:root{--ink:#22201f;--mut:#655f5c;--red:#b3213f;--blue:#1f5f99;--green:#2f6b36;--line:#ddd6d2;--yel:#fff3c4;--pink:#fbeef0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+main{padding:0 18px}
+h1{text-align:center;text-wrap:balance;font-size:clamp(28px,5.5vw,42px);line-height:1.15;margin:0 0 8px}
+h2{font-size:28px;line-height:1.2;margin:52px 0 14px;padding-bottom:8px;border-bottom:3px solid var(--red)}
+h3{font-size:20px;margin:30px 0 8px;color:var(--red)}
+p{margin:8px 0}
+a{color:var(--red);padding:6px 0}
+.m{font-family:"Cambria Math",Cambria,"Times New Roman",Georgia,serif;font-size:1.12em;white-space:nowrap}
+.m i{padding-right:.04em}
+sup,sub{font-size:.68em;line-height:0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;font-size:.88em;margin:0 .15em}
+.fr>span{padding:0 .25em}.fr>span+span{border-top:1.3px solid;padding-top:.08em}
+.sq{display:inline-flex;vertical-align:middle;align-items:stretch;margin:0 .06em;line-height:1.2}
+.sq>svg{width:.55em;flex:none;overflow:visible}
+.sq path{fill:none;stroke:currentColor;stroke-width:1.3px;vector-effect:non-scaling-stroke}
+.sq>span{border-top:1.3px solid;padding:.08em .12em 0 .08em;display:inline-block}
+.def{background:var(--yel);padding:14px 18px;border-radius:8px;margin:16px 0}
+.rem{border:2px dashed var(--red);border-radius:10px;padding:14px 18px;margin:22px 0}
+.tri{text-align:center;padding:16px 10px;border:1px solid var(--line);border-radius:10px;margin:18px 0}
+.tri>.m{font-size:34px}
+.bp+sup{position:relative;top:-.9em}
+.bp{font-size:2em;line-height:.5;vertical-align:middle;font-weight:300;display:inline-block;transform:translateY(-.06em)}
+.tri div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;font-size:15px;line-height:1.35;margin-top:8px}
+.tri b{display:block}
+.ca{color:var(--red)}.cb{color:var(--blue)}.cc{color:var(--green)}
+.tri>.m .ca,.tri>.m .cb,.tri>.m .cc{font-weight:700}
+table{width:100%;border-collapse:collapse;margin:16px 0}
+th,td{border:1px solid #cdb96b;padding:9px 10px;text-align:left;vertical-align:middle}
+th{background:#f6dd7a}td{background:#fffbea}
+.it{border-top:1px solid var(--line);padding:12px 0}
+.q{font-size:1.06em;margin:0}
+.wk{background:#faf8f7;border-radius:8px;padding:8px 16px;margin-top:8px}
+.ans{color:var(--green)}
+.warn{background:var(--pink);border-radius:6px;padding:8px 12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;align-items:start}
+button,summary{font-family:inherit;font-size:16px;font-weight:600;cursor:pointer}
+button{background:#fff;color:var(--red);border:2px solid var(--red);border-radius:8px;min-height:44px;padding:8px 16px;margin:4px 8px 4px 0}
+button.pri{background:var(--red);color:#fff}
+summary{color:var(--red);padding:9px 0;width:max-content;max-width:100%}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.sol>div{background:#faf8f7;border-radius:8px;padding:8px 14px}
+fieldset{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:16px 0}
+legend{float:left;width:100%;padding:0;margin-bottom:8px}
+.ops{clear:both;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+label{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-height:48px;cursor:pointer}
+input{width:20px;height:20px;accent-color:var(--red);flex:none;margin:0}
+label:has(:checked){border-color:var(--red)}
+label.ok{background:#e8f4e8;border-color:var(--green)}label.no{background:var(--pink);border-color:var(--red)}
+.fb{font-weight:600;margin:8px 0 0}.fb:empty{display:none}
+#res{font-size:20px;font-weight:700}
+main{padding-bottom:60px}
+.fbx{text-align:center;padding:18px 10px;border:2px solid var(--red);border-radius:12px;margin:18px 0;background:#fff}
+.fbx>.m{font-size:30px}
+.fbx p{margin:4px 0;color:var(--mut);font-size:15px}
+.eq{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.note{border:1px solid var(--ink);border-radius:6px;padding:6px 12px;font-size:15px;display:inline-block;margin:6px 0}
+.st td:first-child{text-align:center;font-weight:700;width:2.2em}
+.st td:last-child{background:#eef5fb}.st th:last-child{background:#cfe2f3}
+.fig{display:block;max-width:100%;height:auto;margin:12px auto}
+.flow{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;margin:18px 0}
+.flow>span{border:2px solid var(--line);background:#fffbea;border-radius:10px;padding:8px 16px;max-width:100%}
+.flow>b{color:var(--red);font-size:15px}
+ul{padding-left:22px}
+@media(max-width:480px){.urok .t7{font-size:11.5px}.urok .tsc .t7 :is(th,td){padding:6px 3px;text-align:center}}
+.figs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 34px;margin:14px 0}.figs figure{margin:0;text-align:center;font-size:15px}.figs .fig{margin:0 auto 4px}
+.arc{display:inline-block;line-height:1.15;border-top:1.4px solid;border-radius:50%/.42em .42em 0 0;padding:.12em .12em 0;margin:0 .04em}
+@media(max-width:620px){.fbx>.m{font-size:23px}.grid,.ops{grid-template-columns:minmax(0,1fr)}table{font-size:14px}th,td{padding:7px 6px}}
+@media print{button{display:none}.it,fieldset{break-inside:avoid}}
+</style>
+<link rel="stylesheet" href="../footer.css?v=20261126m">
+<link rel="stylesheet" href="../urok.css?v=20261220b">
+</head>
+<body>
+<div class="bg" id="bg" aria-hidden="true" data-sym='["k(O", " r)", "OA = 6 < 7", "OM = 2r", "AM = AB", "∢AMO = 30°", "P = 16 cm", "P = 18 cm", "∢DBC = 50°", "∢AMC = 35°", "∢AMN = 120°", "∢CMN = 30°", "дъга BC = 80°", "½(150° − 80°)", "диаметър AC", "∢AMC = 90°", "MA = MB", "60°", "OPBM"]'></div>
+<main class="urok">
+<nav class="snav" aria-label="Главно меню">
+  <a href="../index.html">Начало</a>
+  <a href="index.html">8. клас</a>
+</nav>
+<h1 style="text-align: center;">Задачи за самоконтрол – окръжност</h1>
+<nav class="tnav" aria-label="Съдържание на урока">
+<a href="#test">Тест</a><a href="#kratki">Задачи 5–6</a><a href="#obosnovani">Задача 7</a>
+</nav>
+<p>Задачите проверяват знанията за окръжност, допирателни, хорди и ъгли, свързани с окръжност. Решете ги самостоятелно и чак тогава отворете подробните решения.</p><section id="test"><h2>Тест (задачи 1–4)</h2>
+<p>Изберете верния отговор на всяка задача. Всеки верен отговор носи 1 точка.</p>
+<form id="tf"><fieldset data-c="1"><legend><b>1.</b> Точка <span class="m"><i>A</i></span> е на разстояние 6 cm от центъра <span class="m"><i>O</i></span> на окръжността <span class="m"><i>k</i>(<i>O</i>;&nbsp;7&nbsp;cm)</span>. През <span class="m"><i>A</i></span> е построена права <span class="m"><i>p</i></span>, перпендикулярна на <span class="m"><i>O</i><i>A</i></span>. Правата <span class="m"><i>p</i></span>:</legend><div class="ops"><label><input type="radio" name="q1" id="q10" value="0"><span><b>А)</b> минава през точка <span class="m"><i>O</i></span></span></label><label><input type="radio" name="q1" id="q11" value="1"><span><b>Б)</b> пресича окръжността <span class="m"><i>k</i></span> в две точки</span></label><label><input type="radio" name="q1" id="q12" value="2"><span><b>В)</b> е допирателна към окръжността <span class="m"><i>k</i></span></span></label><label><input type="radio" name="q1" id="q13" value="3"><span><b>Г)</b> няма общи точки с <span class="m"><i>k</i></span></span></label></div><p class="fb" role="status"></p><details class="sol"><summary>Подробно решение</summary><div><p><span class="m"><i>O</i><i>A</i>&nbsp;⊥&nbsp;<i>p</i></span>, т.е. разстоянието от <span class="m"><i>O</i></span> до <span class="m"><i>p</i></span> е 6 cm. <span class="m">6&nbsp;&lt;&nbsp;7</span>, следователно правата е секуща.</p><p class="ans"><b>Отговор:</b> Б) пресича окръжността <span class="m"><i>k</i></span> в две точки</p></div></details></fieldset>
+<fieldset data-c="2"><legend><b>2.</b> <span class="m"><i>M</i><i>A</i></span> и <span class="m"><i>M</i><i>B</i></span> са допирателни към окръжност с център <span class="m"><i>O</i></span> и <span class="m"><i>O</i><i>A</i>&nbsp;+&nbsp;<i>O</i><i>B</i>&nbsp;=&nbsp;<i>O</i><i>M</i></span>. Тогава: <svg class="fig" viewBox="-88 -105 278 209" width="278" role="img" aria-label="Допирателни MA и MB от точка M"><g fill="none" stroke-linecap="round"><circle cx="0.0" cy="0.0" r="80.0" fill="none" stroke="#1f5f99" stroke-width="2"/><path d="M160.0 -0.0L15.8 -83.3" stroke="#2f6b36" stroke-width="2.2"/><path d="M160.0 -0.0L15.8 83.3" stroke="#2f6b36" stroke-width="2.2"/><path d="M0.0 0.0L40.0 -69.3" stroke="#22201f" stroke-width="2"/><path d="M0.0 0.0L40.0 69.3" stroke="#22201f" stroke-width="2"/><path d="M0.0 0.0L160.0 0.0" stroke="#b3213f" stroke-width="2"/><path d="M40.0 -69.3L40.0 69.3" stroke="#22201f" stroke-width="2"/><path d="M52.8 -0.0A12.8 12.8 0 0 0 40.0 -12.8" fill="none" stroke="#b3213f" stroke-width="1.8"/><path d="M32.8 -56.8A14.4 14.4 0 0 0 52.5 -62.1" fill="none" stroke="#b3213f" stroke-width="1.8"/><path d="M52.5 62.1A14.4 14.4 0 0 0 32.8 56.8" fill="none" stroke="#b3213f" stroke-width="1.8"/></g><g font-family="Georgia,'Times New Roman',serif"><circle cx="45.0" cy="-5.0" r="1.8" fill="#b3213f"/><circle cx="42.0" cy="-61.6" r="1.8" fill="#b3213f"/><circle cx="42.0" cy="61.6" r="1.8" fill="#b3213f"/><circle cx="0.0" cy="0.0" r="3.6" fill="#22201f"/><text x="-16.8" y="6.1" font-size="18" fill="#22201f" text-anchor="middle" font-style="italic">O</text><circle cx="40.0" cy="-69.3" r="3.6" fill="#22201f"/><text x="42.9" y="-79.7" font-size="18" fill="#22201f" text-anchor="middle" font-style="italic">A</text><circle cx="40.0" cy="69.3" r="3.6" fill="#22201f"/><text x="42.9" y="91.9" font-size="18" fill="#22201f" text-anchor="middle" font-style="italic">B</text><circle cx="160.0" cy="0.0" r="3.6" fill="#22201f"/><text x="176.8" y="6.1" font-size="18" fill="#22201f" text-anchor="middle" font-style="italic">M</text></g></svg></legend><div class="ops"><label><input type="radio" name="q2" id="q20" value="0"><span><b>А)</b> <span class="m"><i>A</i><i>M</i>&nbsp;&lt;&nbsp;<i>A</i><i>B</i></span></span></label><label><input type="radio" name="q2" id="q21" value="1"><span><b>Б)</b> <span class="m"><i>A</i><i>M</i>&nbsp;&gt;&nbsp;<i>A</i><i>B</i></span></span></label><label><input type="radio" name="q2" id="q22" value="2"><span><b>В)</b> <span class="m"><i>A</i><i>M</i>&nbsp;=&nbsp;<i>A</i><i>B</i></span></span></label><label><input type="radio" name="q2" id="q23" value="3"><span><b>Г)</b> <span class="m"><i>A</i><i>M</i>&nbsp;=&nbsp;2<i>O</i><i>A</i></span></span></label></div><p class="fb" role="status"></p><details class="sol"><summary>Подробно решение</summary><div><p><span class="m"><i>O</i><i>M</i>&nbsp;=&nbsp;2<i>O</i><i>A</i></span>. В правоъгълния триъгълник <span class="m"><i>O</i><i>A</i><i>M</i></span> катетът <span class="m"><i>O</i><i>A</i></span> е половината от хипотенузата, затова <span class="m">∢<i>A</i><i>M</i><i>O</i>&nbsp;=&nbsp;30°</span>.</p><p><span class="m">∢<i>A</i><i>M</i><i>B</i></span> е <span class="m">2·30°&nbsp;=&nbsp;60°</span> и <span class="m"><i>A</i><i>M</i>&nbsp;=&nbsp;<i>B</i><i>M</i></span>. Триъгълникът <span class="m"><i>A</i><i>B</i><i>M</i></span> е равностранен, т.е. <span class="m"><i>A</i><i>M</i>&nbsp;=&nbsp;<i>A</i><i>B</i></span>.</p><p class="ans"><b>Отговор:</b> В) <span class="m"><i>A</i><i>M</i>&nbsp;=&nbsp;<i>A</i><i>B</i></span></p></div></details></fieldset>
+<fieldset data-c="2"><legend><b>3.</b> В окръжността <span class="m"><i>k</i>(<i>O</i>;&nbsp;4&nbsp;cm)</span> са дадени хордите <span class="m"><i>A</i><i>B</i></span> и <span class="m"><i>B</i><i>C</i></span> и <span class="m"><span class="arc"><i>A</i><i>B</i></span>&nbsp;=&nbsp;<span class="arc"><i>B</i><i>C</i></span>&nbsp;=&nbsp;60°</span>. Периметърът на четириъгълника <span class="m"><i>O</i><i>C</i><i>B</i><i>A</i></span> е:</legend><div class="ops"><label><input type="radio" name="q3" id="q30" value="0"><span><b>А)</b> 8 cm</span></label><label><input type="radio" name="q3" id="q31" value="1"><span><b>Б)</b> 12 cm</span></label><label><input type="radio" name="q3" id="q32" value="2"><span><b>В)</b> 16 cm</span></label><label><input type="radio" name="q3" id="q33" value="3"><span><b>Г)</b> 20 cm</span></label></div><p class="fb" role="status"></p><details class="sol"><summary>Подробно решение</summary><div><p>Триъгълниците <span class="m"><i>O</i><i>A</i><i>B</i></span> и <span class="m"><i>O</i><i>B</i><i>C</i></span> са равностранни, т.е. <span class="m"><i>A</i><i>B</i>&nbsp;=&nbsp;<i>B</i><i>C</i>&nbsp;=&nbsp;4</span> cm. И четирите страни са по 4 cm: <span class="m">4·4&nbsp;=&nbsp;16</span>.</p><p class="ans"><b>Отговор:</b> В) 16 cm</p></div></details></fieldset>
+<fieldset data-c="0"><legend><b>4.</b> Хордите <span class="m"><i>A</i><i>B</i>&nbsp;=&nbsp;10</span> cm и <span class="m"><i>B</i><i>C</i>&nbsp;=&nbsp;8</span> cm в окръжност с център <span class="m"><i>O</i></span> са перпендикулярни. <span class="m"><i>O</i><i>M</i></span> и <span class="m"><i>O</i><i>P</i></span> са разстоянията от <span class="m"><i>O</i></span> съответно до <span class="m"><i>A</i><i>B</i></span> и <span class="m"><i>B</i><i>C</i></span>. Периметърът на <span class="m"><i>O</i><i>P</i><i>B</i><i>M</i></span> е:</legend><div class="ops"><label><input type="radio" name="q4" id="q40" value="0"><span><b>А)</b> 18 cm</span></label><label><input type="radio" name="q4" id="q41" value="1"><span><b>Б)</b> 15 cm</span></label><label><input type="radio" name="q4" id="q42" value="2"><span><b>В)</b> 12 cm</span></label><label><input type="radio" name="q4" id="q43" value="3"><span><b>Г)</b> 9 cm</span></label></div><p class="fb" role="status"></p><details class="sol"><summary>Подробно решение</summary><div><p><span class="m"><i>O</i><i>P</i><i>B</i><i>M</i></span> има три прави ъгъла (при <span class="m"><i>M</i></span>, <span class="m"><i>B</i></span> и <span class="m"><i>P</i></span>), т.е. е правоъгълник.</p><p><span class="m"><i>M</i></span> и <span class="m"><i>P</i></span> са средите на хордите: <span class="m"><i>M</i><i>B</i>&nbsp;=&nbsp;5</span> cm, <span class="m"><i>B</i><i>P</i>&nbsp;=&nbsp;4</span> cm. Периметърът е <span class="m">2·(5&nbsp;+&nbsp;4)&nbsp;=&nbsp;18</span>.</p><p class="ans"><b>Отговор:</b> А) 18 cm</p></div></details></fieldset>
+<p id="res" role="status"></p>
+<button class="pri" type="submit">Провери теста</button><button type="reset">Започни отначало</button><button type="button" data-all="test">Покажи всички решения</button></form></section>
+<section id="kratki"><h2>Задачи 5–6 (кратък отговор)</h2>
+<button type="button" data-all="kratki">Покажи всички решения</button>
+<article><h3>Задача 5</h3><p>Хордите <span class="m"><i>A</i><i>B</i></span> и <span class="m"><i>A</i><i>D</i></span> в окръжност са перпендикулярни. Точка <span class="m"><i>C</i></span> е от дъгата <span class="m"><span class="arc"><i>B</i><i>D</i></span></span>, която не съдържа <span class="m"><i>A</i></span>, и <span class="m">∢<i>C</i><i>A</i><i>B</i>&nbsp;=&nbsp;40°</span>. Намерете <span class="m">∢<i>D</i><i>B</i><i>C</i></span>.</p><details class="sol"><summary>Решение</summary><div><p>Лъчът <span class="m"><i>A</i><i>C</i></span> е между лъчите <span class="m"><i>A</i><i>B</i></span> и <span class="m"><i>A</i><i>D</i></span>, затова <span class="m">∢<i>D</i><i>A</i><i>C</i></span> е <span class="m">90°&nbsp;−&nbsp;40°&nbsp;=&nbsp;50°</span>.</p><p><span class="m">∢<i>D</i><i>B</i><i>C</i></span> и <span class="m">∢<i>D</i><i>A</i><i>C</i></span> са вписани и съответстват на една и съща дъга <span class="m"><span class="arc"><i>D</i><i>C</i></span></span>, т.е. са равни.</p><p class="ans"><b>Отговор:</b> <span class="m">∢<i>D</i><i>B</i><i>C</i>&nbsp;=&nbsp;50°</span></p></div></details></article>
+<article><h3>Задача 6</h3><p>Правата <span class="m"><i>C</i><i>M</i></span> е допирателна към окръжността <span class="m"><i>k</i></span>, а секущата през <span class="m"><i>M</i></span> я пресича в <span class="m"><i>A</i></span> и <span class="m"><i>B</i></span>. Намерете <span class="m">∢<i>A</i><i>M</i><i>C</i></span>, ако <span class="m">∢<i>B</i><i>C</i><i>M</i>&nbsp;=&nbsp;40°</span> и <span class="m"><span class="arc"><i>A</i><i>B</i></span>&nbsp;=&nbsp;130°</span>.</p><svg class="fig" viewBox="-79 -101 275 199" width="275" role="img" aria-label="Допирателна CM и секуща ABM"><g fill="none" stroke-linecap="round"><circle cx="0.0" cy="0.0" r="70.0" fill="none" stroke="#1f5f99" stroke-width="2"/><path d="M-53.6 45.0A70.0 70.0 0 0 0 68.9 12.2" fill="none" stroke="#b3213f" stroke-width="3.4"/><path d="M166.3 -13.9L-2.4 -75.4" stroke="#2f6b36" stroke-width="2.2"/><path d="M-53.6 45.0L166.3 -13.9" stroke="#22201f" stroke-width="2.2"/><path d="M68.9 12.2L23.9 -65.8" stroke="#22201f" stroke-width="2.2"/><path d="M33.4 -49.4A18.9 18.9 0 0 0 41.7 -59.3" fill="none" stroke="#1f5f99" stroke-width="1.8"/></g><g font-family="Georgia,'Times New Roman',serif"><text x="50.0" y="-38.8" font-size="15" fill="#1f5f99" text-anchor="middle">40°</text><circle cx="-53.6" cy="45.0" r="3.6" fill="#22201f"/><text x="-66.5" y="61.9" font-size="18" fill="#22201f" text-anchor="middle" font-style="italic">A</text><circle cx="68.9" cy="12.2" r="3.6" fill="#22201f"/><text x="76.0" y="33.5" font-size="18" fill="#22201f" text-anchor="middle" font-style="italic">B</text><circle cx="23.9" cy="-65.8" r="3.6" fill="#22201f"/><text x="25.4" y="-76.4" font-size="18" fill="#22201f" text-anchor="middle" font-style="italic">C</text><circle cx="166.3" cy="-13.9" r="3.6" fill="#22201f"/><text x="183.1" y="-7.8" font-size="18" fill="#22201f" text-anchor="middle" font-style="italic">M</text><text x="21.7" y="86.2" font-size="15" fill="#b3213f" text-anchor="middle">130°</text></g></svg><details class="sol"><summary>Решение</summary><div><p><span class="m">∢<i>B</i><i>C</i><i>M</i></span> е периферен, затова <span class="m"><span class="arc"><i>B</i><i>C</i></span></span> е <span class="m">2·40°&nbsp;=&nbsp;80°</span>.</p><p>Третата дъга <span class="m"><span class="arc"><i>A</i><i>C</i></span></span> е <span class="m">360°&nbsp;−&nbsp;130°&nbsp;−&nbsp;80°&nbsp;=&nbsp;150°</span>.</p><p>Върхът <span class="m"><i>M</i></span> е извън окръжността: <span class="m"><span class="fr"><span>150°&nbsp;−&nbsp;80°</span><span>2</span></span>&nbsp;=&nbsp;35°</span>.</p><p class="ans"><b>Отговор:</b> <span class="m">∢<i>A</i><i>M</i><i>C</i>&nbsp;=&nbsp;35°</span></p></div></details></article>
+</section>
+<section id="obosnovani"><h2>Задача 7 (обосновано решение)</h2>
+<button type="button" data-all="obosnovani">Покажи всички решения</button>
+<article><h3>Задача 7</h3><p>Окръжност с диаметър страната <span class="m"><i>A</i><i>C</i></span> на триъгълника <span class="m"><i>A</i><i>B</i><i>C</i></span> пресича страните <span class="m"><i>A</i><i>B</i></span> и <span class="m"><i>B</i><i>C</i></span> съответно в точките <span class="m"><i>M</i></span> и <span class="m"><i>N</i></span>. Дадено е <span class="m">∢<i>B</i><i>A</i><i>C</i>&nbsp;=&nbsp;70°</span> и <span class="m">∢<i>A</i><i>B</i><i>C</i>&nbsp;=&nbsp;50°</span>. Намерете:</p><svg class="fig" viewBox="-59 -182 265 217" width="265" role="img" aria-label="Окръжност с диаметър AC пресича AB в M и BC в N"><g fill="none" stroke-linecap="round"><circle cx="26.7" cy="-73.3" r="78.0" fill="none" stroke="#1f5f99" stroke-width="2"/><polygon points="0.0,0.0 176.4,0.0 53.4,-146.6" fill="none" stroke="#22201f" stroke-width="2" stroke-linejoin="round"/><path d="M53.4 -146.6L53.4 0.0" stroke="#2f6b36" stroke-width="2"/><path d="M53.4 0.0L103.5 -86.8" stroke="#b3213f" stroke-width="2.4"/></g><g font-family="Georgia,'Times New Roman',serif"><circle cx="26.7" cy="-73.3" r="3.6" fill="#22201f"/><text x="11.3" y="-72.8" font-size="18" fill="#22201f" text-anchor="middle" font-style="italic">O</text><circle cx="0.0" cy="0.0" r="3.6" fill="#22201f"/><text x="-13.4" y="15.5" font-size="18" fill="#22201f" text-anchor="middle" font-style="italic">A</text><circle cx="176.4" cy="0.0" r="3.6" fill="#22201f"/><text x="192.7" y="6.1" font-size="18" fill="#22201f" text-anchor="middle" font-style="italic">B</text><circle cx="53.4" cy="-146.6" r="3.6" fill="#22201f"/><text x="56.2" y="-156.6" font-size="18" fill="#22201f" text-anchor="middle" font-style="italic">C</text><circle cx="53.4" cy="0.0" r="3.6" fill="#22201f"/><text x="53.4" y="22.5" font-size="18" fill="#22201f" text-anchor="middle" font-style="italic">M</text><circle cx="103.5" cy="-86.8" r="3.6" fill="#22201f"/><text x="116.0" y="-91.2" font-size="18" fill="#22201f" text-anchor="middle" font-style="italic">N</text></g></svg><div class="grid"><div class="it"><p class="q"><b>а)</b> <span class="m">∢<i>A</i><i>M</i><i>N</i></span></p><details class="sol"><summary>Решение</summary><div><p>От триъгълника <span class="m"><i>A</i><i>B</i><i>C</i></span>: <span class="m">∢<i>A</i><i>C</i><i>B</i></span> е <span class="m">180°&nbsp;−&nbsp;70°&nbsp;−&nbsp;50°&nbsp;=&nbsp;60°</span>.</p><p><span class="m">∢<i>A</i><i>C</i><i>N</i>&nbsp;=&nbsp;∢<i>A</i><i>C</i><i>B</i>&nbsp;=&nbsp;60°</span> е вписан и съответства на дъгата <span class="m"><span class="arc"><i>A</i><i>M</i><i>N</i></span></span>, т.е. тя е <span class="m">2·60°&nbsp;=&nbsp;120°</span>.</p><p><span class="m">∢<i>A</i><i>M</i><i>N</i></span> е вписан и съответства на другата дъга с краища <span class="m"><i>A</i></span> и <span class="m"><i>N</i></span>: <span class="m">360°&nbsp;−&nbsp;120°&nbsp;=&nbsp;240°</span>, а <span class="m"><span class="fr"><span>240°</span><span>2</span></span>&nbsp;=&nbsp;120°</span>.</p><p class="ans"><b>Отговор:</b> <span class="m">∢<i>A</i><i>M</i><i>N</i>&nbsp;=&nbsp;120°</span></p></div></details></div><div class="it"><p class="q"><b>б)</b> <span class="m">∢<i>C</i><i>M</i><i>N</i></span></p><details class="sol"><summary>Решение</summary><div><p><span class="m"><i>A</i><i>C</i></span> е диаметър, затова <span class="m">∢<i>A</i><i>M</i><i>C</i>&nbsp;=&nbsp;90°</span>.</p><p>Лъчът <span class="m"><i>M</i><i>C</i></span> е между лъчите <span class="m"><i>M</i><i>A</i></span> и <span class="m"><i>M</i><i>N</i></span>: <span class="m">120°&nbsp;−&nbsp;90°&nbsp;=&nbsp;30°</span>.</p><p class="ans"><b>Отговор:</b> <span class="m">∢<i>C</i><i>M</i><i>N</i>&nbsp;=&nbsp;30°</span></p></div></details></div></div></article>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <div class="sf-logo" aria-hidden="true">∑</div>
+        <div class="sf-brand-text">
+          <div class="sf-name">Мат Зона</div>
+          <div class="sf-tagline">Образователен портал по математика</div>
+        </div>
+      </div>
+      <ul class="sf-links" aria-label="Навигация във футъра">
+        <li><a href="../index.html">Начало</a></li>
+        <li><a href="../7-klas/index.html">7. клас</a></li>
+        <li><a href="../8-klas/index.html">8. клас</a></li>
+        <li><a href="../9-klas/index.html">9. клас</a></li>
+        <li><a href="../10-klas/index.html">10. клас</a></li>
+        <li><a href="../11-klas/index.html">11. клас</a></li>
+        <li><a href="../igri/index.html">Математически игри</a></li>
+      </ul>
+    </div>
+    <div class="sf-copy">© 2026 Даниела Петрова · Учебни материали с образователна цел</div>
+  </div>
+</footer>
+<script>{
+const f=document.getElementById('tf'),res=document.getElementById('res'),fs=[...f.querySelectorAll('fieldset')];
+const clear=()=>{res.textContent='';fs.forEach(s=>{s.querySelector('.fb').textContent='';s.querySelectorAll('label').forEach(l=>l.className='')})};
+f.addEventListener('submit',e=>{e.preventDefault();clear();let n=0,miss=0;
+ fs.forEach(s=>{const c=s.querySelector('input:checked'),fb=s.querySelector('.fb');
+  if(!c){miss++;fb.textContent='Няма избран отговор.';return}
+  const ok=c.value===s.dataset.c;if(ok)n++;
+  c.closest('label').className=ok?'ok':'no';fb.textContent=ok?'Вярно.':'Грешно. Вижте подробното решение.'});
+ res.textContent=`Резултат: ${n} от ${fs.length} точки`+(miss?`, без отговор: ${miss}`:'')});
+f.addEventListener('change',e=>{if(e.target.type==='radio'){const s=e.target.closest('fieldset');s.querySelector('.fb').textContent='';s.querySelectorAll('label').forEach(l=>l.className='');res.textContent=''}});
+const btns=[...document.querySelectorAll('[data-all]')];
+const sync=b=>{const d=[...document.querySelectorAll('#'+b.dataset.all+' details')];const all=d.every(x=>x.open);b.textContent=all?'Скрий всички решения':'Покажи всички решения';return[d,all]};
+btns.forEach(b=>{b.addEventListener('click',()=>{const[d,all]=sync(b);d.forEach(x=>x.open=!all);sync(b)});
+ document.querySelectorAll('#'+b.dataset.all+' details').forEach(x=>x.addEventListener('toggle',()=>sync(b)))});
+f.addEventListener('reset',()=>{clear();document.querySelectorAll('#test details').forEach(x=>x.open=false)});
+}</script>
+<script src="../urok.js?v=20261220" defer></script>
+<script src="../totop.js?v=20261215" defer></script>
+</body>
+</html>
