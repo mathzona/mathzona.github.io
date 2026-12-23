@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="bg"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Задачи за самоконтрол – вписани и описани многоъгълници – урок за 8 клас</title>
+<style>
+:root{--ink:#22201f;--mut:#655f5c;--red:#b3213f;--blue:#1f5f99;--green:#2f6b36;--line:#ddd6d2;--yel:#fff3c4;--pink:#fbeef0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+main{padding:0 18px}
+h1{text-align:center;text-wrap:balance;font-size:clamp(28px,5.5vw,42px);line-height:1.15;margin:0 0 8px}
+h2{font-size:28px;line-height:1.2;margin:52px 0 14px;padding-bottom:8px;border-bottom:3px solid var(--red)}
+h3{font-size:20px;margin:30px 0 8px;color:var(--red)}
+p{margin:8px 0}
+a{color:var(--red);padding:6px 0}
+.m{font-family:"Cambria Math",Cambria,"Times New Roman",Georgia,serif;font-size:1.12em;white-space:nowrap}
+.m i{padding-right:.04em}
+sup,sub{font-size:.68em;line-height:0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;font-size:.88em;margin:0 .15em}
+.fr>span{padding:0 .25em}.fr>span+span{border-top:1.3px solid;padding-top:.08em}
+.sq{display:inline-flex;vertical-align:middle;align-items:stretch;margin:0 .06em;line-height:1.2}
+.sq>svg{width:.55em;flex:none;overflow:visible}
+.sq path{fill:none;stroke:currentColor;stroke-width:1.3px;vector-effect:non-scaling-stroke}
+.sq>span{border-top:1.3px solid;padding:.08em .12em 0 .08em;display:inline-block}
+.def{background:var(--yel);padding:14px 18px;border-radius:8px;margin:16px 0}
+.rem{border:2px dashed var(--red);border-radius:10px;padding:14px 18px;margin:22px 0}
+.tri{text-align:center;padding:16px 10px;border:1px solid var(--line);border-radius:10px;margin:18px 0}
+.tri>.m{font-size:34px}
+.bp+sup{position:relative;top:-.9em}
+.bp{font-size:2em;line-height:.5;vertical-align:middle;font-weight:300;display:inline-block;transform:translateY(-.06em)}
+.tri div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;font-size:15px;line-height:1.35;margin-top:8px}
+.tri b{display:block}
+.ca{color:var(--red)}.cb{color:var(--blue)}.cc{color:var(--green)}
+.tri>.m .ca,.tri>.m .cb,.tri>.m .cc{font-weight:700}
+table{width:100%;border-collapse:collapse;margin:16px 0}
+th,td{border:1px solid #cdb96b;padding:9px 10px;text-align:left;vertical-align:middle}
+th{background:#f6dd7a}td{background:#fffbea}
+.it{border-top:1px solid var(--line);padding:12px 0}
+.q{font-size:1.06em;margin:0}
+.wk{background:#faf8f7;border-radius:8px;padding:8px 16px;margin-top:8px}
+.ans{color:var(--green)}
+.warn{background:var(--pink);border-radius:6px;padding:8px 12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;align-items:start}
+button,summary{font-family:inherit;font-size:16px;font-weight:600;cursor:pointer}
+button{background:#fff;color:var(--red);border:2px solid var(--red);border-radius:8px;min-height:44px;padding:8px 16px;margin:4px 8px 4px 0}
+button.pri{background:var(--red);color:#fff}
+summary{color:var(--red);padding:9px 0;width:max-content;max-width:100%}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.sol>div{background:#faf8f7;border-radius:8px;padding:8px 14px}
+fieldset{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:16px 0}
+legend{float:left;width:100%;padding:0;margin-bottom:8px}
+.ops{clear:both;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+label{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-height:48px;cursor:pointer}
+input{width:20px;height:20px;accent-color:var(--red);flex:none;margin:0}
+label:has(:checked){border-color:var(--red)}
+label.ok{background:#e8f4e8;border-color:var(--green)}label.no{background:var(--pink);border-color:var(--red)}
+.fb{font-weight:600;margin:8px 0 0}.fb:empty{display:none}
+#res{font-size:20px;font-weight:700}
+main{padding-bottom:60px}
+.fbx{text-align:center;padding:18px 10px;border:2px solid var(--red);border-radius:12px;margin:18px 0;background:#fff}
+.fbx>.m{font-size:30px}
+.fbx p{margin:4px 0;color:var(--mut);font-size:15px}
+.eq{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.note{border:1px solid var(--ink);border-radius:6px;padding:6px 12px;font-size:15px;display:inline-block;margin:6px 0}
+.st td:first-child{text-align:center;font-weight:700;width:2.2em}
+.st td:last-child{background:#eef5fb}.st th:last-child{background:#cfe2f3}
+.fig{display:block;max-width:100%;height:auto;margin:12px auto}
+.flow{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;margin:18px 0}
+.flow>span{border:2px solid var(--line);background:#fffbea;border-radius:10px;padding:8px 16px;max-width:100%}
+.flow>b{color:var(--red);font-size:15px}
+ul{padding-left:22px}
+@media(max-width:480px){.urok .t7{font-size:11.5px}.urok .tsc .t7 :is(th,td){padding:6px 3px;text-align:center}}
+.figs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 34px;margin:14px 0}.figs figure{margin:0;text-align:center;font-size:15px}.figs .fig{margin:0 auto 4px}
+.arc{display:inline-block;line-height:1.15;border-top:1.4px solid;border-radius:50%/.42em .42em 0 0;padding:.12em .12em 0;margin:0 .04em}
+@media(max-width:620px){.fbx>.m{font-size:23px}.grid,.ops{grid-template-columns:minmax(0,1fr)}table{font-size:14px}th,td{padding:7px 6px}}
+@media print{button{display:none}.it,fieldset{break-inside:avoid}}
+.wk .fr,.sol .fr,.q .fr{margin-top:.2em;margin-bottom:.2em}
+</style>
+<link rel="stylesheet" href="../footer.css?v=20261126m">
+<link rel="stylesheet" href="../urok.css?v=20261220b">
+</head>
+<body>
+<div class="bg" id="bg" aria-hidden="true" data-sym='["BP = 7 cm", "∢OCA = 25°", "110° и 55°", "36 : 2 = 18", "AM = p − a", "AM = 3 cm", "BN = 5 cm", "CP = 7 cm", "r = p − c", "a + b = 17 cm", "12x = 180°", "60°, 75°, 120°, 105°", "BH ⊥ AC", "KP = 9 cm", "∢A + ∢C = 180°", "AB + CD = AD + BC", "ортоцентър", "симетрала"]'></div>
+<main class="urok">
+<nav class="snav" aria-label="Главно меню">
+  <a href="../index.html">Начало</a>
+  <a href="index.html">8. клас</a>
+</nav>
+<h1 style="text-align: center;">Задачи за самоконтрол – вписани и описани многоъгълници</h1>
+<nav class="tnav" aria-label="Съдържание на урока">
+<a href="#test">Тест</a><a href="#kratki">Задачи 6–9</a><a href="#obosnovani">Задача 10</a>
+</nav>
+<p>Задачите проверяват знанията за вписани и описани триъгълници и четириъгълници и за забележителните точки. Решете ги самостоятелно и чак тогава отворете подробните решения.</p><section id="test"><h2>Тест (задачи 1–5)</h2>
+<p>Изберете верния отговор на всяка задача. Всеки верен отговор носи 1 точка.</p>
+<form id="tf"><fieldset data-c="1"><legend><b>1.</b> Симетралите на страните <span class="m"><i>A</i><i>C</i></span> и <span class="m"><i>B</i><i>C</i></span> на триъгълник <span class="m"><i>A</i><i>B</i><i>C</i></span> се пресичат в точка <span class="m"><i>P</i></span> и <span class="m"><i>B</i><i>P</i>&nbsp;=&nbsp;7&nbsp;cm</span>. Радиусът на описаната около триъгълника окръжност е:</legend><div class="ops"><label><input type="radio" name="q1" id="q10" value="0"><span><b>А)</b> <span class="m">3,5&nbsp;cm</span></span></label><label><input type="radio" name="q1" id="q11" value="1"><span><b>Б)</b> <span class="m">7&nbsp;cm</span></span></label><label><input type="radio" name="q1" id="q12" value="2"><span><b>В)</b> <span class="m">10,5&nbsp;cm</span></span></label><label><input type="radio" name="q1" id="q13" value="3"><span><b>Г)</b> <span class="m">14&nbsp;cm</span></span></label></div><p class="fb" role="status"></p><details class="sol"><summary>Подробно решение</summary><div><p><span class="m"><i>P</i></span> е центърът на описаната окръжност, а <span class="m"><i>B</i><i>P</i></span> е неин радиус.</p><p class="ans"><b>Отговор:</b> Б) <span class="m">7&nbsp;cm</span></p></div></details></fieldset>
+<fieldset data-c="2"><legend><b>2.</b> Ортоцентърът на равнобедрен триъгълник е:</legend><div class="ops"><label><input type="radio" name="q2" id="q20" value="0"><span><b>А)</b> точка, която дели височината към бедрото в отношение <span class="m">2&nbsp;:&nbsp;1</span></span></label><label><input type="radio" name="q2" id="q21" value="1"><span><b>Б)</b> пресечната точка на симетралите на страните на триъгълника</span></label><label><input type="radio" name="q2" id="q22" value="2"><span><b>В)</b> точка от симетралата на основата</span></label><label><input type="radio" name="q2" id="q23" value="3"><span><b>Г)</b> пресечната точка на медианите на триъгълника</span></label></div><p class="fb" role="status"></p><details class="sol"><summary>Подробно решение</summary><div><p>Височината към основата лежи на симетралата на основата, а ортоцентърът е върху правата на тази височина. Другите твърдения са верни само за равностранен триъгълник.</p><p class="ans"><b>Отговор:</b> В) точка от симетралата на основата</p></div></details></fieldset>
+<fieldset data-c="3"><legend><b>3.</b> Точка <span class="m"><i>O</i></span> е центърът на вписаната в триъгълник <span class="m"><i>A</i><i>B</i><i>C</i></span> окръжност, <span class="m">∢<i>A</i>&nbsp;=&nbsp;70°</span> и <span class="m">∢<i>B</i>&nbsp;=&nbsp;60°</span>. Мярката на <span class="m">∢<i>O</i><i>C</i><i>A</i></span> е:</legend><div class="ops"><label><input type="radio" name="q3" id="q30" value="0"><span><b>А)</b> <span class="m">130°</span></span></label><label><input type="radio" name="q3" id="q31" value="1"><span><b>Б)</b> <span class="m">120°</span></span></label><label><input type="radio" name="q3" id="q32" value="2"><span><b>В)</b> <span class="m">50°</span></span></label><label><input type="radio" name="q3" id="q33" value="3"><span><b>Г)</b> <span class="m">25°</span></span></label></div><p class="fb" role="status"></p><details class="sol"><summary>Подробно решение</summary><div><p><span class="m">∢<i>A</i><i>C</i><i>B</i>&nbsp;=&nbsp;180°&nbsp;−&nbsp;70°&nbsp;−&nbsp;60°&nbsp;=&nbsp;50°</span>, а <span class="m"><i>C</i><i>O</i></span> е ъглополовяща.</p><p class="ans"><b>Отговор:</b> Г) <span class="m">25°</span></p></div></details></fieldset>
+<fieldset data-c="2"><legend><b>4.</b> Ъглите при върховете <span class="m"><i>A</i></span> и <span class="m"><i>B</i></span> на вписания в окръжност четириъгълник <span class="m"><i>A</i><i>B</i><i>C</i><i>D</i></span> са <span class="m">70°</span> и <span class="m">125°</span>. Другите два ъгъла са:</legend><div class="ops"><label><input type="radio" name="q4" id="q40" value="0"><span><b>А)</b> <span class="m">120°</span> и <span class="m">65°</span></span></label><label><input type="radio" name="q4" id="q41" value="1"><span><b>Б)</b> <span class="m">125°</span> и <span class="m">70°</span></span></label><label><input type="radio" name="q4" id="q42" value="2"><span><b>В)</b> <span class="m">110°</span> и <span class="m">55°</span></span></label><label><input type="radio" name="q4" id="q43" value="3"><span><b>Г)</b> <span class="m">20°</span> и <span class="m">35°</span></span></label></div><p class="fb" role="status"></p><details class="sol"><summary>Подробно решение</summary><div><p><span class="m">∢<i>C</i>&nbsp;=&nbsp;180°&nbsp;−&nbsp;70°&nbsp;=&nbsp;110°</span> и <span class="m">∢<i>D</i>&nbsp;=&nbsp;180°&nbsp;−&nbsp;125°&nbsp;=&nbsp;55°</span>.</p><p class="ans"><b>Отговор:</b> В) <span class="m">110°</span> и <span class="m">55°</span></p></div></details></fieldset>
+<fieldset data-c="0"><legend><b>5.</b> Четириъгълник с периметър <span class="m">36&nbsp;cm</span> е описан около окръжност. Две негови съседни страни са <span class="m">8&nbsp;cm</span> и <span class="m">9&nbsp;cm</span>. Другите две са:</legend><div class="ops"><label><input type="radio" name="q5" id="q50" value="0"><span><b>А)</b> <span class="m">10&nbsp;cm</span> и <span class="m">9&nbsp;cm</span></span></label><label><input type="radio" name="q5" id="q51" value="1"><span><b>Б)</b> <span class="m">8&nbsp;cm</span> и <span class="m">9&nbsp;cm</span></span></label><label><input type="radio" name="q5" id="q52" value="2"><span><b>В)</b> <span class="m">28&nbsp;cm</span> и <span class="m">27&nbsp;cm</span></span></label><label><input type="radio" name="q5" id="q53" value="3"><span><b>Г)</b> <span class="m">10&nbsp;cm</span> и <span class="m">11&nbsp;cm</span></span></label></div><p class="fb" role="status"></p><details class="sol"><summary>Подробно решение</summary><div><p>Сборът на всеки две срещуположни страни е <span class="m">18&nbsp;cm</span>: <span class="m">18&nbsp;−&nbsp;8&nbsp;=&nbsp;10</span> и <span class="m">18&nbsp;−&nbsp;9&nbsp;=&nbsp;9</span>.</p><p class="ans"><b>Отговор:</b> А) <span class="m">10&nbsp;cm</span> и <span class="m">9&nbsp;cm</span></p></div></details></fieldset>
+<p id="res" role="status"></p>
+<button class="pri" type="submit">Провери теста</button><button type="reset">Започни отначало</button><button type="button" data-all="test">Покажи всички решения</button></form></section>
+<section id="kratki"><h2>Задачи 6–9 (кратък отговор)</h2>
+<button type="button" data-all="kratki">Покажи всички решения</button>
+<article><h3>Задача 6</h3><p>Вписаната в триъгълник <span class="m"><i>A</i><i>B</i><i>C</i></span> окръжност се допира до <span class="m"><i>A</i><i>B</i></span>, <span class="m"><i>B</i><i>C</i></span> и <span class="m"><i>C</i><i>A</i></span> съответно в <span class="m"><i>M</i></span>, <span class="m"><i>N</i></span> и <span class="m"><i>P</i></span>. Намерете <span class="m"><i>A</i><i>M</i></span>, <span class="m"><i>B</i><i>N</i></span> и <span class="m"><i>C</i><i>P</i></span>, ако <span class="m"><i>A</i><i>B</i>&nbsp;=&nbsp;8&nbsp;cm</span>, <span class="m"><i>B</i><i>C</i>&nbsp;=&nbsp;12&nbsp;cm</span> и <span class="m"><i>C</i><i>A</i>&nbsp;=&nbsp;10&nbsp;cm</span>.</p><details class="sol"><summary>Решение</summary><div><p><span class="m"><i>p</i>&nbsp;=&nbsp;<span class="fr"><span>8&nbsp;+&nbsp;12&nbsp;+&nbsp;10</span><span>2</span></span>&nbsp;=&nbsp;15&nbsp;cm</span></p><p><span class="m"><i>A</i><i>M</i>&nbsp;=&nbsp;<i>p</i>&nbsp;−&nbsp;<i>B</i><i>C</i>&nbsp;=&nbsp;15&nbsp;−&nbsp;12&nbsp;=&nbsp;3&nbsp;cm</span>, <span class="m"><i>B</i><i>N</i>&nbsp;=&nbsp;<i>p</i>&nbsp;−&nbsp;<i>C</i><i>A</i>&nbsp;=&nbsp;15&nbsp;−&nbsp;10&nbsp;=&nbsp;5&nbsp;cm</span>, <span class="m"><i>C</i><i>P</i>&nbsp;=&nbsp;<i>p</i>&nbsp;−&nbsp;<i>A</i><i>B</i>&nbsp;=&nbsp;15&nbsp;−&nbsp;8&nbsp;=&nbsp;7&nbsp;cm</span>.</p><p class="ans"><b>Отговор:</b> <span class="m"><i>A</i><i>M</i>&nbsp;=&nbsp;3&nbsp;cm</span>, <span class="m"><i>B</i><i>N</i>&nbsp;=&nbsp;5&nbsp;cm</span>, <span class="m"><i>C</i><i>P</i>&nbsp;=&nbsp;7&nbsp;cm</span></p></div></details></article>
+<article><h3>Задача 7</h3><p>Трапец е вписан в окръжност и едното му бедро е <span class="m">7&nbsp;cm</span>. Намерете другото бедро.</p><details class="sol"><summary>Решение</summary><div><p>Всеки вписан в окръжност трапец е равнобедрен, т.е. бедрата му са равни.</p><p class="ans"><b>Отговор:</b> <span class="m">7&nbsp;cm</span></p></div></details></article>
+<article><h3>Задача 8</h3><p>Хипотенузата на правоъгълен триъгълник е <span class="m">13&nbsp;cm</span>, а радиусът на вписаната в него окръжност – <span class="m">2&nbsp;cm</span>. Намерете сбора на катетите.</p><details class="sol"><summary>Решение</summary><div><p><span class="m"><i>r</i>&nbsp;=&nbsp;<i>p</i>&nbsp;−&nbsp;<i>c</i></span>, т.е. <span class="m"><i>p</i>&nbsp;=&nbsp;2&nbsp;+&nbsp;13&nbsp;=&nbsp;15&nbsp;cm</span>. Периметърът е <span class="m">30&nbsp;cm</span>.</p><p>Сборът на катетите е <span class="m">30&nbsp;−&nbsp;13&nbsp;=&nbsp;17&nbsp;cm</span>.</p><p class="ans"><b>Отговор:</b> <span class="m">17&nbsp;cm</span></p></div></details></article>
+<article><h3>Задача 9</h3><p>Четириъгълникът <span class="m"><i>A</i><i>B</i><i>C</i><i>D</i></span> е вписан в окръжност и <span class="m">∢<i>A</i>&nbsp;:&nbsp;∢<i>B</i>&nbsp;:&nbsp;∢<i>C</i>&nbsp;=&nbsp;4&nbsp;:&nbsp;5&nbsp;:&nbsp;8</span>. Намерете ъглите му.</p><details class="sol"><summary>Решение</summary><div><p><span class="m">∢<i>A</i>&nbsp;+&nbsp;∢<i>C</i>&nbsp;=&nbsp;180°</span>, т.е. <span class="m">4<i>x</i>&nbsp;+&nbsp;8<i>x</i>&nbsp;=&nbsp;180°</span> и <span class="m"><i>x</i>&nbsp;=&nbsp;15°</span>.</p><p><span class="m">∢<i>A</i>&nbsp;=&nbsp;60°</span>, <span class="m">∢<i>B</i>&nbsp;=&nbsp;75°</span>, <span class="m">∢<i>C</i>&nbsp;=&nbsp;120°</span> и <span class="m">∢<i>D</i>&nbsp;=&nbsp;180°&nbsp;−&nbsp;75°&nbsp;=&nbsp;105°</span>.</p><p class="ans"><b>Отговор:</b> <span class="m">∢<i>D</i><i>A</i><i>B</i>&nbsp;=&nbsp;60°</span>, <span class="m">∢<i>A</i><i>B</i><i>C</i>&nbsp;=&nbsp;75°</span>, <span class="m">∢<i>B</i><i>C</i><i>D</i>&nbsp;=&nbsp;120°</span>, <span class="m">∢<i>C</i><i>D</i><i>A</i>&nbsp;=&nbsp;105°</span></p></div></details></article>
+</section>
+<section id="obosnovani"><h2>Задача 10 (с обосновано решение)</h2>
+<button type="button" data-all="obosnovani">Покажи всички решения</button>
+<article><h3>Задача 10</h3><p>Височините <span class="m"><i>A</i><i>P</i></span> и <span class="m"><i>C</i><i>K</i></span> на остроъгълния триъгълник <span class="m"><i>A</i><i>B</i><i>C</i></span> се пресичат в точка <span class="m"><i>H</i></span>.</p><p><b>а)</b> Докажете, че <span class="m"><i>B</i><i>H</i>&nbsp;⊥&nbsp;<i>A</i><i>C</i></span>.</p><p><b>б)</b> Докажете, че средата на отсечката <span class="m"><i>H</i><i>B</i></span> е равноотдалечена от <span class="m"><i>K</i></span> и <span class="m"><i>P</i></span>.</p><p><b>в)</b> Намерете <span class="m"><i>K</i><i>P</i></span>, ако <span class="m">∢<i>A</i><i>B</i><i>C</i>&nbsp;=&nbsp;60°</span> и <span class="m"><i>A</i><i>C</i>&nbsp;=&nbsp;18&nbsp;cm</span>.</p><svg class="fig" viewBox="-25 -252 301 278" width="301" role="img" aria-label="Височините AP и CK и ортоцентърът H"><g fill="none" stroke-linecap="round"><polygon points="0.0,0.0 250.0,0.0 119.9,-225.4" fill="#eef5fb" stroke="#22201f" stroke-width="2" stroke-linejoin="round"/><path d="M0.0 0.0L187.5 -108.3" stroke="#b3213f" stroke-width="2"/><path d="M119.9 -225.4L119.9 -0.0" stroke="#b3213f" stroke-width="2"/><path d="M250.0 0.0L119.9 -69.2" stroke="#2f6b36" stroke-width="2" stroke-dasharray="6 5"/><path d="M187.5 -108.3L119.9 -0.0" stroke="#1f5f99" stroke-width="2"/><path d="M179.7 -103.8L184.2 -96.0L192.0 -100.5" fill="none" stroke="#22201f" stroke-width="1.5"/><path d="M119.9 -9.0L128.9 -9.0L128.9 0.0" fill="none" stroke="#22201f" stroke-width="1.5"/></g><g font-family="Georgia,'Times New Roman',serif"><circle cx="0.0" cy="0.0" r="3.4" fill="#22201f"/><text x="-11.2" y="3.2" font-size="18" fill="#22201f" text-anchor="middle" font-style="italic">A</text><circle cx="250.0" cy="0.0" r="3.4" fill="#22201f"/><text x="261.6" y="6.0" font-size="18" fill="#22201f" text-anchor="middle" font-style="italic">B</text><circle cx="119.9" cy="-225.4" r="3.4" fill="#22201f"/><text x="119.9" y="-230.4" font-size="18" fill="#22201f" text-anchor="middle" font-style="italic">C</text><circle cx="187.5" cy="-108.3" r="3.4" fill="#22201f"/><text x="201.6" y="-105.9" font-size="18" fill="#22201f" text-anchor="middle" font-style="italic">P</text><circle cx="119.9" cy="-0.0" r="3.4" fill="#22201f"/><text x="119.9" y="17.0" font-size="18" fill="#22201f" text-anchor="middle" font-style="italic">K</text><circle cx="119.9" cy="-69.2" r="3.4" fill="#22201f"/><text x="109.5" y="-73.1" font-size="18" fill="#22201f" text-anchor="middle" font-style="italic">H</text></g></svg><details class="sol"><summary>Решение</summary><div><p><b>а)</b> <span class="m"><i>H</i></span> е пресечната точка на две височини, т.е. е ортоцентърът. Височината през <span class="m"><i>B</i></span> също минава през <span class="m"><i>H</i></span>, следователно <span class="m"><i>B</i><i>H</i>&nbsp;⊥&nbsp;<i>A</i><i>C</i></span>.</p><p><b>б)</b> <span class="m">∢<i>H</i><i>K</i><i>B</i>&nbsp;=&nbsp;∢<i>H</i><i>P</i><i>B</i>&nbsp;=&nbsp;90°</span>. Триъгълниците <span class="m"><i>H</i><i>K</i><i>B</i></span> и <span class="m"><i>H</i><i>P</i><i>B</i></span> са правоъгълни с обща хипотенуза <span class="m"><i>H</i><i>B</i></span>. Нека <span class="m"><i>S</i></span> е средата ѝ. Медианите към хипотенузата са <span class="m"><i>S</i><i>K</i>&nbsp;=&nbsp;<span class="fr"><span><i>H</i><i>B</i></span><span>2</span></span></span> и <span class="m"><i>S</i><i>P</i>&nbsp;=&nbsp;<span class="fr"><span><i>H</i><i>B</i></span><span>2</span></span></span>, т.е. <span class="m"><i>S</i><i>K</i>&nbsp;=&nbsp;<i>S</i><i>P</i></span>.</p><p><b>в)</b> <span class="m">∢<i>A</i><i>K</i><i>C</i>&nbsp;=&nbsp;∢<i>A</i><i>P</i><i>C</i>&nbsp;=&nbsp;90°</span>, затова <span class="m"><i>A</i></span>, <span class="m"><i>K</i></span>, <span class="m"><i>P</i></span> и <span class="m"><i>C</i></span> лежат на окръжност с диаметър <span class="m"><i>A</i><i>C</i></span>. Радиусът ѝ е <span class="m">9&nbsp;cm</span>. Нека <span class="m"><i>O</i></span> е средата на <span class="m"><i>A</i><i>C</i></span>.</p><p>От правоъгълния триъгълник <span class="m"><i>A</i><i>B</i><i>P</i></span>: <span class="m">∢<i>K</i><i>A</i><i>P</i>&nbsp;=&nbsp;90°&nbsp;−&nbsp;60°&nbsp;=&nbsp;30°</span>. Той е вписан ъгъл с дъга <span class="m"><span class="arc"><i>K</i><i>P</i></span></span>, т.е. централният <span class="m">∢<i>K</i><i>O</i><i>P</i>&nbsp;=&nbsp;60°</span>.</p><p><span class="m"><i>O</i><i>K</i>&nbsp;=&nbsp;<i>O</i><i>P</i></span>, затова триъгълник <span class="m"><i>K</i><i>O</i><i>P</i></span> е равностранен и <span class="m"><i>K</i><i>P</i>&nbsp;=&nbsp;<i>O</i><i>K</i>&nbsp;=&nbsp;9&nbsp;cm</span>.</p><p class="ans"><b>Отговор:</b> в) <span class="m"><i>K</i><i>P</i>&nbsp;=&nbsp;9&nbsp;cm</span></p></div></details></article>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <div class="sf-logo" aria-hidden="true">∑</div>
+        <div class="sf-brand-text">
+          <div class="sf-name">Мат Зона</div>
+          <div class="sf-tagline">Образователен портал по математика</div>
+        </div>
+      </div>
+      <ul class="sf-links" aria-label="Навигация във футъра">
+        <li><a href="../index.html">Начало</a></li>
+        <li><a href="../7-klas/index.html">7. клас</a></li>
+        <li><a href="../8-klas/index.html">8. клас</a></li>
+        <li><a href="../9-klas/index.html">9. клас</a></li>
+        <li><a href="../10-klas/index.html">10. клас</a></li>
+        <li><a href="../11-klas/index.html">11. клас</a></li>
+        <li><a href="../igri/index.html">Математически игри</a></li>
+      </ul>
+    </div>
+    <div class="sf-copy">© 2026 Даниела Петрова · Учебни материали с образователна цел</div>
+  </div>
+</footer>
+<script>{
+const f=document.getElementById('tf'),res=document.getElementById('res'),fs=[...f.querySelectorAll('fieldset')];
+const clear=()=>{res.textContent='';fs.forEach(s=>{s.querySelector('.fb').textContent='';s.querySelectorAll('label').forEach(l=>l.className='')})};
+f.addEventListener('submit',e=>{e.preventDefault();clear();let n=0,miss=0;
+ fs.forEach(s=>{const c=s.querySelector('input:checked'),fb=s.querySelector('.fb');
+  if(!c){miss++;fb.textContent='Няма избран отговор.';return}
+  const ok=c.value===s.dataset.c;if(ok)n++;
+  c.closest('label').className=ok?'ok':'no';fb.textContent=ok?'Вярно.':'Грешно. Вижте подробното решение.'});
+ res.textContent=`Резултат: ${n} от ${fs.length} точки`+(miss?`, без отговор: ${miss}`:'')});
+f.addEventListener('change',e=>{if(e.target.type==='radio'){const s=e.target.closest('fieldset');s.querySelector('.fb').textContent='';s.querySelectorAll('label').forEach(l=>l.className='');res.textContent=''}});
+const btns=[...document.querySelectorAll('[data-all]')];
+const sync=b=>{const d=[...document.querySelectorAll('#'+b.dataset.all+' details')];const all=d.every(x=>x.open);b.textContent=all?'Скрий всички решения':'Покажи всички решения';return[d,all]};
+btns.forEach(b=>{b.addEventListener('click',()=>{const[d,all]=sync(b);d.forEach(x=>x.open=!all);sync(b)});
+ document.querySelectorAll('#'+b.dataset.all+' details').forEach(x=>x.addEventListener('toggle',()=>sync(b)))});
+f.addEventListener('reset',()=>{clear();document.querySelectorAll('#test details').forEach(x=>x.open=false)});
+}</script>
+<script src="../urok.js?v=20261220" defer></script>
+<script src="../totop.js?v=20261215" defer></script>
+</body>
+</html>
