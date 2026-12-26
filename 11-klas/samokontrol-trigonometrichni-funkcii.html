@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="bg"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Задачи за самоконтрол – тригонометрични функции – урок за 11 клас</title>
+<style>
+:root{--ink:#22201f;--mut:#655f5c;--red:#b3213f;--blue:#1f5f99;--green:#2f6b36;--line:#ddd6d2;--yel:#fff3c4;--pink:#fbeef0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+main{padding:0 18px}
+h1{text-align:center;text-wrap:balance;font-size:clamp(28px,5.5vw,42px);line-height:1.15;margin:0 0 8px}
+h2{font-size:28px;line-height:1.2;margin:52px 0 14px;padding-bottom:8px;border-bottom:3px solid var(--red)}
+h3{font-size:20px;margin:30px 0 8px;color:var(--red)}
+p{margin:8px 0}
+a{color:var(--red);padding:6px 0}
+.m{font-family:"Cambria Math",Cambria,"Times New Roman",Georgia,serif;font-size:1.12em;white-space:nowrap}
+.m i{padding-right:.04em}
+sup,sub{font-size:.68em;line-height:0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;font-size:.88em;margin:0 .15em}
+.fr>span{padding:0 .25em}.fr>span+span{border-top:1.3px solid;padding-top:.08em}
+.sq{display:inline-flex;vertical-align:middle;align-items:stretch;margin:0 .06em;line-height:1.2}
+.sq>svg{width:.55em;flex:none;overflow:visible}
+.sq path{fill:none;stroke:currentColor;stroke-width:1.3px;vector-effect:non-scaling-stroke}
+.sq>span{border-top:1.3px solid;padding:.08em .12em 0 .08em;display:inline-block}
+.def{background:var(--yel);padding:14px 18px;border-radius:8px;margin:16px 0}
+.rem{border:2px dashed var(--red);border-radius:10px;padding:14px 18px;margin:22px 0}
+.tri{text-align:center;padding:16px 10px;border:1px solid var(--line);border-radius:10px;margin:18px 0}
+.tri>.m{font-size:34px}
+.bp+sup{position:relative;top:-.9em}
+.bp{font-size:2em;line-height:.5;vertical-align:middle;font-weight:300;display:inline-block;transform:translateY(-.06em)}
+.tri div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;font-size:15px;line-height:1.35;margin-top:8px}
+.tri b{display:block}
+.ca{color:var(--red)}.cb{color:var(--blue)}.cc{color:var(--green)}
+.tri>.m .ca,.tri>.m .cb,.tri>.m .cc{font-weight:700}
+table{width:100%;border-collapse:collapse;margin:16px 0}
+th,td{border:1px solid #cdb96b;padding:9px 10px;text-align:left;vertical-align:middle}
+th{background:#f6dd7a}td{background:#fffbea}
+.it{border-top:1px solid var(--line);padding:12px 0}
+.q{font-size:1.06em;margin:0}
+.wk{background:#faf8f7;border-radius:8px;padding:8px 16px;margin-top:8px}
+.ans{color:var(--green)}
+.warn{background:var(--pink);border-radius:6px;padding:8px 12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;align-items:start}
+button,summary{font-family:inherit;font-size:16px;font-weight:600;cursor:pointer}
+button{background:#fff;color:var(--red);border:2px solid var(--red);border-radius:8px;min-height:44px;padding:8px 16px;margin:4px 8px 4px 0}
+button.pri{background:var(--red);color:#fff}
+summary{color:var(--red);padding:9px 0;width:max-content;max-width:100%}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.sol>div{background:#faf8f7;border-radius:8px;padding:8px 14px}
+fieldset{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:16px 0}
+legend{float:left;width:100%;padding:0;margin-bottom:8px}
+.ops{clear:both;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+label{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-height:48px;cursor:pointer}
+input{width:20px;height:20px;accent-color:var(--red);flex:none;margin:0}
+label:has(:checked){border-color:var(--red)}
+label.ok{background:#e8f4e8;border-color:var(--green)}label.no{background:var(--pink);border-color:var(--red)}
+.fb{font-weight:600;margin:8px 0 0}.fb:empty{display:none}
+#res{font-size:20px;font-weight:700}
+main{padding-bottom:60px}
+.fbx{text-align:center;padding:18px 10px;border:2px solid var(--red);border-radius:12px;margin:18px 0;background:#fff}
+.fbx>.m{font-size:30px}
+.fbx p{margin:4px 0;color:var(--mut);font-size:15px}
+.eq{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.note{border:1px solid var(--ink);border-radius:6px;padding:6px 12px;font-size:15px;display:inline-block;margin:6px 0}
+.st td:first-child{text-align:center;font-weight:700;width:2.2em}
+.st td:last-child{background:#eef5fb}.st th:last-child{background:#cfe2f3}
+@media(max-width:620px){.fbx>.m{font-size:23px}.grid,.ops{grid-template-columns:minmax(0,1fr)}table{font-size:14px}th,td{padding:7px 6px}}
+@media print{button{display:none}.it,fieldset{break-inside:avoid}}
+.tfig{margin:1rem auto;text-align:center}.tfig svg{max-width:100%;height:auto}.tfig figcaption{font-size:.95em;color:#555}
+.sys{display:inline-flex;flex-direction:column;vertical-align:middle;border-left:2px solid currentColor;padding:.05em 0 .05em .45em;margin:.15em .25em;line-height:1.7;text-align:left}.sys>span{white-space:nowrap}
+td.c,th.c{text-align:center}
+.figs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px}.figs .tfig{margin:8px 0}
+</style>
+<link rel="stylesheet" href="../footer.css?v=20261126m">
+<link rel="stylesheet" href="../urok.css?v=20261220b">
+</head>
+<body>
+<div class="bg" id="bg" aria-hidden="true" data-sym='["tg α", "cotg α = 2", "612°", "17π/5", "sin(−23π/6) = ½", "4π/3", "sin²α + cos²α = 1", "tg α · cotg α = 1", "A = −1", "T = π", "T = 2π", "cos²(11π/6) = ¾", "cotg(−3π − α)", "−√5/5", "N(1; tg α)", "tg 3π/4 = −1", "√3", "k ∈ ℤ"]'></div>
+<main class="urok">
+<nav class="snav" aria-label="Главно меню">
+  <a href="../index.html">Начало</a>
+  <a href="oop.html">11. клас – ООП</a>
+</nav>
+<h1 style="text-align: center;">Задачи за самоконтрол – тригонометрични функции</h1>
+<nav class="tnav" aria-label="Съдържание на урока">
+<a href="#test">Тест</a><a href="#kratki">Задачи 6–7</a><a href="#obosnovani">Задача 8</a>
+</nav>
+<section id="test"><h2>Тест (задачи 1–5)</h2>
+<p>Изберете верния отговор на всяка задача. Всеки верен отговор носи 1 точка.</p>
+<form id="tf"><fieldset data-c="2"><legend><b>1.</b> На чертежа второто рамо на ъгъл <span class="m">α</span> пресича единичната окръжност в точка <span class="m"><i>P</i></span>, а допирателната към нея – в точка <span class="m"><i>N</i></span>. Ординатата на <span class="m"><i>N</i></span> е стойността на:</legend><div style="clear:both"><figure class="tfig"><svg viewBox="-110 -112 222 255" width="222" height="255" role="img" aria-label="Второто рамо пресича окръжността в точка P и допирателната в точка N"><g font-family="serif"><line x1="-105.0" y1="0.0" x2="105.0" y2="0.0" stroke="#555" stroke-width="1.4"/><polygon points="105.0,0.0 97.0,3.2 97.0,-3.2" fill="#555"/><line x1="0.0" y1="105.0" x2="0.0" y2="-105.0" stroke="#555" stroke-width="1.4"/><polygon points="0.0,-105.0 3.2,-97.0 -3.2,-97.0" fill="#555"/><text x="102.0" y="18.0" fill="#222" font-size="15" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" font-style="italic">x</text><text x="-13.0" y="-94.0" fill="#222" font-size="15" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" font-style="italic">y</text><circle cx="0" cy="0" r="75" fill="none" stroke="#999" stroke-width="1.5"/><text x="83.0" y="17.0" fill="#222" font-size="13" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke">1</text><text x="-86.0" y="17.0" fill="#222" font-size="13" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke">−1</text><text x="10.0" y="-81.0" fill="#222" font-size="13" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke">1</text><text x="13.0" y="90.0" fill="#222" font-size="13" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke">−1</text><line x1="75.0" y1="135.0" x2="75.0" y2="-105.0" stroke="#2f6b36" stroke-width="1.6"/><line x1="0.0" y1="0.0" x2="93.8" y2="129.0" stroke="#333" stroke-width="1.8"/><path d="M20.0 -0.0L19.9 1.4L19.8 2.9L19.5 4.3L19.2 5.7L18.7 7.1L18.1 8.4L17.5 9.7L16.7 11.0L15.9 12.1L15.0 13.3L14.0 14.3L12.9 15.3L11.8 16.2" fill="none" stroke="#1f5f99" stroke-width="1.8"/><polygon points="11.8,16.2 14.8,8.1 19.5,12.4" fill="#1f5f99"/><text x="31.1" y="18.8" fill="#1f5f99" font-size="15" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke">α</text><circle cx="44.1" cy="60.7" r="3" fill="#222"/><circle cx="75.0" cy="103.2" r="3" fill="#222"/><text x="33.1" y="75.7" fill="#222" font-size="15" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" font-style="italic">P</text><text x="89.0" y="103.2" fill="#222" font-size="15" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" font-style="italic">N</text><text x="-10.0" y="-7.0" fill="#222" font-size="15" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" font-style="italic">O</text></g></svg></figure></div><div class="ops"><label><input type="radio" name="q1" id="q10" value="0"><span><b>А)</b> <span class="m">sin&nbsp;α</span></span></label><label><input type="radio" name="q1" id="q11" value="1"><span><b>Б)</b> <span class="m">cos&nbsp;α</span></span></label><label><input type="radio" name="q1" id="q12" value="2"><span><b>В)</b> <span class="m">tg&nbsp;α</span></span></label><label><input type="radio" name="q1" id="q13" value="3"><span><b>Г)</b> <span class="m">cotg&nbsp;α</span></span></label></div><p class="fb" role="status"></p><details class="sol"><summary>Подробно решение</summary><div><p>Допирателната в точката <span class="m">(1;&nbsp;0)</span> е тангенсовата ос, затова ординатата на <span class="m"><i>N</i></span> е <span class="m">tg&nbsp;α</span>.</p><p class="ans"><b>Отговор:</b> В) <span class="m">tg&nbsp;α</span></p></div></details></fieldset>
+<fieldset data-c="3"><legend><b>2.</b> Ако <span class="m">α&nbsp;∈&nbsp;<span class="bp">(</span><span>−<span class="fr"><span>π</span><span>2</span></span>;&nbsp;0</span><span class="bp">)</span></span>, кой от изразите е винаги положителен?</legend><div class="ops"><label><input type="radio" name="q2" id="q20" value="0"><span><b>А)</b> <span class="m">tg&nbsp;α&nbsp;+&nbsp;cotg&nbsp;α</span></span></label><label><input type="radio" name="q2" id="q21" value="1"><span><b>Б)</b> <span class="m">sin&nbsp;α&nbsp;+&nbsp;cos&nbsp;α</span></span></label><label><input type="radio" name="q2" id="q22" value="2"><span><b>В)</b> <span class="m">sin&nbsp;α·cos&nbsp;α</span></span></label><label><input type="radio" name="q2" id="q23" value="3"><span><b>Г)</b> <span class="m">tg&nbsp;α·sin&nbsp;α</span></span></label></div><p class="fb" role="status"></p><details class="sol"><summary>Подробно решение</summary><div><p>В IV квадрант <span class="m">sin&nbsp;α&nbsp;&lt;&nbsp;0</span>, <span class="m">cos&nbsp;α&nbsp;&gt;&nbsp;0</span>, <span class="m">tg&nbsp;α&nbsp;&lt;&nbsp;0</span>, <span class="m">cotg&nbsp;α&nbsp;&lt;&nbsp;0</span>.</p><p>А) е сбор на две отрицателни числа; В) е отрицателно; Б) може да е и отрицателно (например при <span class="m">α&nbsp;=&nbsp;−60°</span>).</p><p>Г) е произведение на две отрицателни числа, т.е. винаги е положително.</p><p class="ans"><b>Отговор:</b> Г) <span class="m">tg&nbsp;α·sin&nbsp;α</span></p></div></details></fieldset>
+<fieldset data-c="3"><legend><b>3.</b> Радианната мярка на ъгъла с градусна мярка <span class="m">612°</span> е:</legend><div class="ops"><label><input type="radio" name="q3" id="q30" value="0"><span><b>А)</b> <span class="m"><span class="fr"><span>2π</span><span>5</span></span></span></span></label><label><input type="radio" name="q3" id="q31" value="1"><span><b>Б)</b> <span class="m"><span class="fr"><span>7π</span><span>5</span></span></span></span></label><label><input type="radio" name="q3" id="q32" value="2"><span><b>В)</b> <span class="m"><span class="fr"><span>5π</span><span>17</span></span></span></span></label><label><input type="radio" name="q3" id="q33" value="3"><span><b>Г)</b> <span class="m"><span class="fr"><span>17π</span><span>5</span></span></span></span></label></div><p class="fb" role="status"></p><details class="sol"><summary>Подробно решение</summary><div><p><span class="m"><span class="fr"><span>612</span><span>180</span></span>·π&nbsp;=&nbsp;<span class="fr"><span>17π</span><span>5</span></span></span>.</p><p class="ans"><b>Отговор:</b> Г) <span class="m"><span class="fr"><span>17π</span><span>5</span></span></span></p></div></details></fieldset>
+<fieldset data-c="0"><legend><b>4.</b> Пресметнете <span class="m">sin<span class="bp">(</span><span>−<span class="fr"><span>23π</span><span>6</span></span></span><span class="bp">)</span></span>.</legend><div class="ops"><label><input type="radio" name="q4" id="q40" value="0"><span><b>А)</b> <span class="m">0,5</span></span></label><label><input type="radio" name="q4" id="q41" value="1"><span><b>Б)</b> <span class="m">−0,5</span></span></label><label><input type="radio" name="q4" id="q42" value="2"><span><b>В)</b> <span class="m">−<span class="fr"><span><span class="sq"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12.5L2.4 11L5.4 19L9.9 .6"/></svg><span>3</span></span></span><span>2</span></span></span></span></label><label><input type="radio" name="q4" id="q43" value="3"><span><b>Г)</b> <span class="m"><span class="fr"><span><span class="sq"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12.5L2.4 11L5.4 19L9.9 .6"/></svg><span>3</span></span></span><span>2</span></span></span></span></label></div><p class="fb" role="status"></p><details class="sol"><summary>Подробно решение</summary><div><p><span class="m">−<span class="fr"><span>23π</span><span>6</span></span>&nbsp;=&nbsp;−4π&nbsp;+&nbsp;<span class="fr"><span>π</span><span>6</span></span></span>, следователно стойността е <span class="m">sin&nbsp;<span class="fr"><span>π</span><span>6</span></span>&nbsp;=&nbsp;0,5</span>.</p><p class="ans"><b>Отговор:</b> А) <span class="m">0,5</span></p></div></details></fieldset>
+<fieldset data-c="1"><legend><b>5.</b> <span class="m">cotg(−3π&nbsp;−&nbsp;α)</span> е равен на:</legend><div class="ops"><label><input type="radio" name="q5" id="q50" value="0"><span><b>А)</b> <span class="m">cotg&nbsp;α</span></span></label><label><input type="radio" name="q5" id="q51" value="1"><span><b>Б)</b> <span class="m">−cotg&nbsp;α</span></span></label><label><input type="radio" name="q5" id="q52" value="2"><span><b>В)</b> <span class="m">tg&nbsp;α</span></span></label><label><input type="radio" name="q5" id="q53" value="3"><span><b>Г)</b> <span class="m">−tg&nbsp;α</span></span></label></div><p class="fb" role="status"></p><details class="sol"><summary>Подробно решение</summary><div><p>Числото <span class="m">3π</span> е кратно на периода <span class="m">π</span>: <span class="m">cotg(−3π&nbsp;−&nbsp;α)</span> <span class="m">=&nbsp;cotg(−α)</span> <span class="m">=&nbsp;−cotg&nbsp;α</span>.</p><p class="ans"><b>Отговор:</b> Б) <span class="m">−cotg&nbsp;α</span></p></div></details></fieldset>
+<p id="res" role="status"></p>
+<button class="pri" type="submit">Провери теста</button><button type="reset">Започни отначало</button><button type="button" data-all="test">Покажи всички решения</button></form></section>
+<section id="kratki"><h2>Задачи 6–7 (кратък отговор)</h2><button type="button" data-all="kratki">Покажи всички решения</button><article><h3>Задача 6</h3><p>Ако <span class="m">cotg&nbsp;α&nbsp;=&nbsp;2</span> и <span class="m">α&nbsp;∈&nbsp;<span class="bp">(</span><span>π;&nbsp;<span class="fr"><span>3π</span><span>2</span></span></span><span class="bp">)</span></span>, намерете <span class="m">sin&nbsp;α</span> и <span class="m">cos&nbsp;α</span>.</p><details class="sol"><summary>Решение</summary><div><p><span class="m">cos&nbsp;α&nbsp;=&nbsp;2sin&nbsp;α</span> ⇒ <span class="m">sin<sup>2</sup>&nbsp;α&nbsp;+&nbsp;4sin<sup>2</sup>&nbsp;α&nbsp;=&nbsp;1</span> ⇒ <span class="m">sin<sup>2</sup>&nbsp;α&nbsp;=&nbsp;<span class="fr"><span>1</span><span>5</span></span></span></p><p>III квадрант ⇒ <span class="m">sin&nbsp;α&nbsp;&lt;&nbsp;0</span> ⇒ <span class="m">sin&nbsp;α&nbsp;=&nbsp;−<span class="fr"><span><span class="sq"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12.5L2.4 11L5.4 19L9.9 .6"/></svg><span>5</span></span></span><span>5</span></span></span>, <span class="m">cos&nbsp;α&nbsp;=&nbsp;2sin&nbsp;α</span>.</p><p class="ans"><b>Отговор:</b> <span class="m">sin&nbsp;α&nbsp;=&nbsp;−<span class="fr"><span><span class="sq"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12.5L2.4 11L5.4 19L9.9 .6"/></svg><span>5</span></span></span><span>5</span></span></span>, <span class="m">cos&nbsp;α&nbsp;=&nbsp;−<span class="fr"><span>2<span class="sq"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12.5L2.4 11L5.4 19L9.9 .6"/></svg><span>5</span></span></span><span>5</span></span></span></p></div></details></article>
+<article><h3>Задача 7</h3><p>Ако <span class="m">α&nbsp;∈&nbsp;<span class="bp">(</span><span><span class="fr"><span>π</span><span>2</span></span>;&nbsp;<span class="fr"><span>3π</span><span>2</span></span></span><span class="bp">)</span></span> и <span class="m">tg&nbsp;α&nbsp;=&nbsp;<span class="sq"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12.5L2.4 11L5.4 19L9.9 .6"/></svg><span>3</span></span></span>, намерете мярката на <span class="m">α</span> в радиани.</p><details class="sol"><summary>Решение</summary><div><p><span class="m">tg&nbsp;<span class="fr"><span>π</span><span>3</span></span>&nbsp;=&nbsp;<span class="sq"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12.5L2.4 11L5.4 19L9.9 .6"/></svg><span>3</span></span></span> и периодът на тангенса е <span class="m">π</span>, затова <span class="m">α&nbsp;=&nbsp;<span class="fr"><span>π</span><span>3</span></span>&nbsp;+&nbsp;<i>k</i>π</span>.</p><p>В дадения интервал е само стойността при <span class="m"><i>k</i>&nbsp;=&nbsp;1</span>: <span class="m"><span class="fr"><span>π</span><span>3</span></span>&nbsp;+&nbsp;π</span>.</p><p class="ans"><b>Отговор:</b> <span class="m">α&nbsp;=&nbsp;<span class="fr"><span>4π</span><span>3</span></span></span></p></div></details></article>
+</section>
+<section id="obosnovani"><h2>Задача 8 (с обосновано решение)</h2><button type="button" data-all="obosnovani">Покажи всички решения</button><article><h3>Задача 8</h3><p>Дадени са изразите <span class="m"><i>A</i></span> <span class="m">=&nbsp;<span class="sq"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12.5L2.4 11L5.4 19L9.9 .6"/></svg><span>3</span></span>cotg&nbsp;<span class="fr"><span>4π</span><span>3</span></span>&nbsp;+&nbsp;6tg&nbsp;<span class="fr"><span>3π</span><span>4</span></span>&nbsp;+&nbsp;16cos<sup>2</sup>&nbsp;<span class="fr"><span>11π</span><span>6</span></span>&nbsp;−&nbsp;8sin&nbsp;<span class="fr"><span>π</span><span>2</span></span></span> и <span class="m"><i>B</i>&nbsp;=&nbsp;2cos<sup>2</sup>&nbsp;α&nbsp;−&nbsp;sin&nbsp;α·cos&nbsp;α·(cotg&nbsp;α&nbsp;−&nbsp;tg&nbsp;α)</span>.</p><div class="it"><p class="q"><b>а)</b> Пресметнете стойността на израза <span class="m"><i>A</i></span>.</p><details class="sol"><summary>Решение</summary><div><p><span class="m">cotg&nbsp;<span class="fr"><span>4π</span><span>3</span></span>&nbsp;=&nbsp;cotg&nbsp;<span class="fr"><span>π</span><span>3</span></span>&nbsp;=&nbsp;<span class="fr"><span><span class="sq"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12.5L2.4 11L5.4 19L9.9 .6"/></svg><span>3</span></span></span><span>3</span></span></span>; <span class="m">tg&nbsp;<span class="fr"><span>3π</span><span>4</span></span>&nbsp;=&nbsp;−1</span>; <span class="m">cos&nbsp;<span class="fr"><span>11π</span><span>6</span></span>&nbsp;=&nbsp;cos&nbsp;<span class="fr"><span>π</span><span>6</span></span>&nbsp;=&nbsp;<span class="fr"><span><span class="sq"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12.5L2.4 11L5.4 19L9.9 .6"/></svg><span>3</span></span></span><span>2</span></span></span>; <span class="m">sin&nbsp;<span class="fr"><span>π</span><span>2</span></span>&nbsp;=&nbsp;1</span></p><p><span class="m"><i>A</i></span> <span class="m">=&nbsp;<span class="sq"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12.5L2.4 11L5.4 19L9.9 .6"/></svg><span>3</span></span>·<span class="fr"><span><span class="sq"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12.5L2.4 11L5.4 19L9.9 .6"/></svg><span>3</span></span></span><span>3</span></span>&nbsp;+&nbsp;6·(−1)&nbsp;+&nbsp;16·<span class="fr"><span>3</span><span>4</span></span>&nbsp;−&nbsp;8·1</span> <span class="m">=&nbsp;1&nbsp;−&nbsp;6&nbsp;+&nbsp;12&nbsp;−&nbsp;8</span> <span class="m">=&nbsp;−1</span></p><p class="ans"><b>Отговор:</b> <span class="m"><i>A</i>&nbsp;=&nbsp;−1</span></p></div></details></div><div class="it"><p class="q"><b>б)</b> Докажете тъждеството <span class="m"><i>A</i>&nbsp;=&nbsp;<i>B</i>&nbsp;−&nbsp;2tg&nbsp;α·cotg&nbsp;α</span> за стойностите на <span class="m">α</span>, за които то е дефинирано.</p><details class="sol"><summary>Решение</summary><div><p><span class="m">sin&nbsp;α&nbsp;cos&nbsp;α·cotg&nbsp;α&nbsp;=&nbsp;cos<sup>2</sup>&nbsp;α</span> и <span class="m">sin&nbsp;α&nbsp;cos&nbsp;α·tg&nbsp;α&nbsp;=&nbsp;sin<sup>2</sup>&nbsp;α</span>, следователно</p><p><span class="m"><i>B</i></span> <span class="m">=&nbsp;2cos<sup>2</sup>&nbsp;α&nbsp;−&nbsp;cos<sup>2</sup>&nbsp;α&nbsp;+&nbsp;sin<sup>2</sup>&nbsp;α</span> <span class="m">=&nbsp;cos<sup>2</sup>&nbsp;α&nbsp;+&nbsp;sin<sup>2</sup>&nbsp;α</span> <span class="m">=&nbsp;1</span>.</p><p>Тъй като <span class="m">tg&nbsp;α·cotg&nbsp;α&nbsp;=&nbsp;1</span>, дясната страна е <span class="m"><i>B</i>&nbsp;−&nbsp;2&nbsp;=&nbsp;1&nbsp;−&nbsp;2&nbsp;=&nbsp;−1&nbsp;=&nbsp;<i>A</i></span>.</p></div></details></div></article>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <div class="sf-logo" aria-hidden="true">∑</div>
+        <div class="sf-brand-text">
+          <div class="sf-name">Мат Зона</div>
+          <div class="sf-tagline">Образователен портал по математика</div>
+        </div>
+      </div>
+      <ul class="sf-links" aria-label="Навигация във футъра">
+        <li><a href="../index.html">Начало</a></li>
+        <li><a href="../7-klas/index.html">7. клас</a></li>
+        <li><a href="../8-klas/index.html">8. клас</a></li>
+        <li><a href="../9-klas/index.html">9. клас</a></li>
+        <li><a href="../10-klas/index.html">10. клас</a></li>
+        <li><a href="../11-klas/index.html">11. клас</a></li>
+        <li><a href="../igri/index.html">Математически игри</a></li>
+      </ul>
+    </div>
+    <div class="sf-copy">© 2026 Даниела Петрова · Учебни материали с образователна цел</div>
+  </div>
+</footer>
+<script>{
+const f=document.getElementById('tf'),res=document.getElementById('res'),fs=[...f.querySelectorAll('fieldset')];
+const clear=()=>{res.textContent='';fs.forEach(s=>{s.querySelector('.fb').textContent='';s.querySelectorAll('label').forEach(l=>l.className='')})};
+f.addEventListener('submit',e=>{e.preventDefault();clear();let n=0,miss=0;
+ fs.forEach(s=>{const c=s.querySelector('input:checked'),fb=s.querySelector('.fb');
+  if(!c){miss++;fb.textContent='Няма избран отговор.';return}
+  const ok=c.value===s.dataset.c;if(ok)n++;
+  c.closest('label').className=ok?'ok':'no';fb.textContent=ok?'Вярно.':'Грешно. Вижте подробното решение.'});
+ res.textContent=`Резултат: ${n} от ${fs.length} точки`+(miss?`, без отговор: ${miss}`:'')});
+f.addEventListener('change',e=>{if(e.target.type==='radio'){const s=e.target.closest('fieldset');s.querySelector('.fb').textContent='';s.querySelectorAll('label').forEach(l=>l.className='');res.textContent=''}});
+const btns=[...document.querySelectorAll('[data-all]')];
+const sync=b=>{const d=[...document.querySelectorAll('#'+b.dataset.all+' details')];const all=d.every(x=>x.open);b.textContent=all?'Скрий всички решения':'Покажи всички решения';return[d,all]};
+btns.forEach(b=>{b.addEventListener('click',()=>{const[d,all]=sync(b);d.forEach(x=>x.open=!all);sync(b)});
+ document.querySelectorAll('#'+b.dataset.all+' details').forEach(x=>x.addEventListener('toggle',()=>sync(b)))});
+f.addEventListener('reset',()=>{clear();document.querySelectorAll('#test details').forEach(x=>x.open=false)});
+}</script>
+<script src="../urok.js?v=20261220" defer></script>
+<script src="../totop.js?v=20261215" defer></script>
+</body>
+</html>
