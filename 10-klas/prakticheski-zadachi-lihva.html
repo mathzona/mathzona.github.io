@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="bg"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Практически задачи, свързани със сложна лихва – урок за 10 клас</title>
+<style>
+:root{--ink:#22201f;--mut:#655f5c;--red:#b3213f;--blue:#1f5f99;--green:#2f6b36;--line:#ddd6d2;--yel:#fff3c4;--pink:#fbeef0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+main{padding:0 18px}
+h1{text-align:center;text-wrap:balance;font-size:clamp(28px,5.5vw,42px);line-height:1.15;margin:0 0 8px}
+h2{font-size:28px;line-height:1.2;margin:52px 0 14px;padding-bottom:8px;border-bottom:3px solid var(--red)}
+h3{font-size:20px;margin:30px 0 8px;color:var(--red)}
+p{margin:8px 0}
+a{color:var(--red);padding:6px 0}
+.m{font-family:"Cambria Math",Cambria,"Times New Roman",Georgia,serif;font-size:1.12em;white-space:nowrap}
+.m i{padding-right:.04em}
+sup,sub{font-size:.68em;line-height:0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;font-size:.88em;margin:0 .15em}
+.fr>span{padding:0 .25em}.fr>span+span{border-top:1.3px solid;padding-top:.08em}
+.sq{display:inline-flex;vertical-align:middle;align-items:stretch;margin:0 .06em;line-height:1.2}
+.sq>svg{width:.55em;flex:none;overflow:visible}
+.sq path{fill:none;stroke:currentColor;stroke-width:1.3px;vector-effect:non-scaling-stroke}
+.sq>span{border-top:1.3px solid;padding:.08em .12em 0 .08em;display:inline-block}
+.def{background:var(--yel);padding:14px 18px;border-radius:8px;margin:16px 0}
+.rem{border:2px dashed var(--red);border-radius:10px;padding:14px 18px;margin:22px 0}
+.tri{text-align:center;padding:16px 10px;border:1px solid var(--line);border-radius:10px;margin:18px 0}
+.tri>.m{font-size:34px}
+.bp+sup{position:relative;top:-.9em}
+.bp{font-size:2em;line-height:.5;vertical-align:middle;font-weight:300;display:inline-block;transform:translateY(-.06em)}
+.tri div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;font-size:15px;line-height:1.35;margin-top:8px}
+.tri b{display:block}
+.ca{color:var(--red)}.cb{color:var(--blue)}.cc{color:var(--green)}
+.tri>.m .ca,.tri>.m .cb,.tri>.m .cc{font-weight:700}
+table{width:100%;border-collapse:collapse;margin:16px 0}
+th,td{border:1px solid #cdb96b;padding:9px 10px;text-align:left;vertical-align:middle}
+th{background:#f6dd7a}td{background:#fffbea}
+.it{border-top:1px solid var(--line);padding:12px 0}
+.q{font-size:1.06em;margin:0}
+.wk{background:#faf8f7;border-radius:8px;padding:8px 16px;margin-top:8px}
+.ans{color:var(--green)}
+.warn{background:var(--pink);border-radius:6px;padding:8px 12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;align-items:start}
+button,summary{font-family:inherit;font-size:16px;font-weight:600;cursor:pointer}
+button{background:#fff;color:var(--red);border:2px solid var(--red);border-radius:8px;min-height:44px;padding:8px 16px;margin:4px 8px 4px 0}
+button.pri{background:var(--red);color:#fff}
+summary{color:var(--red);padding:9px 0;width:max-content;max-width:100%}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.sol>div{background:#faf8f7;border-radius:8px;padding:8px 14px}
+fieldset{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:16px 0}
+legend{float:left;width:100%;padding:0;margin-bottom:8px}
+.ops{clear:both;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+label{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-height:48px;cursor:pointer}
+input{width:20px;height:20px;accent-color:var(--red);flex:none;margin:0}
+label:has(:checked){border-color:var(--red)}
+label.ok{background:#e8f4e8;border-color:var(--green)}label.no{background:var(--pink);border-color:var(--red)}
+.fb{font-weight:600;margin:8px 0 0}.fb:empty{display:none}
+#res{font-size:20px;font-weight:700}
+main{padding-bottom:60px}
+.fbx{text-align:center;padding:18px 10px;border:2px solid var(--red);border-radius:12px;margin:18px 0;background:#fff}
+.fbx>.m{font-size:30px}
+.fbx p{margin:4px 0;color:var(--mut);font-size:15px}
+.eq{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.note{border:1px solid var(--ink);border-radius:6px;padding:6px 12px;font-size:15px;display:inline-block;margin:6px 0}
+.st td:first-child{text-align:center;font-weight:700;width:2.2em}
+.st td:last-child{background:#eef5fb}.st th:last-child{background:#cfe2f3}
+@media(max-width:620px){.fbx>.m{font-size:23px}.grid,.ops{grid-template-columns:minmax(0,1fr)}table{font-size:14px}th,td{padding:7px 6px}}
+@media print{button{display:none}.it,fieldset{break-inside:avoid}}
+.tfig{margin:1rem auto;text-align:center}.tfig svg{max-width:100%;height:auto}.tfig figcaption{font-size:.95em;color:#555}
+.sys{display:inline-flex;flex-direction:column;vertical-align:middle;border-left:2px solid currentColor;padding:.05em 0 .05em .45em;margin:.15em .25em;line-height:1.7;text-align:left}.sys>span{white-space:nowrap}
+td.c,th.c{text-align:center}
+.figs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px}.figs .tfig{margin:8px 0}
+</style>
+<link rel="stylesheet" href="../footer.css?v=20261126m">
+<link rel="stylesheet" href="../urok.css?v=20261220b">
+</head>
+<body>
+<div class="bg" id="bg" aria-hidden="true" data-sym='["V = K₀qⁿ(q − 1)/(qⁿ − 1)", "Kₙ = K₀qⁿ", "q = 1,0025", "1,005¹⁰ ≈ 1,0511", "1,05⁵ ≈ 1,2763", "K₁ = K₀q − V", "Kₙ = 0", "n = 60", "3% : 12 = 0,25%", "33 000 − 3000", "1,06⁶ ≈ 1,4185", "q² + q + 1", "V ≈ 539,11", "K₀ = 1200", "n = 5 · 12", "1,1616", "p%", "K₀ = 32 000"]'></div>
+<main class="urok">
+<nav class="snav" aria-label="Главно меню">
+  <a href="../index.html">Начало</a>
+  <a href="index.html">10. клас</a>
+</nav>
+<h1 style="text-align: center;">Практически задачи, свързани със сложна лихва</h1>
+<nav class="tnav" aria-label="Съдържание на урока">
+<a href="#teoria">Теория</a><a href="#resheni">Решени задачи</a><a href="#uprazhnenie">Упражнение</a><a href="#test">Тест</a>
+</nav>
+<section id="teoria"><h2>Кратка теория</h2>
+<p>Знаем как нараства една сума при сложна лихва. Сега ще разгледаме и обратната ситуация – връщането на пари, взети назаем.</p>
+<h3>Какво вече знаем</h3>
+<table><tr><th>Случай</th><th>Формула, <span class="m"><i>q</i>&nbsp;=&nbsp;1&nbsp;+&nbsp;<span class="fr"><span><i>p</i></span><span>100</span></span></span></th></tr>
+<tr><td>Проста лихва</td><td><span class="m"><i>K</i><sub><i>n</i></sub>&nbsp;=&nbsp;<i>K</i><sub>0</sub>&nbsp;+&nbsp;<span class="fr"><span><i>p</i></span><span>100</span></span>·<i>K</i><sub>0</sub>·<i>n</i></span></td></tr>
+<tr><td>Сложна лихва</td><td><span class="m"><i>K</i><sub><i>n</i></sub>&nbsp;=&nbsp;<i>K</i><sub>0</sub>·<i>q</i><sup><i>n</i></sup></span></td></tr>
+<tr><td>Влог с равни вноски <span class="m"><i>V</i></span></td><td><span class="m"><i>K</i><sub><i>n</i></sub>&nbsp;=&nbsp;<i>K</i><sub>0</sub>·<i>q</i><sup><i>n</i></sup>&nbsp;+&nbsp;<i>V</i>·<span class="fr"><span><i>q</i><sup><i>n</i></sup>&nbsp;−&nbsp;1</span><span><i>q</i>&nbsp;−&nbsp;1</span></span></span></td></tr></table>
+<h3>Кредит и погасителна вноска</h3>
+<div class="def"><b>Определение.</b> Парична сума, взета назаем от банка, се нарича <b>кредит</b>. Равните вноски, с които се връща заедно с лихвата, се наричат <b>погасителни вноски</b>.</div>
+<p>Нека кредитът е <span class="m"><i>K</i><sub>0</sub></span>, а вноската в края на всеки период е <span class="m"><i>V</i></span>. През всеки период дългът се олихвява, а после намалява с <span class="m"><i>V</i></span>: <span class="m"><i>K</i><sub>1</sub>&nbsp;=&nbsp;<i>K</i><sub>0</sub><i>q</i>&nbsp;−&nbsp;<i>V</i></span>, <span class="m"><i>K</i><sub>2</sub></span> <span class="m">=&nbsp;<i>K</i><sub>1</sub><i>q</i>&nbsp;−&nbsp;<i>V</i></span> <span class="m">=&nbsp;<i>K</i><sub>0</sub><i>q</i><sup>2</sup>&nbsp;−&nbsp;<i>V</i>(<i>q</i>&nbsp;+&nbsp;1)</span> и т.н. След <span class="m"><i>n</i></span> вноски остава да се дължи</p>
+<p><span class="m"><i>K</i><sub><i>n</i></sub>&nbsp;=&nbsp;<i>K</i><sub>0</sub>·<i>q</i><sup><i>n</i></sup>&nbsp;−&nbsp;<i>V</i>·<span class="fr"><span><i>q</i><sup><i>n</i></sup>&nbsp;−&nbsp;1</span><span><i>q</i>&nbsp;−&nbsp;1</span></span></span>.</p>
+<p>Кредитът е погасен, когато <span class="m"><i>K</i><sub><i>n</i></sub>&nbsp;=&nbsp;0</span>. Оттук намираме вноската:</p>
+<div class="fbx"><span class="m"><i>V</i>&nbsp;=&nbsp;<i>K</i><sub>0</sub>·<i>q</i><sup><i>n</i></sup>·<span class="fr"><span><i>q</i>&nbsp;−&nbsp;1</span><span><i>q</i><sup><i>n</i></sup>&nbsp;−&nbsp;1</span></span></span><p>погасителна вноска при <span class="m"><i>n</i></span> периода</p></div>
+<h3>Къде още се използва формулата</h3>
+<table><tr><th>Понятие</th><th>Какво означава</th></tr>
+<tr><td><b>Рента</b></td><td>периодичен доход на равни вноски, който собственикът получава за предоставен капитал, имот или земя</td></tr>
+<tr><td><b>Лизинг</b></td><td>вещта се ползва срещу месечни вноски, които включват част от цената и лихва; собствеността обикновено се прехвърля след последната вноска</td></tr></table>
+<div class="rem"><b>Внимавайте за:</b><br>1. <b>Периода.</b> При месечни вноски делим годишния процент на <span class="m">12</span>, а <span class="m"><i>n</i></span> е броят на месеците.<br>2. <b>Първоначалната вноска.</b> При лизинг тя се изважда от цената – олихвява се само остатъкът.<br>3. <b>Закръгляването.</b> <span class="m"><i>q</i><sup><i>n</i></sup></span> закръгляваме до четвъртия знак, затова отговорите са приблизителни. (Истинската вноска по банков кредит може да е по-различна и заради такси.)</div>
+</section>
+<section id="resheni"><h2>Решени задачи</h2>
+<article><h3>Задача 1</h3><p>Станислав направил влог от <span class="m">2000</span> лв. с лихвен период <span class="m">1</span> година. На колко ще нарасне сумата след <span class="m">6</span> години при:</p><div class="grid"><div class="it"><p class="q"><b>а)</b> проста лихва с годишен лихвен процент <span class="m">7%</span></p><div class="wk"><p><span class="m"><i>K</i><sub>6</sub></span> <span class="m">=&nbsp;2000&nbsp;+&nbsp;0,07·2000·6</span> <span class="m">=&nbsp;2000&nbsp;+&nbsp;840</span></p><p class="ans"><b>Отговор:</b> <span class="m">2840</span> лв.</p></div></div><div class="it"><p class="q"><b>б)</b> сложна лихва с годишен лихвен процент <span class="m">6%</span></p><div class="wk"><p><span class="m"><i>K</i><sub>6</sub></span> <span class="m">=&nbsp;2000·1,06<sup>6</sup></span> <span class="m">≈&nbsp;2000·1,4185</span></p><p class="ans"><b>Отговор:</b> <span class="m">≈&nbsp;2837</span> лв.</p></div></div></div></article>
+<article><h3>Задача 2</h3><p>Иван имал <span class="m">320</span> лв. и направил влог с равни месечни вноски при сложна годишна лихва <span class="m">3%</span>. Каква трябва да е месечната вноска, за да има след една година <span class="m">500</span> лв.?</p><div class="wk"><p><span class="m"><i>K</i><sub>0</sub>&nbsp;=&nbsp;320</span>, <span class="m"><i>K</i><sub>12</sub>&nbsp;=&nbsp;500</span>, <span class="m"><i>q</i>&nbsp;=&nbsp;1&nbsp;+&nbsp;<span class="fr"><span>0,03</span><span>12</span></span>&nbsp;=&nbsp;1,0025</span></p><p><span class="m">1,0025<sup>12</sup>&nbsp;≈&nbsp;1,0304</span></p><p><span class="m">500&nbsp;=&nbsp;320·1,0304&nbsp;+&nbsp;<i>V</i>·<span class="fr"><span>0,0304</span><span>0,0025</span></span></span></p><p><span class="m">500&nbsp;=&nbsp;329,728&nbsp;+&nbsp;12,16<i>V</i></span></p><p><span class="m"><i>V</i>&nbsp;=&nbsp;170,272&nbsp;:&nbsp;12,16</span></p><p class="ans"><b>Отговор:</b> <span class="m"><i>V</i>&nbsp;≈&nbsp;14</span> лв.</p></div></article>
+<article><h3>Задача 3</h3><p>Иван изтеглил потребителски кредит от <span class="m">10&nbsp;000</span> лв. за <span class="m">10</span> месеца при <span class="m">0,5%</span> сложна месечна лихва. Колко лева месечно трябва да внася, ако погасителните вноски са равни?</p><div class="wk"><p><span class="m"><i>q</i>&nbsp;=&nbsp;1,005</span>; <span class="m">1,005<sup>10</sup>&nbsp;≈&nbsp;1,0511</span></p><p><span class="m"><i>V</i></span> <span class="m">=&nbsp;10&nbsp;000·1,0511·<span class="fr"><span>0,005</span><span>0,0511</span></span></span> <span class="m">=&nbsp;<span class="fr"><span>52,555</span><span>0,0511</span></span></span></p><p class="ans"><b>Отговор:</b> <span class="m">≈&nbsp;1028,47</span> лв.</p></div></article>
+<article><h3>Задача 4</h3><p>Бизнесмен вложил <span class="m">100&nbsp;000</span> лв. във фирма за <span class="m">5</span> години при сложна годишна лихва <span class="m">5%</span>. Каква рента ще получава в края на всяка година?</p><div class="wk"><p>Рентата е на равни вноски, затова използваме формулата за погасителна вноска.</p><p><span class="m"><i>q</i>&nbsp;=&nbsp;1,05</span>; <span class="m">1,05<sup>5</sup>&nbsp;≈&nbsp;1,2763</span></p><p><span class="m"><i>V</i></span> <span class="m">=&nbsp;100&nbsp;000·1,2763·<span class="fr"><span>0,05</span><span>0,2763</span></span></span> <span class="m">=&nbsp;<span class="fr"><span>6381,5</span><span>0,2763</span></span></span></p><p class="ans"><b>Отговор:</b> <span class="m">≈&nbsp;23&nbsp;096,27</span> лв.</p></div></article>
+<article><h3>Задача 5</h3><p>Фирма купува на лизинг автомобил за <span class="m">33&nbsp;000</span> лв. с първоначална вноска <span class="m">3000</span> лв. Останалата сума се изплаща с равни месечни вноски за <span class="m">5</span> години при годишен лихвен процент <span class="m">3%</span>. Намерете месечната вноска.</p><div class="wk"><p>Изплащат се <span class="m"><i>K</i><sub>0</sub>&nbsp;=&nbsp;33&nbsp;000&nbsp;−&nbsp;3000&nbsp;=&nbsp;30&nbsp;000</span> лв.</p><p>Месечният процент е <span class="m">3%&nbsp;:&nbsp;12&nbsp;=&nbsp;0,25%</span>, т.е. <span class="m"><i>q</i>&nbsp;=&nbsp;1,0025</span>, а <span class="m"><i>n</i>&nbsp;=&nbsp;60</span>.</p><p><span class="m">1,0025<sup>60</sup>&nbsp;≈&nbsp;1,1616</span></p><p><span class="m"><i>V</i></span> <span class="m">=&nbsp;30&nbsp;000·1,1616·<span class="fr"><span>0,0025</span><span>0,1616</span></span></span> <span class="m">=&nbsp;<span class="fr"><span>87,12</span><span>0,1616</span></span></span></p><p class="ans"><b>Отговор:</b> <span class="m">≈&nbsp;539,11</span> лв.</p></div></article>
+</section>
+<section id="uprazhnenie"><h2>Задачи за упражнение</h2>
+<p>Опитайте сами, след това отворете решението.</p>
+<button type="button" data-all="uprazhnenie">Покажи всички решения</button>
+<article><h3>Задача 6</h3><p>Петър си открил влог с месечна вноска <span class="m">200</span> лв. при сложна годишна лихва <span class="m">3%</span>. За <span class="m">5</span> години сумата е нараснала на <span class="m">14&nbsp;321,92</span> лв. Намерете първоначално внесената сума.</p><details class="sol"><summary>Решение</summary><div><p><span class="m"><i>q</i>&nbsp;=&nbsp;1,0025</span>, <span class="m"><i>n</i>&nbsp;=&nbsp;60</span>, <span class="m">1,0025<sup>60</sup>&nbsp;≈&nbsp;1,1616</span></p><p><span class="m">14&nbsp;321,92&nbsp;=&nbsp;1,1616<i>K</i><sub>0</sub>&nbsp;+&nbsp;200·<span class="fr"><span>0,1616</span><span>0,0025</span></span></span></p><p><span class="m">14&nbsp;321,92&nbsp;=&nbsp;1,1616<i>K</i><sub>0</sub>&nbsp;+&nbsp;12&nbsp;928</span></p><p><span class="m"><i>K</i><sub>0</sub>&nbsp;=&nbsp;1393,92&nbsp;:&nbsp;1,1616</span></p><p class="ans"><b>Отговор:</b> <span class="m">1200</span> лв.</p></div></details></article>
+<article><h3>Задача 7</h3><p>Семейство изтеглило потребителски кредит, който изплаща с равни месечни вноски от <span class="m">708,44</span> лв. за <span class="m">4</span> години при <span class="m">3%</span> годишна лихва. Намерете изтеглената сума, ако тя е число, което се дели на <span class="m">1000</span>.</p><details class="sol"><summary>Решение</summary><div><p><span class="m"><i>q</i>&nbsp;=&nbsp;1,0025</span>, <span class="m"><i>n</i>&nbsp;=&nbsp;48</span>, <span class="m">1,0025<sup>48</sup>&nbsp;≈&nbsp;1,1273</span></p><p><span class="m">708,44&nbsp;=&nbsp;<i>K</i><sub>0</sub>·1,1273·<span class="fr"><span>0,0025</span><span>0,1273</span></span></span></p><p><span class="m"><i>K</i><sub>0</sub></span> <span class="m">=&nbsp;<span class="fr"><span>708,44·0,1273</span><span>1,1273·0,0025</span></span></span> <span class="m">≈&nbsp;32&nbsp;000,1</span></p><p>Сумата се дели на <span class="m">1000</span>.</p><p class="ans"><b>Отговор:</b> <span class="m">32&nbsp;000</span> лв.</p></div></details></article>
+<article><h3>Задача 8</h3><p>Земята на Йордан е оценена на <span class="m">20&nbsp;000</span> лв. Той я дал за ползване на дружество за <span class="m">10</span> години при <span class="m">6%</span> годишна лихва. Каква годишна рента ще получава?</p><details class="sol"><summary>Решение</summary><div><p><span class="m"><i>q</i>&nbsp;=&nbsp;1,06</span>, <span class="m">1,06<sup>10</sup>&nbsp;≈&nbsp;1,7908</span></p><p><span class="m"><i>V</i></span> <span class="m">=&nbsp;20&nbsp;000·1,7908·<span class="fr"><span>0,06</span><span>0,7908</span></span></span> <span class="m">=&nbsp;<span class="fr"><span>2148,96</span><span>0,7908</span></span></span></p><p class="ans"><b>Отговор:</b> <span class="m">≈&nbsp;2717,45</span> лв.</p></div></details></article>
+<article><h3>Задача 9</h3><p>Компютър струва <span class="m">1500</span> лв. и се продава на изплащане с равни вноски за <span class="m">18</span> месеца при <span class="m">0,5%</span> месечна лихва. Намерете месечната вноска, ако <span class="m">1,005<sup>18</sup>&nbsp;≈&nbsp;1,094</span>.</p><details class="sol"><summary>Решение</summary><div><p><span class="m"><i>V</i></span> <span class="m">=&nbsp;1500·1,094·<span class="fr"><span>0,005</span><span>0,094</span></span></span> <span class="m">=&nbsp;<span class="fr"><span>8,205</span><span>0,094</span></span></span></p><p class="ans"><b>Отговор:</b> <span class="m">≈&nbsp;87,29</span> лв.</p></div></details></article>
+<article><h3>Задача 10</h3><p>Цената на кола, взета на лизинг за <span class="m">3</span> години, е <span class="m">25&nbsp;000</span> лв., а първоначалната вноска е <span class="m">3000</span> лв. Каква е месечната вноска, ако годишният лихвен процент е <span class="m">6%</span>?</p><details class="sol"><summary>Решение</summary><div><p><span class="m"><i>K</i><sub>0</sub>&nbsp;=&nbsp;25&nbsp;000&nbsp;−&nbsp;3000&nbsp;=&nbsp;22&nbsp;000</span></p><p><span class="m"><i>q</i>&nbsp;=&nbsp;1,005</span>, <span class="m"><i>n</i>&nbsp;=&nbsp;36</span>, <span class="m">1,005<sup>36</sup>&nbsp;≈&nbsp;1,1967</span></p><p><span class="m"><i>V</i></span> <span class="m">=&nbsp;22&nbsp;000·1,1967·<span class="fr"><span>0,005</span><span>0,1967</span></span></span> <span class="m">=&nbsp;<span class="fr"><span>131,637</span><span>0,1967</span></span></span></p><p class="ans"><b>Отговор:</b> <span class="m">≈&nbsp;669,23</span> лв.</p></div></details></article>
+</section>
+<section id="test"><h2>Тест</h2>
+<p>8 въпроса с по един верен отговор. Всеки верен отговор носи 1 точка.</p>
+<form id="tf"><fieldset data-c="2"><legend><b>1.</b> Кредит се изплаща с месечни вноски за <span class="m">4</span> години. Броят на вноските е:</legend><div class="ops"><label><input type="radio" name="q1" id="q10" value="0"><span><b>А)</b> <span class="m">12</span></span></label><label><input type="radio" name="q1" id="q11" value="1"><span><b>Б)</b> <span class="m">4</span></span></label><label><input type="radio" name="q1" id="q12" value="2"><span><b>В)</b> <span class="m">48</span></span></label><label><input type="radio" name="q1" id="q13" value="3"><span><b>Г)</b> <span class="m">16</span></span></label></div><p class="fb" role="status"></p><details class="sol"><summary>Подробно решение</summary><div><p><span class="m">4·12&nbsp;=&nbsp;48</span>.</p><p class="ans"><b>Отговор:</b> В) <span class="m">48</span></p></div></details></fieldset>
+<fieldset data-c="0"><legend><b>2.</b> Годишната лихва е <span class="m">9%</span>, а вноските са месечни. Тогава <span class="m"><i>q</i></span> е:</legend><div class="ops"><label><input type="radio" name="q2" id="q20" value="0"><span><b>А)</b> <span class="m">1,0075</span></span></label><label><input type="radio" name="q2" id="q21" value="1"><span><b>Б)</b> <span class="m">1,09</span></span></label><label><input type="radio" name="q2" id="q22" value="2"><span><b>В)</b> <span class="m">1,075</span></span></label><label><input type="radio" name="q2" id="q23" value="3"><span><b>Г)</b> <span class="m">1,9</span></span></label></div><p class="fb" role="status"></p><details class="sol"><summary>Подробно решение</summary><div><p><span class="m">9%&nbsp;:&nbsp;12&nbsp;=&nbsp;0,75%&nbsp;=&nbsp;0,0075</span>.</p><p class="ans"><b>Отговор:</b> А) <span class="m">1,0075</span></p></div></details></fieldset>
+<fieldset data-c="3"><legend><b>3.</b> Кола за <span class="m">20&nbsp;000</span> лв. се взема на лизинг с <span class="m">15%</span> първоначална вноска. Сумата <span class="m"><i>K</i><sub>0</sub></span>, която се олихвява, е:</legend><div class="ops"><label><input type="radio" name="q3" id="q30" value="0"><span><b>А)</b> <span class="m">3000</span> лв.</span></label><label><input type="radio" name="q3" id="q31" value="1"><span><b>Б)</b> <span class="m">20&nbsp;000</span> лв.</span></label><label><input type="radio" name="q3" id="q32" value="2"><span><b>В)</b> <span class="m">18&nbsp;500</span> лв.</span></label><label><input type="radio" name="q3" id="q33" value="3"><span><b>Г)</b> <span class="m">17&nbsp;000</span> лв.</span></label></div><p class="fb" role="status"></p><details class="sol"><summary>Подробно решение</summary><div><p><span class="m">20&nbsp;000&nbsp;−&nbsp;3000&nbsp;=&nbsp;17&nbsp;000</span>.</p><p class="ans"><b>Отговор:</b> Г) <span class="m">17&nbsp;000</span> лв.</p></div></details></fieldset>
+<fieldset data-c="1"><legend><b>4.</b> Кредит от <span class="m">1000</span> лв. с лихва <span class="m">10%</span> годишно се връща с една вноска след <span class="m">1</span> година. Тя е:</legend><div class="ops"><label><input type="radio" name="q4" id="q40" value="0"><span><b>А)</b> <span class="m">1000</span> лв.</span></label><label><input type="radio" name="q4" id="q41" value="1"><span><b>Б)</b> <span class="m">1100</span> лв.</span></label><label><input type="radio" name="q4" id="q42" value="2"><span><b>В)</b> <span class="m">110</span> лв.</span></label><label><input type="radio" name="q4" id="q43" value="3"><span><b>Г)</b> <span class="m">1010</span> лв.</span></label></div><p class="fb" role="status"></p><details class="sol"><summary>Подробно решение</summary><div><p>При <span class="m"><i>n</i>&nbsp;=&nbsp;1</span>: <span class="m"><i>V</i>&nbsp;=&nbsp;<i>K</i><sub>0</sub>·<i>q</i>&nbsp;=&nbsp;1100</span>.</p><p class="ans"><b>Отговор:</b> Б) <span class="m">1100</span> лв.</p></div></details></fieldset>
+<fieldset data-c="2"><legend><b>5.</b> Кредит от <span class="m">2100</span> лв. с <span class="m">10%</span> годишна лихва се връща с две равни годишни вноски. Всяка е:</legend><div class="ops"><label><input type="radio" name="q5" id="q50" value="0"><span><b>А)</b> <span class="m">1155</span> лв.</span></label><label><input type="radio" name="q5" id="q51" value="1"><span><b>Б)</b> <span class="m">1050</span> лв.</span></label><label><input type="radio" name="q5" id="q52" value="2"><span><b>В)</b> <span class="m">1210</span> лв.</span></label><label><input type="radio" name="q5" id="q53" value="3"><span><b>Г)</b> <span class="m">1260</span> лв.</span></label></div><p class="fb" role="status"></p><details class="sol"><summary>Подробно решение</summary><div><p><span class="m"><i>V</i></span> <span class="m">=&nbsp;2100·1,21·<span class="fr"><span>0,1</span><span>0,21</span></span></span> <span class="m">=&nbsp;1210</span>.</p><p class="ans"><b>Отговор:</b> В) <span class="m">1210</span> лв.</p></div></details></fieldset>
+<fieldset data-c="0"><legend><b>6.</b> Кредит от <span class="m">1000</span> лв. е с <span class="m">1%</span> месечна лихва и вноска <span class="m">100</span> лв. След първата вноска се дължат:</legend><div class="ops"><label><input type="radio" name="q6" id="q60" value="0"><span><b>А)</b> <span class="m">910</span> лв.</span></label><label><input type="radio" name="q6" id="q61" value="1"><span><b>Б)</b> <span class="m">900</span> лв.</span></label><label><input type="radio" name="q6" id="q62" value="2"><span><b>В)</b> <span class="m">890</span> лв.</span></label><label><input type="radio" name="q6" id="q63" value="3"><span><b>Г)</b> <span class="m">1010</span> лв.</span></label></div><p class="fb" role="status"></p><details class="sol"><summary>Подробно решение</summary><div><p><span class="m">1000·1,01&nbsp;−&nbsp;100&nbsp;=&nbsp;910</span>.</p><p class="ans"><b>Отговор:</b> А) <span class="m">910</span> лв.</p></div></details></fieldset>
+<fieldset data-c="1"><legend><b>7.</b> Ако при същата сума и същата лихва удължим срока на кредита:</legend><div class="ops"><label><input type="radio" name="q7" id="q70" value="0"><span><b>А)</b> вноската расте</span></label><label><input type="radio" name="q7" id="q71" value="1"><span><b>Б)</b> вноската намалява, а общо платеното расте</span></label><label><input type="radio" name="q7" id="q72" value="2"><span><b>В)</b> нищо не се променя</span></label><label><input type="radio" name="q7" id="q73" value="3"><span><b>Г)</b> и вноската, и общо платеното намаляват</span></label></div><p class="fb" role="status"></p><details class="sol"><summary>Подробно решение</summary><div><p>Връщаме по-бавно, затова плащаме лихва за повече периоди.</p><p class="ans"><b>Отговор:</b> Б) вноската намалява, а общо платеното расте</p></div></details></fieldset>
+<fieldset data-c="3"><legend><b>8.</b> Периодичният доход на равни вноски за предоставен капитал или земя се нарича:</legend><div class="ops"><label><input type="radio" name="q8" id="q80" value="0"><span><b>А)</b> кредит</span></label><label><input type="radio" name="q8" id="q81" value="1"><span><b>Б)</b> депозит</span></label><label><input type="radio" name="q8" id="q82" value="2"><span><b>В)</b> капитализация</span></label><label><input type="radio" name="q8" id="q83" value="3"><span><b>Г)</b> рента</span></label></div><p class="fb" role="status"></p><details class="sol"><summary>Подробно решение</summary><div><p>Рентата се пресмята като погасителна вноска.</p><p class="ans"><b>Отговор:</b> Г) рента</p></div></details></fieldset>
+<p id="res" role="status"></p>
+<button class="pri" type="submit">Провери теста</button><button type="reset">Започни отначало</button><button type="button" data-all="test">Покажи всички решения</button></form></section>
+</main>
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <div class="sf-logo" aria-hidden="true">∑</div>
+        <div class="sf-brand-text">
+          <div class="sf-name">Мат Зона</div>
+          <div class="sf-tagline">Образователен портал по математика</div>
+        </div>
+      </div>
+      <ul class="sf-links" aria-label="Навигация във футъра">
+        <li><a href="../index.html">Начало</a></li>
+        <li><a href="../7-klas/index.html">7. клас</a></li>
+        <li><a href="../8-klas/index.html">8. клас</a></li>
+        <li><a href="../9-klas/index.html">9. клас</a></li>
+        <li><a href="../10-klas/index.html">10. клас</a></li>
+        <li><a href="../11-klas/index.html">11. клас</a></li>
+        <li><a href="../igri/index.html">Математически игри</a></li>
+      </ul>
+    </div>
+    <div class="sf-copy">© 2026 Даниела Петрова · Учебни материали с образователна цел</div>
+  </div>
+</footer>
+<script>{
+const f=document.getElementById('tf'),res=document.getElementById('res'),fs=[...f.querySelectorAll('fieldset')];
+const clear=()=>{res.textContent='';fs.forEach(s=>{s.querySelector('.fb').textContent='';s.querySelectorAll('label').forEach(l=>l.className='')})};
+f.addEventListener('submit',e=>{e.preventDefault();clear();let n=0,miss=0;
+ fs.forEach(s=>{const c=s.querySelector('input:checked'),fb=s.querySelector('.fb');
+  if(!c){miss++;fb.textContent='Няма избран отговор.';return}
+  const ok=c.value===s.dataset.c;if(ok)n++;
+  c.closest('label').className=ok?'ok':'no';fb.textContent=ok?'Вярно.':'Грешно. Вижте подробното решение.'});
+ res.textContent=`Резултат: ${n} от ${fs.length} точки`+(miss?`, без отговор: ${miss}`:'')});
+f.addEventListener('change',e=>{if(e.target.type==='radio'){const s=e.target.closest('fieldset');s.querySelector('.fb').textContent='';s.querySelectorAll('label').forEach(l=>l.className='');res.textContent=''}});
+const btns=[...document.querySelectorAll('[data-all]')];
+const sync=b=>{const d=[...document.querySelectorAll('#'+b.dataset.all+' details')];const all=d.every(x=>x.open);b.textContent=all?'Скрий всички решения':'Покажи всички решения';return[d,all]};
+btns.forEach(b=>{b.addEventListener('click',()=>{const[d,all]=sync(b);d.forEach(x=>x.open=!all);sync(b)});
+ document.querySelectorAll('#'+b.dataset.all+' details').forEach(x=>x.addEventListener('toggle',()=>sync(b)))});
+f.addEventListener('reset',()=>{clear();document.querySelectorAll('#test details').forEach(x=>x.open=false)});
+}</script>
+<script src="../urok.js?v=20261220" defer></script>
+<script src="../totop.js?v=20261215" defer></script>
+</body>
+</html>
