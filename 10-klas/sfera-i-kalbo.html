@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="bg"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Сфера и кълбо – урок за 10 клас</title>
+<style>
+:root{--ink:#22201f;--mut:#655f5c;--red:#b3213f;--blue:#1f5f99;--green:#2f6b36;--line:#ddd6d2;--yel:#fff3c4;--pink:#fbeef0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+main{padding:0 18px}
+h1{text-align:center;text-wrap:balance;font-size:clamp(28px,5.5vw,42px);line-height:1.15;margin:0 0 8px}
+h2{font-size:28px;line-height:1.2;margin:52px 0 14px;padding-bottom:8px;border-bottom:3px solid var(--red)}
+h3{font-size:20px;margin:30px 0 8px;color:var(--red)}
+p{margin:8px 0}
+a{color:var(--red);padding:6px 0}
+.m{font-family:"Cambria Math",Cambria,"Times New Roman",Georgia,serif;font-size:1.12em;white-space:nowrap}
+.m i{padding-right:.04em}
+sup,sub{font-size:.68em;line-height:0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;font-size:.88em;margin:0 .15em}
+.fr>span{padding:0 .25em}.fr>span+span{border-top:1.3px solid;padding-top:.08em}
+.sq{display:inline-flex;vertical-align:middle;align-items:stretch;margin:0 .06em;line-height:1.2}
+.sq>svg{width:.55em;flex:none;overflow:visible}
+.sq path{fill:none;stroke:currentColor;stroke-width:1.3px;vector-effect:non-scaling-stroke}
+.sq>span{border-top:1.3px solid;padding:.08em .12em 0 .08em;display:inline-block}
+.def{background:var(--yel);padding:14px 18px;border-radius:8px;margin:16px 0}
+.rem{border:2px dashed var(--red);border-radius:10px;padding:14px 18px;margin:22px 0}
+.tri{text-align:center;padding:16px 10px;border:1px solid var(--line);border-radius:10px;margin:18px 0}
+.tri>.m{font-size:34px}
+.bp+sup{position:relative;top:-.9em}
+.bp{font-size:2em;line-height:.5;vertical-align:middle;font-weight:300;display:inline-block;transform:translateY(-.06em)}
+.tri div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;font-size:15px;line-height:1.35;margin-top:8px}
+.tri b{display:block}
+.ca{color:var(--red)}.cb{color:var(--blue)}.cc{color:var(--green)}
+.tri>.m .ca,.tri>.m .cb,.tri>.m .cc{font-weight:700}
+table{width:100%;border-collapse:collapse;margin:16px 0}
+th,td{border:1px solid #cdb96b;padding:9px 10px;text-align:left;vertical-align:middle}
+th{background:#f6dd7a}td{background:#fffbea}
+.it{border-top:1px solid var(--line);padding:12px 0}
+.q{font-size:1.06em;margin:0}
+.wk{background:#faf8f7;border-radius:8px;padding:8px 16px;margin-top:8px}
+.ans{color:var(--green)}
+.warn{background:var(--pink);border-radius:6px;padding:8px 12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;align-items:start}
+button,summary{font-family:inherit;font-size:16px;font-weight:600;cursor:pointer}
+button{background:#fff;color:var(--red);border:2px solid var(--red);border-radius:8px;min-height:44px;padding:8px 16px;margin:4px 8px 4px 0}
+button.pri{background:var(--red);color:#fff}
+summary{color:var(--red);padding:9px 0;width:max-content;max-width:100%}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.sol>div{background:#faf8f7;border-radius:8px;padding:8px 14px}
+fieldset{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:16px 0}
+legend{float:left;width:100%;padding:0;margin-bottom:8px}
+.ops{clear:both;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+label{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-height:48px;cursor:pointer}
+input{width:20px;height:20px;accent-color:var(--red);flex:none;margin:0}
+label:has(:checked){border-color:var(--red)}
+label.ok{background:#e8f4e8;border-color:var(--green)}label.no{background:var(--pink);border-color:var(--red)}
+.fb{font-weight:600;margin:8px 0 0}.fb:empty{display:none}
+#res{font-size:20px;font-weight:700}
+main{padding-bottom:60px}
+.fbx{text-align:center;padding:18px 10px;border:2px solid var(--red);border-radius:12px;margin:18px 0;background:#fff}
+.fbx>.m{font-size:30px}
+.fbx p{margin:4px 0;color:var(--mut);font-size:15px}
+.eq{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.note{border:1px solid var(--ink);border-radius:6px;padding:6px 12px;font-size:15px;display:inline-block;margin:6px 0}
+.st td:first-child{text-align:center;font-weight:700;width:2.2em}
+.st td:last-child{background:#eef5fb}.st th:last-child{background:#cfe2f3}
+@media(max-width:620px){.fbx>.m{font-size:23px}.grid,.ops{grid-template-columns:minmax(0,1fr)}table{font-size:14px}th,td{padding:7px 6px}}
+@media print{button{display:none}.it,fieldset{break-inside:avoid}}
+.tfig{margin:1rem auto;text-align:center}.tfig svg{max-width:100%;height:auto}.tfig figcaption{font-size:.95em;color:#555}
+.sys{display:inline-flex;flex-direction:column;vertical-align:middle;border-left:2px solid currentColor;padding:.05em 0 .05em .45em;margin:.15em .25em;line-height:1.7;text-align:left}.sys>span{white-space:nowrap}
+td.c,th.c{text-align:center}
+.figs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px}.figs .tfig{margin:8px 0}
+</style>
+<link rel="stylesheet" href="../footer.css?v=20261126m">
+<link rel="stylesheet" href="../urok.css?v=20261220b">
+</head>
+<body>
+<div class="bg" id="bg" aria-hidden="true" data-sym='["S = 4πr²", "V = 4πr³/3", "d = 2r", "B = πr²", "r₂ = 2r₁", "V₂ = 8V₁", "6³ + 8³ + 10³ = 12³", "r = √6", "24π", "8√6π", "100π", "500π/3", "288π", "400π", "r = 3", "36π", "OA = r", "3 : 2"]'></div>
+<main class="urok">
+<nav class="snav" aria-label="Главно меню">
+  <a href="../index.html">Начало</a>
+  <a href="index.html">10. клас</a>
+</nav>
+<h1 style="text-align: center;">Сфера и кълбо</h1>
+<nav class="tnav" aria-label="Съдържание на урока">
+<a href="#teoria">Теория</a><a href="#resheni">Решени задачи</a><a href="#uprazhnenie">Упражнение</a><a href="#test">Тест</a>
+</nav>
+<section id="teoria"><h2>Кратка теория</h2>
+<div class="def"><b>Определение.</b> Множеството от всички точки в пространството, които са на разстояние <span class="m"><i>r</i></span> от дадена точка <span class="m"><i>O</i></span>, се нарича <b>сфера</b> с център <span class="m"><i>O</i></span> и радиус <span class="m"><i>r</i></span>.</div>
+<figure class="tfig"><svg viewBox="-110 -110 220 220" width="220" height="220" role="img" aria-label="Сфера"><g font-family="serif"><circle cx="0.0" cy="0.0" r="82.0" fill="none" fill-opacity="0" stroke="#333" stroke-width="1.9"/><path d="M-82.0 0.0A82.0 22.1 0 0 0 82.0 0.0" fill="none" stroke="#333" stroke-width="1.9"/><path d="M-82.0 0.0A82.0 22.1 0 0 1 82.0 0.0" fill="none" stroke="#777" stroke-width="1.9" stroke-dasharray="5 4"/><line x1="-82.0" y1="0.0" x2="82.0" y2="0.0" stroke="#1f5f99" stroke-width="1.9" stroke-dasharray="5 4"/><line x1="0.0" y1="0.0" x2="0.0" y2="-82.0" stroke="#c8283c" stroke-width="1.9" stroke-dasharray="5 4"/><line x1="0.0" y1="0.0" x2="-47.0" y2="18.1" stroke="#c8283c" stroke-width="1.9" stroke-dasharray="5 4"/><circle cx="-82.0" cy="0.0" r="3" fill="#222"/><text x="-95.0" y="5.0" fill="#222" font-size="15" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" font-style="italic">A</text><circle cx="82.0" cy="0.0" r="3" fill="#222"/><text x="95.0" y="5.0" fill="#222" font-size="15" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" font-style="italic">B</text><circle cx="0.0" cy="-82.0" r="3" fill="#222"/><text x="0.0" y="-91.0" fill="#222" font-size="15" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" font-style="italic">C</text><circle cx="-47.0" cy="18.1" r="3" fill="#222"/><text x="-52.0" y="37.1" fill="#222" font-size="15" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" font-style="italic">D</text><text x="9.0" y="-41.0" fill="#c8283c" font-size="15" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" font-style="italic">r</text><text x="43.0" y="-4.0" fill="#1f5f99" font-size="15" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" font-style="italic">r</text><text x="-34.0" y="8.0" fill="#c8283c" font-size="15" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" font-style="italic">r</text><circle cx="0.0" cy="0.0" r="3" fill="#222"/><text x="10.0" y="15.0" fill="#222" font-size="15" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" font-style="italic">O</text></g></svg><figcaption><span class="m"><i>O</i><i>A</i>&nbsp;=&nbsp;<i>O</i><i>B</i>&nbsp;=&nbsp;<i>O</i><i>C</i>&nbsp;=&nbsp;<i>O</i><i>D</i>&nbsp;=&nbsp;<i>r</i></span></figcaption></figure>
+<table><tr><th>Елемент</th><th>Какво е</th></tr>
+<tr><td>център</td><td>точката <span class="m"><i>O</i></span>; сферата е симетрична спрямо нея</td></tr>
+<tr><td>радиус (<span class="m"><i>r</i></span>)</td><td>отсечка, която свързва центъра с точка от сферата</td></tr>
+<tr><td>диаметър (<span class="m"><i>d</i></span>)</td><td>отсечка между две точки от сферата, която минава през центъра; <span class="m"><i>d</i>&nbsp;=&nbsp;2<i>r</i></span></td></tr>
+<tr><td>голяма окръжност</td><td>окръжност върху сферата с център <span class="m"><i>O</i></span> и радиус <span class="m"><i>r</i></span></td></tr></table>
+<div class="def"><b>Определение.</b> Частта от пространството, заградена от сфера, заедно със сферата, се нарича <b>кълбо</b>. Разстоянието от всяка негова точка до центъра е по-малко или равно на <span class="m"><i>r</i></span>.</div>
+<table><tr><th></th><th>Сфера</th><th>Кълбо</th></tr>
+<tr><td>какво е</td><td>само повърхнината</td><td>плътно тяло</td></tr>
+<tr><td>получава се при въртене около диаметър на</td><td>полуокръжност</td><td>полукръг</td></tr>
+<tr><td>в равнината съответства на</td><td>окръжност</td><td>кръг</td></tr>
+<tr><td>пример</td><td>сапунен мехур</td><td>метална сачма</td></tr></table>
+<p><b>Голям кръг</b> на кълбото е кръгът, ограден от голяма окръжност. Лицето му е <span class="m">π<i>r</i><sup>2</sup></span>.</p>
+<h3>Формули</h3>
+<div class="fbx"><span class="m"><i>S</i>&nbsp;=&nbsp;4π<i>r</i><sup>2</sup></span><p>лице на сфера</p></div>
+<div class="fbx"><span class="m"><i>V</i>&nbsp;=&nbsp;<span class="fr"><span>4</span><span>3</span></span>π<i>r</i><sup>3</sup></span><p>обем на кълбо</p></div>
+<div class="rem"><b>Отношения.</b> Ако радиусите на две кълба се отнасят както <span class="m"><i>m</i>&nbsp;:&nbsp;<i>n</i></span>, лицата на повърхнините им се отнасят както <span class="m"><i>m</i><sup>2</sup>&nbsp;:&nbsp;<i>n</i><sup>2</sup></span>, а обемите – както <span class="m"><i>m</i><sup>3</sup>&nbsp;:&nbsp;<i>n</i><sup>3</sup></span>. Сферата не може да се разгъне – тя няма развивка.</div>
+</section>
+<section id="resheni"><h2>Решени задачи</h2>
+<article><h3>Задача 1</h3><p>Отношението на лицата на повърхнините на две топки е <span class="m">9&nbsp;:&nbsp;4</span>. Намерете отношението на радиусите на тези топки.</p><div class="wk"><p><span class="m"><span class="fr"><span>4π<i>r</i><sup>2</sup></span><span>4π<i>r</i><sub>1</sub><sup>2</sup></span></span>&nbsp;=&nbsp;<span class="fr"><span>9</span><span>4</span></span></span></p><p><span class="m"><span class="bp">(</span><span><span class="fr"><span><i>r</i></span><span><i>r</i><sub>1</sub></span></span></span><span class="bp">)</span><sup>2</sup>&nbsp;=&nbsp;<span class="fr"><span>9</span><span>4</span></span></span>, <span class="m"><span class="fr"><span><i>r</i></span><span><i>r</i><sub>1</sub></span></span>&nbsp;=&nbsp;<span class="fr"><span>3</span><span>2</span></span></span></p><p class="ans"><b>Отговор:</b> <span class="m">3&nbsp;:&nbsp;2</span></p></div></article>
+<article><h3>Задача 2</h3><p>Лицето на повърхнината на сфера с радиус <span class="m"><i>r</i><sub>1</sub></span> е равно на една четвърт от лицето на повърхнината на сфера с радиус <span class="m"><i>r</i><sub>2</sub></span>. Намерете отношението на обемите на двете кълба, заградени от тези сфери.</p><div class="wk"><p><span class="m">4π<i>r</i><sub>2</sub><sup>2</sup>&nbsp;=&nbsp;4·4π<i>r</i><sub>1</sub><sup>2</sup></span>, <span class="m"><i>r</i><sub>2</sub>&nbsp;=&nbsp;2<i>r</i><sub>1</sub></span></p><p><span class="m"><i>V</i><sub>2</sub></span> <span class="m">=&nbsp;<span class="fr"><span>4</span><span>3</span></span>π(2<i>r</i><sub>1</sub>)<sup>3</sup></span> <span class="m">=&nbsp;8·<span class="fr"><span>4</span><span>3</span></span>π<i>r</i><sub>1</sub><sup>3</sup></span> <span class="m">=&nbsp;8<i>V</i><sub>1</sub></span></p><p class="ans"><b>Отговор:</b> <span class="m"><i>V</i><sub>1</sub>&nbsp;:&nbsp;<i>V</i><sub>2</sub>&nbsp;=&nbsp;1&nbsp;:&nbsp;8</span></p></div></article>
+<article><h3>Задача 3</h3><p>Три метални кълба с радиуси <span class="m">6</span> cm, <span class="m">8</span> cm и <span class="m">10</span> cm са претопени и от тях е направено ново кълбо. Намерете радиуса му. (Загубите на метал при претопяването се пренебрегват.)</p><div class="wk"><p>Обемът на новото кълбо е сборът от трите обема.</p><p><span class="m"><i>V</i></span> <span class="m">=&nbsp;<span class="fr"><span>4</span><span>3</span></span>π(6<sup>3</sup>&nbsp;+&nbsp;8<sup>3</sup>&nbsp;+&nbsp;10<sup>3</sup>)</span> <span class="m">=&nbsp;<span class="fr"><span>4</span><span>3</span></span>π(216&nbsp;+&nbsp;512&nbsp;+&nbsp;1000)</span> <span class="m">=&nbsp;<span class="fr"><span>4</span><span>3</span></span>π·1728</span></p><p><span class="m"><i>r</i><sup>3</sup>&nbsp;=&nbsp;1728&nbsp;=&nbsp;12<sup>3</sup></span></p><p class="ans"><b>Отговор:</b> <span class="m">12</span> cm</p></div></article>
+<article><h3>Задача 4</h3><p>Лицето на големия кръг на кълбо е <span class="m">6π</span> cm<sup>2</sup>. Намерете обема на кълбото и лицето на повърхнината на сферата, която го загражда.</p><figure class="tfig"><svg viewBox="-94 -94 188 188" width="188" height="188" role="img" aria-label="Кълбо с оцветен голям кръг"><g font-family="serif"><circle cx="0.0" cy="0.0" r="66.0" fill="none" fill-opacity="0" stroke="#333" stroke-width="1.9"/><path d="M-66.0 0.0A66.0 17.8 0 0 0 66.0 0.0" fill="none" stroke="#333" stroke-width="1.9"/><path d="M-66.0 0.0A66.0 17.8 0 0 1 66.0 0.0" fill="none" stroke="#777" stroke-width="1.9" stroke-dasharray="5 4"/><ellipse cx="0" cy="0" rx="66" ry="17.8" fill="#c8283c" fill-opacity=".16"/><line x1="0.0" y1="0.0" x2="66.0" y2="0.0" stroke="#c8283c" stroke-width="1.9" stroke-dasharray="5 4"/><text x="36.0" y="-4.0" fill="#c8283c" font-size="15" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" font-style="italic">r</text><circle cx="0.0" cy="0.0" r="3" fill="#222"/><text x="10.0" y="15.0" fill="#222" font-size="15" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" font-style="italic">O</text></g></svg><figcaption>голям кръг на кълбото</figcaption></figure><div class="wk"><p><span class="m">π<i>r</i><sup>2</sup>&nbsp;=&nbsp;6π</span>, <span class="m"><i>r</i>&nbsp;=&nbsp;<span class="sq"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12.5L2.4 11L5.4 19L9.9 .6"/></svg><span>6</span></span></span></p><p><span class="m"><i>S</i>&nbsp;=&nbsp;4π·6</span></p><p><span class="m"><i>V</i>&nbsp;=&nbsp;<span class="fr"><span>4</span><span>3</span></span>π(<span class="sq"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12.5L2.4 11L5.4 19L9.9 .6"/></svg><span>6</span></span>)<sup>3</sup>&nbsp;=&nbsp;<span class="fr"><span>4</span><span>3</span></span>π·6<span class="sq"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12.5L2.4 11L5.4 19L9.9 .6"/></svg><span>6</span></span></span></p><p class="ans"><b>Отговор:</b> <span class="m"><i>V</i>&nbsp;=&nbsp;8<span class="sq"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12.5L2.4 11L5.4 19L9.9 .6"/></svg><span>6</span></span>π</span> cm<sup>3</sup>, <span class="m"><i>S</i>&nbsp;=&nbsp;24π</span> cm<sup>2</sup></p></div></article>
+</section>
+<section id="uprazhnenie"><h2>Задачи за упражнение</h2>
+<p>Опитайте сами, след това отворете решението.</p>
+<button type="button" data-all="uprazhnenie">Покажи всички решения</button>
+<article><h3>Задача 6</h3><p>Намерете лицето на повърхнината на сфера и обема на кълбо с радиус <span class="m">5</span> cm.</p><details class="sol"><summary>Решение</summary><div><p><span class="m"><i>S</i>&nbsp;=&nbsp;4π·25</span></p><p><span class="m"><i>V</i>&nbsp;=&nbsp;<span class="fr"><span>4</span><span>3</span></span>π·125</span></p><p class="ans"><b>Отговор:</b> <span class="m"><i>S</i>&nbsp;=&nbsp;100π</span> cm<sup>2</sup>, <span class="m"><i>V</i>&nbsp;=&nbsp;<span class="fr"><span>500π</span><span>3</span></span></span> cm<sup>3</sup></p></div></details></article>
+<article><h3>Задача 7</h3><p>Колко пъти ще се намали обемът на кълбо, ако радиусът му се намали <span class="m">2</span> пъти?</p><details class="sol"><summary>Решение</summary><div><p><span class="m"><i>V</i><sub>1</sub>&nbsp;=&nbsp;<span class="fr"><span>4</span><span>3</span></span>π<span class="bp">(</span><span><span class="fr"><span><i>r</i></span><span>2</span></span></span><span class="bp">)</span><sup>3</sup>&nbsp;=&nbsp;<span class="fr"><span>1</span><span>8</span></span>·<span class="fr"><span>4</span><span>3</span></span>π<i>r</i><sup>3</sup>&nbsp;=&nbsp;<span class="fr"><span><i>V</i></span><span>8</span></span></span></p><p class="ans"><b>Отговор:</b> <span class="m">8</span> пъти</p></div></details></article>
+<article><h3>Задача 8</h3><p>Колко метални сачми с диаметър <span class="m">2</span> cm са необходими, за да се направи плътен метален цилиндър с радиус <span class="m">2</span> cm и височина <span class="m">4</span> cm?</p><details class="sol"><summary>Решение</summary><div><p>Обем на сачма: <span class="m"><span class="fr"><span>4</span><span>3</span></span>π·1<sup>3</sup>&nbsp;=&nbsp;<span class="fr"><span>4π</span><span>3</span></span></span></p><p>Обем на цилиндъра: <span class="m">π·4·4&nbsp;=&nbsp;16π</span></p><p><span class="m">16π&nbsp;:&nbsp;<span class="fr"><span>4π</span><span>3</span></span></span></p><p class="ans"><b>Отговор:</b> <span class="m">12</span> сачми</p></div></details></article>
+<article><h3>Задача 9</h3><p>Измервателната апаратура на сферичен метеорологичен балон с диаметър <span class="m">2</span> m заема <span class="m">90</span>% от обема му. Колко кубически метра въздух има в балона? (Отговора закръглете до стотните.)</p><details class="sol"><summary>Решение</summary><div><p><span class="m"><i>r</i>&nbsp;=&nbsp;1</span>, <span class="m"><i>V</i>&nbsp;=&nbsp;<span class="fr"><span>4π</span><span>3</span></span>&nbsp;≈&nbsp;4,189</span></p><p>Въздухът е <span class="m">10</span>% от обема: <span class="m">0,1·4,189&nbsp;≈&nbsp;0,419</span></p><p class="ans"><b>Отговор:</b> <span class="m">≈&nbsp;0,42</span> m<sup>3</sup></p></div></details></article>
+<article><h3>Задача 10</h3><p>Колко пъти обемът на Слънцето е по-голям от обема на Земята, ако радиусите им са приблизително <span class="m">695&nbsp;000</span> km и <span class="m">6369</span> km?</p><details class="sol"><summary>Решение</summary><div><p><span class="m"><span class="fr"><span><i>V</i><sub>1</sub></span><span><i>V</i><sub>2</sub></span></span></span> <span class="m">=&nbsp;<span class="bp">(</span><span><span class="fr"><span>695&nbsp;000</span><span>6369</span></span></span><span class="bp">)</span><sup>3</sup></span> <span class="m">≈&nbsp;109,12<sup>3</sup></span> <span class="m">≈&nbsp;1&nbsp;299&nbsp;000</span></p><p class="ans"><b>Отговор:</b> приблизително <span class="m">1&nbsp;300&nbsp;000</span> пъти</p></div></details></article>
+<article><h3>Задача 11</h3><p>Обемът на едно кълбо е <span class="m">288π</span> cm<sup>3</sup>, а лицето на повърхнината на сфера, която загражда друго кълбо, е <span class="m">400π</span> cm<sup>2</sup>. Намерете отношението на радиусите на двете кълба.</p><details class="sol"><summary>Решение</summary><div><p><span class="m"><span class="fr"><span>4</span><span>3</span></span>π<i>r</i><sub>1</sub><sup>3</sup>&nbsp;=&nbsp;288π</span>, <span class="m"><i>r</i><sub>1</sub><sup>3</sup>&nbsp;=&nbsp;216</span>, <span class="m"><i>r</i><sub>1</sub>&nbsp;=&nbsp;6</span></p><p><span class="m">4π<i>r</i><sub>2</sub><sup>2</sup>&nbsp;=&nbsp;400π</span>, <span class="m"><i>r</i><sub>2</sub><sup>2</sup>&nbsp;=&nbsp;100</span>, <span class="m"><i>r</i><sub>2</sub>&nbsp;=&nbsp;10</span></p><p><span class="m"><i>r</i><sub>1</sub>&nbsp;:&nbsp;<i>r</i><sub>2</sub>&nbsp;=&nbsp;6&nbsp;:&nbsp;10</span></p><p class="ans"><b>Отговор:</b> <span class="m">3&nbsp;:&nbsp;5</span></p></div></details></article>
+<article><h3>Задача 12</h3><p>Намерете радиуса на сфера (в сантиметри), лицето на повърхнината на която е числено равно на обема на кълбото, което сферата загражда.</p><details class="sol"><summary>Решение</summary><div><p><span class="m">4π<i>r</i><sup>2</sup>&nbsp;=&nbsp;<span class="fr"><span>4</span><span>3</span></span>π<i>r</i><sup>3</sup></span>, <span class="m"><i>r</i>&nbsp;&gt;&nbsp;0</span></p><p><span class="m">1&nbsp;=&nbsp;<span class="fr"><span><i>r</i></span><span>3</span></span></span></p><p class="ans"><b>Отговор:</b> <span class="m">3</span> cm</p></div></details></article>
+<article><h3>Задача 13</h3><p>Радарите на станция за управление на въздушния трафик са предпазени от сфера с диаметър <span class="m">6</span> m. През няколко години повърхността на сферата трябва да се ремонтира. На ден се ремонтират по <span class="m">3</span> m<sup>2</sup>. Колко дни най-малко са необходими, за да се извърши ремонт на цялата сфера?</p><details class="sol"><summary>Решение</summary><div><p><span class="m"><i>S</i>&nbsp;=&nbsp;4π·3<sup>2</sup>&nbsp;=&nbsp;36π&nbsp;≈&nbsp;113,1</span> m<sup>2</sup></p><p><span class="m">113,1&nbsp;:&nbsp;3&nbsp;≈&nbsp;37,7</span></p><p>Броят на дните е цяло число, затова закръгляме нагоре.</p><p class="ans"><b>Отговор:</b> <span class="m">38</span> дни</p></div></details></article>
+</section>
+<section id="test"><h2>Тест</h2>
+<p>8 въпроса с по един верен отговор. Всеки верен отговор носи 1 точка.</p>
+<form id="tf"><fieldset data-c="0"><legend><b>1.</b> Сфера има радиус <span class="m">3</span>. Лицето ѝ е:</legend><div class="ops"><label><input type="radio" name="q1" id="q10" value="0"><span><b>А)</b> <span class="m">36π</span></span></label><label><input type="radio" name="q1" id="q11" value="1"><span><b>Б)</b> <span class="m">12π</span></span></label><label><input type="radio" name="q1" id="q12" value="2"><span><b>В)</b> <span class="m">9π</span></span></label><label><input type="radio" name="q1" id="q13" value="3"><span><b>Г)</b> <span class="m">27π</span></span></label></div><p class="fb" role="status"></p><details class="sol"><summary>Подробно решение</summary><div><p><span class="m">4π·9</span>.</p><p class="ans"><b>Отговор:</b> А) <span class="m">36π</span></p></div></details></fieldset>
+<fieldset data-c="3"><legend><b>2.</b> Кълбо има радиус <span class="m">3</span>. Обемът му е:</legend><div class="ops"><label><input type="radio" name="q2" id="q20" value="0"><span><b>А)</b> <span class="m">27π</span></span></label><label><input type="radio" name="q2" id="q21" value="1"><span><b>Б)</b> <span class="m">12π</span></span></label><label><input type="radio" name="q2" id="q22" value="2"><span><b>В)</b> <span class="m">108π</span></span></label><label><input type="radio" name="q2" id="q23" value="3"><span><b>Г)</b> <span class="m">36π</span></span></label></div><p class="fb" role="status"></p><details class="sol"><summary>Подробно решение</summary><div><p><span class="m"><span class="fr"><span>4</span><span>3</span></span>π·27</span>.</p><p class="ans"><b>Отговор:</b> Г) <span class="m">36π</span></p></div></details></fieldset>
+<fieldset data-c="1"><legend><b>3.</b> Кое се получава при въртене на полукръг около диаметъра му?</legend><div class="ops"><label><input type="radio" name="q3" id="q30" value="0"><span><b>А)</b> цилиндър</span></label><label><input type="radio" name="q3" id="q31" value="1"><span><b>Б)</b> кълбо</span></label><label><input type="radio" name="q3" id="q32" value="2"><span><b>В)</b> конус</span></label><label><input type="radio" name="q3" id="q33" value="3"><span><b>Г)</b> сфера</span></label></div><p class="fb" role="status"></p><details class="sol"><summary>Подробно решение</summary><div><p>Полукръгът описва плътно тяло.</p><p class="ans"><b>Отговор:</b> Б) кълбо</p></div></details></fieldset>
+<fieldset data-c="2"><legend><b>4.</b> Лицето на сфера е <span class="m">64π</span>. Радиусът ѝ е:</legend><div class="ops"><label><input type="radio" name="q4" id="q40" value="0"><span><b>А)</b> <span class="m">8</span></span></label><label><input type="radio" name="q4" id="q41" value="1"><span><b>Б)</b> <span class="m">16</span></span></label><label><input type="radio" name="q4" id="q42" value="2"><span><b>В)</b> <span class="m">4</span></span></label><label><input type="radio" name="q4" id="q43" value="3"><span><b>Г)</b> <span class="m">2</span></span></label></div><p class="fb" role="status"></p><details class="sol"><summary>Подробно решение</summary><div><p><span class="m"><i>r</i><sup>2</sup>&nbsp;=&nbsp;16</span>.</p><p class="ans"><b>Отговор:</b> В) <span class="m">4</span></p></div></details></fieldset>
+<fieldset data-c="3"><legend><b>5.</b> Радиусът на кълбо се увеличава <span class="m">3</span> пъти. Обемът се увеличава:</legend><div class="ops"><label><input type="radio" name="q5" id="q50" value="0"><span><b>А)</b> <span class="m">3</span> пъти</span></label><label><input type="radio" name="q5" id="q51" value="1"><span><b>Б)</b> <span class="m">9</span> пъти</span></label><label><input type="radio" name="q5" id="q52" value="2"><span><b>В)</b> <span class="m">12</span> пъти</span></label><label><input type="radio" name="q5" id="q53" value="3"><span><b>Г)</b> <span class="m">27</span> пъти</span></label></div><p class="fb" role="status"></p><details class="sol"><summary>Подробно решение</summary><div><p>Обемът зависи от <span class="m"><i>r</i><sup>3</sup></span>.</p><p class="ans"><b>Отговор:</b> Г) <span class="m">27</span> пъти</p></div></details></fieldset>
+<fieldset data-c="0"><legend><b>6.</b> Лицето на голям кръг на кълбо е <span class="m">5π</span>. Лицето на сферата е:</legend><div class="ops"><label><input type="radio" name="q6" id="q60" value="0"><span><b>А)</b> <span class="m">20π</span></span></label><label><input type="radio" name="q6" id="q61" value="1"><span><b>Б)</b> <span class="m">10π</span></span></label><label><input type="radio" name="q6" id="q62" value="2"><span><b>В)</b> <span class="m">25π</span></span></label><label><input type="radio" name="q6" id="q63" value="3"><span><b>Г)</b> <span class="m">5π</span></span></label></div><p class="fb" role="status"></p><details class="sol"><summary>Подробно решение</summary><div><p><span class="m">4π<i>r</i><sup>2</sup></span> е <span class="m">4</span> пъти лицето на големия кръг.</p><p class="ans"><b>Отговор:</b> А) <span class="m">20π</span></p></div></details></fieldset>
+<fieldset data-c="1"><legend><b>7.</b> Обемите на две кълба се отнасят както <span class="m">1&nbsp;:&nbsp;8</span>. Лицата на повърхнините им се отнасят както:</legend><div class="ops"><label><input type="radio" name="q7" id="q70" value="0"><span><b>А)</b> <span class="m">1&nbsp;:&nbsp;8</span></span></label><label><input type="radio" name="q7" id="q71" value="1"><span><b>Б)</b> <span class="m">1&nbsp;:&nbsp;4</span></span></label><label><input type="radio" name="q7" id="q72" value="2"><span><b>В)</b> <span class="m">1&nbsp;:&nbsp;2</span></span></label><label><input type="radio" name="q7" id="q73" value="3"><span><b>Г)</b> <span class="m">1&nbsp;:&nbsp;16</span></span></label></div><p class="fb" role="status"></p><details class="sol"><summary>Подробно решение</summary><div><p>Радиусите се отнасят както <span class="m">1&nbsp;:&nbsp;2</span>.</p><p class="ans"><b>Отговор:</b> Б) <span class="m">1&nbsp;:&nbsp;4</span></p></div></details></fieldset>
+<fieldset data-c="2"><legend><b>8.</b> Кълбо с радиус <span class="m">1</span> и цилиндър с радиус <span class="m">1</span> имат равни обеми. Височината на цилиндъра е:</legend><div class="ops"><label><input type="radio" name="q8" id="q80" value="0"><span><b>А)</b> <span class="m">4</span></span></label><label><input type="radio" name="q8" id="q81" value="1"><span><b>Б)</b> <span class="m">1</span></span></label><label><input type="radio" name="q8" id="q82" value="2"><span><b>В)</b> <span class="m"><span class="fr"><span>4</span><span>3</span></span></span></span></label><label><input type="radio" name="q8" id="q83" value="3"><span><b>Г)</b> <span class="m"><span class="fr"><span>3</span><span>4</span></span></span></span></label></div><p class="fb" role="status"></p><details class="sol"><summary>Подробно решение</summary><div><p><span class="m">π<i>h</i>&nbsp;=&nbsp;<span class="fr"><span>4</span><span>3</span></span>π</span>.</p><p class="ans"><b>Отговор:</b> В) <span class="m"><span class="fr"><span>4</span><span>3</span></span></span></p></div></details></fieldset>
+<p id="res" role="status"></p>
+<button class="pri" type="submit">Провери теста</button><button type="reset">Започни отначало</button><button type="button" data-all="test">Покажи всички решения</button></form></section>
+</main>
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <div class="sf-logo" aria-hidden="true">∑</div>
+        <div class="sf-brand-text">
+          <div class="sf-name">Мат Зона</div>
+          <div class="sf-tagline">Образователен портал по математика</div>
+        </div>
+      </div>
+      <ul class="sf-links" aria-label="Навигация във футъра">
+        <li><a href="../index.html">Начало</a></li>
+        <li><a href="../7-klas/index.html">7. клас</a></li>
+        <li><a href="../8-klas/index.html">8. клас</a></li>
+        <li><a href="../9-klas/index.html">9. клас</a></li>
+        <li><a href="../10-klas/index.html">10. клас</a></li>
+        <li><a href="../11-klas/index.html">11. клас</a></li>
+        <li><a href="../igri/index.html">Математически игри</a></li>
+      </ul>
+    </div>
+    <div class="sf-copy">© 2026 Даниела Петрова · Учебни материали с образователна цел</div>
+  </div>
+</footer>
+<script>{
+const f=document.getElementById('tf'),res=document.getElementById('res'),fs=[...f.querySelectorAll('fieldset')];
+const clear=()=>{res.textContent='';fs.forEach(s=>{s.querySelector('.fb').textContent='';s.querySelectorAll('label').forEach(l=>l.className='')})};
+f.addEventListener('submit',e=>{e.preventDefault();clear();let n=0,miss=0;
+ fs.forEach(s=>{const c=s.querySelector('input:checked'),fb=s.querySelector('.fb');
+  if(!c){miss++;fb.textContent='Няма избран отговор.';return}
+  const ok=c.value===s.dataset.c;if(ok)n++;
+  c.closest('label').className=ok?'ok':'no';fb.textContent=ok?'Вярно.':'Грешно. Вижте подробното решение.'});
+ res.textContent=`Резултат: ${n} от ${fs.length} точки`+(miss?`, без отговор: ${miss}`:'')});
+f.addEventListener('change',e=>{if(e.target.type==='radio'){const s=e.target.closest('fieldset');s.querySelector('.fb').textContent='';s.querySelectorAll('label').forEach(l=>l.className='');res.textContent=''}});
+const btns=[...document.querySelectorAll('[data-all]')];
+const sync=b=>{const d=[...document.querySelectorAll('#'+b.dataset.all+' details')];const all=d.every(x=>x.open);b.textContent=all?'Скрий всички решения':'Покажи всички решения';return[d,all]};
+btns.forEach(b=>{b.addEventListener('click',()=>{const[d,all]=sync(b);d.forEach(x=>x.open=!all);sync(b)});
+ document.querySelectorAll('#'+b.dataset.all+' details').forEach(x=>x.addEventListener('toggle',()=>sync(b)))});
+f.addEventListener('reset',()=>{clear();document.querySelectorAll('#test details').forEach(x=>x.open=false)});
+}</script>
+<script src="../urok.js?v=20261220" defer></script>
+<script src="../totop.js?v=20261215" defer></script>
+</body>
+</html>
